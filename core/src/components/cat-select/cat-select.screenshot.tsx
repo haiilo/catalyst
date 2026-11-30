@@ -112,20 +112,22 @@ describe('cat-select screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('renders disabled control', async () => {
-    const { root } = await renderSelect({ label: 'Team', placeholder: 'Choose a team', disabled: true });
+  it('renders disabled controls', async () => {
+    const { root } = await renderSelects([
+      { label: 'Disabled empty', placeholder: 'Choose a team', disabled: true },
+      { label: 'Disabled with value', value: 'beta', disabled: true },
+      { label: 'Disabled multiple', multiple: true, value: ['alpha', 'gamma'], disabled: true }
+    ]);
 
     await expect(root).toMatchScreenshot();
   });
 
-  it('renders required label marker', async () => {
-    const { root } = await renderSelect({ label: 'Team', required: true, requiredMarker: 'required' });
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders required label without marker when configured', async () => {
-    const { root } = await renderSelect({ label: 'Team', required: true, requiredMarker: 'none' });
+  it('renders label markers', async () => {
+    const { root } = await renderSelects([
+      { label: 'Optional marker' },
+      { label: 'Required marker', required: true, requiredMarker: 'required' },
+      { label: 'No marker', required: true, requiredMarker: 'none' }
+    ]);
 
     await expect(root).toMatchScreenshot();
   });
@@ -205,14 +207,12 @@ describe('cat-select screenshot', () => {
     }
   });
 
-  it('renders selected single value with clear button', async () => {
-    const { root } = await renderSelect({ label: 'Team', value: 'alpha', clearable: true });
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders selected single value with avatar', async () => {
-    const { root } = await renderSelect({ label: 'Team', value: 'beta' });
+  it('renders selected single values', async () => {
+    const { root } = await renderSelects([
+      { label: 'Clearable', value: 'alpha', clearable: true },
+      { label: 'With avatar', value: 'beta' },
+      { label: 'Custom tag', tags: true, value: { id: '', tag: 'External' } }
+    ]);
 
     await expect(root).toMatchScreenshot();
   });
@@ -234,14 +234,12 @@ describe('cat-select screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('renders multiple pills with remove controls', async () => {
-    const { root } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha', 'gamma'] });
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders multiple pill with avatar', async () => {
-    const { root } = await renderSelect({ label: 'Teams', multiple: true, value: ['beta'] });
+  it('renders selected multiple values', async () => {
+    const { root } = await renderSelects([
+      { label: 'Pills with remove controls', multiple: true, value: ['alpha', 'gamma'] },
+      { label: 'Pill with avatar', multiple: true, value: ['beta'] },
+      { label: 'Custom tags', multiple: true, tags: true, value: { ids: [], tags: ['External', 'Internal'] } }
+    ]);
 
     await expect(root).toMatchScreenshot();
   });
@@ -351,21 +349,6 @@ describe('cat-select screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('renders selected single custom tag', async () => {
-    const { root } = await renderSelect({ label: 'Team', tags: true, value: { id: '', tag: 'External' } }, []);
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders selected multiple custom tags', async () => {
-    const { root } = await renderSelect(
-      { label: 'Teams', multiple: true, tags: true, value: { ids: [], tags: ['External', 'Internal'] } },
-      []
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
   it('shows tooltip for truncated option label', async () => {
     const label =
       'A very long option label that wraps to more than two lines and needs a tooltip to show its full content';
@@ -410,18 +393,6 @@ describe('cat-select screenshot', () => {
     await openSelect(select);
     const dropdown = select.shadowRoot!.querySelector<HTMLElement>('.select-dropdown')!;
     await expect.poll(() => dropdown.dataset.placement).toBe('top-start');
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders disabled control with selected value', async () => {
-    const { root } = await renderSelect({ label: 'Team', value: 'beta', disabled: true });
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('renders disabled multiple select with pills', async () => {
-    const { root } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha', 'gamma'], disabled: true });
 
     await expect(root).toMatchScreenshot();
   });
@@ -500,6 +471,21 @@ async function renderSelect(
   await select.connect(objectArrayConnector(options));
   await waitForStable(select);
   return { root, select };
+}
+
+async function renderSelects(propsList: SelectProps[]) {
+  const { root } = await render(
+    <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '16px', width: '280px' }}>
+      {propsList.map(props => (
+        <cat-select {...props} style={{ width: '100%' }}></cat-select>
+      ))}
+    </div>
+  );
+  for (const select of root.querySelectorAll<HTMLCatSelectElement>('cat-select')) {
+    await select.connect(objectArrayConnector(OPTIONS));
+    await waitForStable(select);
+  }
+  return { root };
 }
 
 async function openSelect(select: HTMLCatSelectElement): Promise<void> {

@@ -6,6 +6,7 @@ const COLORS = ['secondary', 'primary', 'danger', 'info', 'success', 'warning'] 
 const VARIANTS = ['outlined', 'filled', 'text', 'link'] as const;
 type Color = (typeof COLORS)[number];
 type Variant = (typeof VARIANTS)[number];
+const STATES = ['default', 'active', 'disabled'] as const;
 
 const COLORS_VARIANTS_MATRIX: [Variant, Color][] = VARIANTS.flatMap(v => COLORS.map(c => [v, c] as [Variant, Color]));
 
@@ -13,17 +14,6 @@ describe('cat-button', () => {
   afterEach(async () => {
     // Reset mouse position after each test to prevent hover state leaking into the next test.
     await page.elementLocator(document.body).hover();
-  });
-
-  it.each(COLORS_VARIANTS_MATRIX)('%s %s', async (variant, color) => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
-        <cat-button variant={variant} color={color}>
-          {variant} {color}
-        </cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
   });
 
   it.each(COLORS_VARIANTS_MATRIX)('%s %s hover', async (variant, color) => {
@@ -38,23 +28,35 @@ describe('cat-button', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(COLORS_VARIANTS_MATRIX)('%s %s active', async (variant, color) => {
+  it.each(VARIANTS)('%s colors and states', async variant => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
-        <cat-button variant={variant} color={color} active>
-          {variant} {color} active
-        </cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it.each(COLORS_VARIANTS_MATRIX)('%s %s disabled', async (variant, color) => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
-        <cat-button variant={variant} color={color} disabled>
-          {variant} {color} disabled
-        </cat-button>
+      <div
+        style={{
+          padding: '10px',
+          display: 'inline-grid',
+          gridTemplateColumns: `auto repeat(${STATES.length}, auto)`,
+          alignItems: 'center',
+          gap: '8px'
+        }}
+      >
+        <span></span>
+        {STATES.map(state => (
+          <span key={state}>{state}</span>
+        ))}
+        {COLORS.flatMap(color => [
+          <span key={color}>{color}</span>,
+          ...STATES.map(state => (
+            <cat-button
+              key={`${color}-${state}`}
+              variant={variant}
+              color={color}
+              active={state === 'active'}
+              disabled={state === 'disabled'}
+            >
+              Button
+            </cat-button>
+          ))
+        ])}
       </div>
     );
     await expect(root).toMatchScreenshot();
@@ -75,65 +77,38 @@ describe('cat-button', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(['xs', 's', 'm', 'l', 'xl'] as const)('size %s', async size => {
+  it('sizes', async () => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
-        <cat-button size={size}>{size}</cat-button>
+      <div style={{ padding: '10px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+        {(['xs', 's', 'm', 'l', 'xl'] as const).map(size => (
+          <cat-button key={size} size={size}>
+            {size}
+          </cat-button>
+        ))}
       </div>
     );
     await expect(root).toMatchScreenshot();
   });
 
-  it('loading', async () => {
+  it('content and shape', async () => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+      <div
+        style={{
+          padding: '10px',
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '8px',
+          width: '360px'
+        }}
+      >
         <cat-button loading>Loading</cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('with icon left', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
         <cat-button icon="$cat:select-open">With Icon</cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('with icon right', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
         <cat-button icon="$cat:select-open" iconRight>
           Icon Right
         </cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('icon only', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
         <cat-button icon="$cat:select-open" iconOnly />
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('round', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
         <cat-button round>Round</cat-button>
-      </div>
-    );
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('as link with url', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
         <cat-button url="https://example.com">Link Button</cat-button>
       </div>
     );

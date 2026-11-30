@@ -34,53 +34,30 @@ describe('cat-menu', () => {
     await page.elementLocator(document.body).hover();
   });
 
-  it('default icon-only trigger', async () => {
+  it('trigger states', async () => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+      <div
+        style={{
+          padding: '10px',
+          display: 'inline-grid',
+          gridTemplateColumns: 'auto auto',
+          alignItems: 'center',
+          gap: '12px 24px'
+        }}
+      >
+        <span>Default icon-only</span>
         <cat-menu />
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('labeled trigger', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+        <span>Labeled</span>
         <cat-menu triggerLabel="Actions" />
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('custom trigger icon and slotted label', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+        <span>Custom icon, slotted label</span>
         <cat-menu triggerLabel="Settings" triggerIcon="$cat:select-open" triggerIconRight triggerColor="primary">
           <span slot="trigger-label">
             Settings <strong>menu</strong>
           </span>
         </cat-menu>
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('disabled trigger', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+        <span>Disabled</span>
         <cat-menu triggerLabel="Unavailable" triggerIcon="$cat:select-open" disabled />
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('rounded trigger', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block' }}>
+        <span>Round</span>
         <cat-menu triggerLabel="More actions" triggerIcon="$cat:select-open" triggerRound />
       </div>
     );

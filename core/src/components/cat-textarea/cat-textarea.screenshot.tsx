@@ -51,10 +51,11 @@ describe('cat-textarea', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('disabled', async () => {
+  it('disabled and readonly', async () => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block', width: '420px' }}>
-        <cat-textarea label="Message" hint="This field is unavailable." value="Saved response" disabled />
+      <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '16px', width: '420px' }}>
+        <cat-textarea label="Disabled" hint="This field is unavailable." value="Saved response" disabled />
+        <cat-textarea label="Readonly" hint="This response can no longer be changed." value="Saved response" readonly />
       </div>
     );
 
@@ -152,16 +153,6 @@ describe('cat-textarea', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('readonly', async () => {
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block', width: '420px' }}>
-        <cat-textarea label="Message" hint="This response can no longer be changed." value="Saved response" readonly />
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
   it('hovered', async () => {
     const { root } = await render(
       <div style={{ padding: '10px', display: 'inline-block', width: '420px' }}>
@@ -175,10 +166,12 @@ describe('cat-textarea', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(['optional', 'required'] as const)('%s label marker', async marker => {
+  it('label markers', async () => {
     const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block', width: '420px' }}>
-        <cat-textarea label="Message" required={marker === 'required'} requiredMarker={marker} />
+      <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '16px', width: '420px' }}>
+        <cat-textarea label="Optional marker" requiredMarker="optional" />
+        <cat-textarea label="Required marker" required requiredMarker="required" />
+        <cat-textarea label="No marker" required requiredMarker="none" />
       </div>
     );
 
