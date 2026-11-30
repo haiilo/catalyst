@@ -5,6 +5,7 @@
 @use 'sass:string';
 
 @use '@haiilo/catalyst-tokens/dist/scss/variables' as *;
+@use '@haiilo/catalyst-tokens/dist/scss/colors-modern' as modern;
 @forward '@haiilo/catalyst-tokens/dist/scss/variables' show $tokens;
 
 // -----
@@ -65,6 +66,23 @@
   } @else {
     @return $value;
   }
+}
+
+// -----
+// -- Accessor for themeable color tokens as full CSS color values.
+// -- Resolves to `--cat-color-*` (light/dark aware when the modern color
+// -- stylesheet is loaded) and falls back to the legacy RGB triplet property,
+// -- so overrides of `--cat-*` keep working. Alpha uses color-mix().
+// -----
+@function cat-color($key, $alpha: 1) {
+  $value: map.get(modern.$cat-colors-modern, $key);
+  @if not $value {
+    @error 'Unknown themeable color token "#{$key}".';
+  }
+  @if meta.type-of($alpha) == 'number' and $alpha < 1 {
+    @return color-mix(in srgb, #{$value} #{$alpha * 100%}, transparent);
+  }
+  @return $value;
 }
 
 // -----

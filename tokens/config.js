@@ -1,5 +1,57 @@
+import { readFileSync } from 'node:fs';
 import { StyleDictionary } from 'style-dictionary-utils';
+import { fileHeader, resolveReferences } from 'style-dictionary/utils';
 import tinycolor from 'tinycolor2';
+
+const darkMode = JSON.parse(readFileSync(new URL('./modes/dark.json', import.meta.url), 'utf-8'));
+
+const isModernColor = token => token.$type === 'color' && !!token.cssProp;
+
+const legacyColor = token => {
+  const { r, g, b } = tinycolor(token.$value).toRgb();
+  return `rgb(var(--cat-${token.cssProp}, ${r}, ${g}, ${b}))`;
+};
+
+const modernColorValue = (token, dictionary) => {
+  const light = legacyColor(token);
+  const darkRef = darkMode[token.path.join('.')];
+  if (!darkRef) {
+    return light;
+  }
+  const dark = resolveReferences(darkRef, dictionary.tokens, { usesDtcg: true });
+  return `light-dark(${light}, ${dark})`;
+};
+
+const assertDarkModeKeys = dictionary => {
+  const known = new Set(dictionary.allTokens.filter(isModernColor).map(token => token.path.join('.')));
+  const unknown = Object.keys(darkMode).filter(key => !known.has(key));
+  if (unknown.length) {
+    throw new Error(`modes/dark.json references unknown or non-themeable color tokens: ${unknown.join(', ')}`);
+  }
+};
+
+StyleDictionary.registerFormat({
+  name: 'css/modernColors',
+  format: async function({ dictionary, file }) {
+    assertDarkModeKeys(dictionary);
+    const header = await fileHeader({ file });
+    const lines = dictionary.allTokens
+      .filter(isModernColor)
+      .map(token => `  --cat-color-${token.cssProp}: ${modernColorValue(token, dictionary)};`);
+    return `${header}:root {\n${lines.join('\n')}\n}\n`;
+  }
+});
+
+StyleDictionary.registerFormat({
+  name: 'scss/modernColors',
+  format: async function({ dictionary, file }) {
+    const header = await fileHeader({ file, commentStyle: 'short' });
+    const entries = dictionary.allTokens
+      .filter(isModernColor)
+      .map(token => `  '${token.path.join('.')}': string.unquote('var(--cat-color-${token.cssProp}, ${legacyColor(token)})')`);
+    return `${header}@use 'sass:string';\n\n$cat-colors-modern: (\n${entries.join(',\n')}\n);\n`;
+  }
+});
 
 StyleDictionary.registerFileHeader({
   name: 'cat/header',
@@ -149,6 +201,28 @@ export default {
           outputReferences: true,
           themeable: true,
           usesDtcg: true
+        }
+      }]
+    },
+    cssModern: {
+      transforms: ['cat/valueObjects', 'attribute/cti', 'name/kebab', 'color/css'],
+      buildPath: 'dist/css/',
+      files: [{
+        destination: 'color-modern.css',
+        format: 'css/modernColors',
+        options: {
+          fileHeader: 'cat/header'
+        }
+      }]
+    },
+    scssModern: {
+      transforms: ['cat/valueObjects', 'attribute/cti', 'name/kebab', 'color/css'],
+      buildPath: 'dist/scss/',
+      files: [{
+        destination: '_colors-modern.scss',
+        format: 'scss/modernColors',
+        options: {
+          fileHeader: 'cat/header'
         }
       }]
     },
