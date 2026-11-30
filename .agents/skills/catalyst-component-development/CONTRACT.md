@@ -162,8 +162,8 @@ describe('cat-<name>', () => {
 ```
 
 **`cat-<name>.screenshot.tsx`** — visual regression using `@vitest/browser/context`.
-Tests all meaningful visual states: default, hover, active, disabled, each
-variant/color combination. Use `toMatchScreenshot()`.
+Tests every visual state with `toMatchScreenshot()`. Structure, grouping, and
+reference-image rules are in [SCREENSHOT-TESTS.md](SCREENSHOT-TESTS.md).
 
 ```typescript
 import { describe, it, expect, afterEach } from 'vitest';
@@ -185,9 +185,6 @@ describe('cat-<name>', () => {
   });
 });
 ```
-
-Screenshot tests always wrap the component in a `<div style={{ padding: '10px', display: 'inline-block' }}>`.
-Always reset hover state in `afterEach`.
 
 ## Angular binding side-effects
 

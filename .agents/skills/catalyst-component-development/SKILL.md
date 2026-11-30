@@ -2,8 +2,8 @@
 name: catalyst-component-development
 description: >
   Use when creating a new cat-* component, modifying an existing one, adding or
-  changing props or events, or touching component styles in
-  core/src/components/.
+  changing props or events, touching component styles, or writing screenshot
+  tests in core/src/components/.
 ---
 
 # Catalyst Component Development
@@ -24,7 +24,9 @@ across all five packages. Keep this in mind on every decision below.
 ## Entry point
 
 **Creating a new component** → start at Step 1.  
-**Modifying an existing component** → skip to Step 3. Steps 1–2 don't apply.
+**Modifying an existing component** → skip to Step 3. Steps 1–2 don't apply.  
+**Adding screenshot tests to an existing component** → go to Step 5 and follow
+[SCREENSHOT-TESTS.md](SCREENSHOT-TESTS.md).
 
 ---
 
@@ -138,7 +140,8 @@ Run `pnpm --filter @haiilo/catalyst build` to confirm no SCSS errors.
 ## Step 5 — Write three tests
 
 Every component requires all three test files. See [CONTRACT.md](CONTRACT.md)
-for what belongs in each.
+for what belongs in each. Write the screenshot test by
+[SCREENSHOT-TESTS.md](SCREENSHOT-TESTS.md).
 
 Run `pnpm --filter @haiilo/catalyst test` and confirm all three files pass.
 

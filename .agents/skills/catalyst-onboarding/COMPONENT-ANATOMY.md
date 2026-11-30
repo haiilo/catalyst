@@ -187,6 +187,5 @@ describe('cat-<name>', () => {
 });
 ```
 
-Always wrap in `<div style={{ padding: '10px', display: 'inline-block' }}>`.
-Always reset hover state in `afterEach`.
-Use `it.each` for variant × color × state matrices.
+Structure, grouping, and reference-image rules:
+[SCREENSHOT-TESTS.md](../catalyst-component-development/SCREENSHOT-TESTS.md).

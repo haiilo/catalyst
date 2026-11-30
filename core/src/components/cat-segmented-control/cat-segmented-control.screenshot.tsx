@@ -120,27 +120,18 @@ describe('cat-segmented-control screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('disabled group', async () => {
+  it('disabled group and disabled segment', async () => {
     const { root } = await render<HTMLCatSegmentedControlElement>(
-      <div style={WRAPPER_STYLE}>
+      <div style={{ ...WRAPPER_STYLE, display: 'inline-flex', flexDirection: 'column', gap: '16px' }}>
         <cat-segmented-control disabled>
-          <cat-segment value="one">Option 1</cat-segment>
-          <cat-segment value="two">Option 2</cat-segment>
-          <cat-segment value="three">Option 3</cat-segment>
+          <cat-segment value="one">Disabled group 1</cat-segment>
+          <cat-segment value="two">Disabled group 2</cat-segment>
+          <cat-segment value="three">Disabled group 3</cat-segment>
         </cat-segmented-control>
-      </div>
-    );
-
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('disabled segment', async () => {
-    const { root } = await render<HTMLCatSegmentedControlElement>(
-      <div style={WRAPPER_STYLE}>
         <cat-segmented-control>
           <cat-segment value="one">Option 1</cat-segment>
           <cat-segment value="two" disabled>
-            Option 2
+            Disabled segment
           </cat-segment>
           <cat-segment value="three">Option 3</cat-segment>
         </cat-segmented-control>
@@ -150,48 +141,63 @@ describe('cat-segmented-control screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(SIZES)('size %s with active segment', async size => {
+  it('sizes with active segment', async () => {
+    // Tall enough for all sizes stacked.
+    await page.viewport(800, 480);
+
     const { root } = await render<HTMLCatSegmentedControlElement>(
-      <div style={WRAPPER_STYLE}>
-        <cat-segmented-control size={size} value="two">
-          <cat-segment value="one">Option 1 (size {size.toLocaleUpperCase()})</cat-segment>
-          <cat-segment value="two">Option 2 (size {size.toLocaleUpperCase()})</cat-segment>
-          <cat-segment value="three">Option 3 (size {size.toLocaleUpperCase()})</cat-segment>
-        </cat-segmented-control>
+      <div style={{ ...WRAPPER_STYLE, display: 'inline-flex', flexDirection: 'column', gap: '16px' }}>
+        {SIZES.map(size => (
+          <cat-segmented-control key={size} size={size} value="two">
+            <cat-segment value="one">Option 1 (size {size.toLocaleUpperCase()})</cat-segment>
+            <cat-segment value="two">Option 2 (size {size.toLocaleUpperCase()})</cat-segment>
+            <cat-segment value="three">Option 3 (size {size.toLocaleUpperCase()})</cat-segment>
+          </cat-segmented-control>
+        ))}
       </div>
     );
 
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(SIZES)('size %s with text and icon', async size => {
+  it('sizes with text and icon', async () => {
+    // Tall enough for all sizes stacked.
+    await page.viewport(800, 480);
+
     const { root } = await render<HTMLCatSegmentedControlElement>(
-      <div style={WRAPPER_STYLE}>
-        <cat-segmented-control size={size} value="two">
-          <cat-segment value="one" icon="$cat:alert-primary">
-            Option 1 (size {size.toLocaleUpperCase()})
-          </cat-segment>
-          <cat-segment value="two" icon="$cat:datepicker-calendar">
-            Option 2 (size {size.toLocaleUpperCase()})
-          </cat-segment>
-          <cat-segment value="three" icon="$cat:input-password-show">
-            Option 3 (size {size.toLocaleUpperCase()})
-          </cat-segment>
-        </cat-segmented-control>
+      <div style={{ ...WRAPPER_STYLE, display: 'inline-flex', flexDirection: 'column', gap: '16px' }}>
+        {SIZES.map(size => (
+          <cat-segmented-control key={size} size={size} value="two">
+            <cat-segment value="one" icon="$cat:alert-primary">
+              Option 1 (size {size.toLocaleUpperCase()})
+            </cat-segment>
+            <cat-segment value="two" icon="$cat:datepicker-calendar">
+              Option 2 (size {size.toLocaleUpperCase()})
+            </cat-segment>
+            <cat-segment value="three" icon="$cat:input-password-show">
+              Option 3 (size {size.toLocaleUpperCase()})
+            </cat-segment>
+          </cat-segmented-control>
+        ))}
       </div>
     );
 
     await expect(root).toMatchScreenshot();
   });
 
-  it.each(SIZES)('size %s with icon only', async size => {
+  it('sizes with icon only', async () => {
+    // Tall enough for all sizes stacked.
+    await page.viewport(800, 480);
+
     const { root } = await render<HTMLCatSegmentedControlElement>(
-      <div style={WRAPPER_STYLE}>
-        <cat-segmented-control size={size} value="two">
-          <cat-segment value="one" icon="$cat:alert-primary" iconOnly></cat-segment>
-          <cat-segment value="two" icon="$cat:datepicker-calendar" iconOnly></cat-segment>
-          <cat-segment value="three" icon="$cat:input-password-show" iconOnly></cat-segment>
-        </cat-segmented-control>
+      <div style={{ ...WRAPPER_STYLE, display: 'inline-flex', flexDirection: 'column', gap: '16px' }}>
+        {SIZES.map(size => (
+          <cat-segmented-control key={size} size={size} value="two">
+            <cat-segment value="one" icon="$cat:alert-primary" iconOnly></cat-segment>
+            <cat-segment value="two" icon="$cat:datepicker-calendar" iconOnly></cat-segment>
+            <cat-segment value="three" icon="$cat:input-password-show" iconOnly></cat-segment>
+          </cat-segmented-control>
+        ))}
       </div>
     );
 
