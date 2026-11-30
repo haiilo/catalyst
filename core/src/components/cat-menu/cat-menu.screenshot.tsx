@@ -406,16 +406,21 @@ describe('cat-menu', () => {
 
   it('long menu content is constrained to the available height', async () => {
     const { root } = await render(
-      <div style={{ padding: '16px', minWidth: '360px', minHeight: '600px' }}>
+      <div style={{ position: 'relative', padding: '16px', minWidth: '360px', minHeight: '600px' }}>
         <cat-menu triggerLabel="Many actions">
           {Array.from({ length: 40 }, (_, index) => (
             <cat-menu-item key={index}>Action {index + 1}</cat-menu-item>
           ))}
         </cat-menu>
+        <span
+          class="cursor-reset-area"
+          style={{ position: 'absolute', top: '8px', right: '8px', width: '8px', height: '8px' }}
+        ></span>
       </div>
     );
 
     await openMenu(root);
+    await page.elementLocator(root.querySelector('.cursor-reset-area')!).hover();
     await expect(root).toMatchScreenshot();
   });
 
