@@ -18,6 +18,7 @@ Before working:
 |---------------------------------------------------------------------|----------------------------------------------------------------------|
 | Repository orientation or unfamiliar work                           | `catalyst-onboarding`                                                |
 | New or changed `cat-*` component, props, events, or component SCSS  | `catalyst-component-development` + `stenciljs-component-development` |
+| Screenshot (visual regression) tests for `cat-*` components         | `catalyst-component-development`                                     |
 | Stencil decorators, lifecycle, JSX, or web-component implementation | `stenciljs-component-development`                                    |
 | PR or branch review                                                 | `catalyst-pr-review`                                                 |
 | Tokens, Angular, React, bug fixes, refactoring, or other work       | `catalyst-onboarding`, then relevant package README and nearby code  |
