@@ -48,11 +48,15 @@ other open one.
   the bundle only through window events, which the bundle misses before it has
   loaded, so registering in a test's `beforeAll` renders blank icons and raw
   message keys.
-- Each suite keeps one viewport width. Changing the width with
-  `page.viewport()` changes the screenshot scale, and existing references then
-  fail on dimensions. Lay grids out to fit the suite's width: about 400px by
-  default, 800px in `cat-segmented-control`. Raising only the height for one
-  test is safe.
+- Each test keeps its viewport. Vitest scales the test frame by
+  `min(1, 1280 / width, 720 / height)`, so the default 414×896 renders at 0.8
+  and viewports up to 1280×720 render at 1.0. Moving a test's viewport across
+  those limits changes its reference dimensions. Width changes reflow
+  block-level roots, so wrap content-sized screenshots in `inline-*` elements,
+  and lay out grids in default-viewport suites to fit 414px.
+- When a test opens an overlay, park the cursor on a spot outside it before the
+  screenshot, as the `.cursor-reset-area` in `cat-menu.screenshot.tsx` does. The `afterEach`
+  reset hovers the centre of `<body>`, which lands on any panel covering it.
 - Reset in `afterEach` whatever a test changed: mouse position
   (`page.elementLocator(document.body).hover()`), open overlays, viewport.
 - Freeze anything animated or random before the screenshot, as the skeleton
