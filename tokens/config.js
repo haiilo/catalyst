@@ -3,7 +3,13 @@ import { StyleDictionary } from 'style-dictionary-utils';
 import { fileHeader, resolveReferences } from 'style-dictionary/utils';
 import tinycolor from 'tinycolor2';
 
-const darkMode = JSON.parse(readFileSync(new URL('./modes/dark.json', import.meta.url), 'utf-8'));
+const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf-8'));
+const darkMode = readJson('./modes/dark.json');
+const themes = { next: readJson('./themes/next.json') };
+
+// Catalyst defaults live in cascade layers, so unlayered consumer overrides
+// always win regardless of selector specificity or stylesheet order.
+const LAYER_ORDER = '@layer catalyst.mode, catalyst.theme;';
 
 const isModernColor = token => token.$type === 'color' && !!token.cssProp;
 
@@ -36,7 +42,49 @@ StyleDictionary.registerFormat({
         const dark = resolveReferences(darkMode[token.path.join('.')], dictionary.tokens, { usesDtcg: true });
         return `  --cat-dark-${token.cssProp}: ${dark};`;
       });
-    return `${header}:root {\n${lines.join('\n')}\n}\n`;
+    return `${header}${LAYER_ORDER}\n\n@layer catalyst.mode {\n  :root {\n${lines.map(line => `  ${line}`).join('\n')}\n  }\n}\n`;
+  }
+});
+
+const themeValue = (token, value, dictionary) => {
+  const resolved = resolveReferences(value, dictionary.tokens, { usesDtcg: true });
+  if (token.$type === 'color') {
+    const { r, g, b } = tinycolor(resolved).toRgb();
+    return `${r}, ${g}, ${b}`;
+  }
+  if (token.$type === 'fontFamily') {
+    return `'${resolved}'`;
+  }
+  return resolved;
+};
+
+StyleDictionary.registerFormat({
+  name: 'css/theme',
+  format: async function({ dictionary, file, options }) {
+    const { name } = options;
+    const theme = themes[name];
+    const byPath = new Map(dictionary.allTokens.filter(token => token.cssProp).map(token => [token.path.join('.'), token]));
+    const tokenFor = key => {
+      const token = byPath.get(key);
+      if (!token) {
+        throw new Error(`themes/${name}.json references unknown or non-themeable token: ${key}`);
+      }
+      return token;
+    };
+    const light = Object.entries(theme.light ?? {}).map(([key, value]) => {
+      const token = tokenFor(key);
+      return `    --cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`;
+    });
+    const dark = Object.entries(theme.dark ?? {}).map(([key, value]) => {
+      const token = tokenFor(key);
+      if (token.$type !== 'color') {
+        throw new Error(`themes/${name}.json dark values must be colors: ${key}`);
+      }
+      return `    --cat-dark-${token.cssProp}: ${resolveReferences(value, dictionary.tokens, { usesDtcg: true })};`;
+    });
+    const header = await fileHeader({ file });
+    const body = [...light, ...dark].join('\n');
+    return `${header}${LAYER_ORDER}\n\n@layer catalyst.theme {\n  :root[data-cat-theme='${name}'] {\n${body}\n  }\n}\n`;
   }
 });
 
@@ -210,6 +258,18 @@ export default {
         format: 'css/darkColors',
         options: {
           fileHeader: 'cat/header'
+        }
+      }]
+    },
+    cssThemeNext: {
+      transforms: ['cat/valueObjects', 'attribute/cti', 'name/kebab', 'color/css'],
+      buildPath: 'dist/css/',
+      files: [{
+        destination: 'theme-next.css',
+        format: 'css/theme',
+        options: {
+          fileHeader: 'cat/header',
+          name: 'next'
         }
       }]
     },

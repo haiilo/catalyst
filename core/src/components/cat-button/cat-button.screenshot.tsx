@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { page } from '@vitest/browser/context';
 import darkColorsCss from '@haiilo/catalyst-tokens/dist/css/color-dark.css?raw';
+import themeNextCss from '@haiilo/catalyst-tokens/dist/css/theme-next.css?raw';
 
 const COLORS = ['secondary', 'primary', 'danger', 'info', 'success', 'warning'] as const;
 const VARIANTS = ['outlined', 'filled', 'text', 'link'] as const;
@@ -16,6 +17,20 @@ const SCHEME_SURFACE = (scheme: Scheme) => ({
   colorScheme: scheme,
   background: 'light-dark(#ffffff, var(--cat-dark-bg-surface))',
   color: 'light-dark(#1b1f26, var(--cat-dark-font-color-base))'
+});
+
+// Canvas color resolved like cat-color('color.ui.background.canvas'), so theme and mode values show.
+const CANVAS =
+  'var(--cat-color-bg, light-dark(rgb(var(--cat-bg, 242, 244, 247)), var(--cat-dark-bg, rgb(var(--cat-bg, 242, 244, 247)))))';
+
+const THEME_CELL = (scheme: Scheme) => ({
+  colorScheme: scheme,
+  background: CANVAS,
+  color: 'light-dark(#1b1f26, var(--cat-dark-font-color-base))',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '8px',
+  padding: '8px'
 });
 
 const COLORS_VARIANTS_MATRIX: [Variant, Color][] = VARIANTS.flatMap(v => COLORS.map(c => [v, c] as [Variant, Color]));
@@ -236,6 +251,88 @@ describe('cat-button', () => {
               </cat-button>
             </div>
           ))}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
+  });
+  describe('themes', () => {
+    const THEMES = ['legacy', 'next'] as const;
+    const injected: HTMLStyleElement[] = [];
+
+    function addStyle(css: string): void {
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      injected.push(style);
+    }
+
+    async function useTheme(theme: (typeof THEMES)[number]): Promise<void> {
+      if (theme !== 'legacy') {
+        document.documentElement.dataset.catTheme = theme;
+      }
+      await document.fonts.load("1em 'Source Sans 3'");
+      await document.fonts.ready;
+    }
+
+    beforeEach(() => {
+      addStyle(darkColorsCss);
+      addStyle(themeNextCss);
+    });
+
+    afterEach(() => {
+      injected.splice(0).forEach(style => style.remove());
+      delete document.documentElement.dataset.catTheme;
+    });
+
+    it.each(THEMES)('%s theme light and dark', async theme => {
+      await useTheme(theme);
+      const { root } = await render(
+        <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
+          {SCHEMES.map(scheme => (
+            <div key={scheme} style={THEME_CELL(scheme)}>
+              <span>{scheme}</span>
+              <cat-button variant="filled" color="primary">
+                Filled
+              </cat-button>
+              <cat-button variant="outlined" color="secondary">
+                Outlined
+              </cat-button>
+              <cat-button variant="text" color="primary">
+                Text
+              </cat-button>
+            </div>
+          ))}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
+
+    it('next theme keeps consumer overrides', async () => {
+      addStyle(':root { --cat-primary-bg: 91, 94, 219; --cat-bg: 230, 240, 255; }');
+      addStyle('.team-override { --cat-primary-bg: 200, 60, 90; --cat-bg: 255, 236, 240; }');
+      await useTheme('next');
+      const rows = [
+        { name: 'customer brand and canvas on :root', className: '' },
+        { name: 'team override on wrapper', className: 'team-override' }
+      ];
+      const { root } = await render(
+        <div style={{ padding: '10px', display: 'inline-grid', gridTemplateColumns: 'auto auto', gap: '4px 8px' }}>
+          {rows.flatMap(row => [
+            <span key={row.name} style={{ gridColumn: '1 / -1' }}>
+              {row.name}
+            </span>,
+            ...SCHEMES.map(scheme => (
+              <div key={`${row.name}-${scheme}`} class={row.className} style={THEME_CELL(scheme)}>
+                <cat-button variant="filled" color="primary">
+                  {scheme}
+                </cat-button>
+                <cat-button variant="outlined" color="primary">
+                  {scheme}
+                </cat-button>
+              </div>
+            ))
+          ])}
         </div>
       );
       await expect(root).toMatchScreenshot();

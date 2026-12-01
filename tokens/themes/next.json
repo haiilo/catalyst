@@ -1,0 +1,12 @@
+{
+  "light": {
+    "font.family.base": "{asset.font.ss3v.name}",
+    "size.border.radius.s": "0.25rem",
+    "size.border.radius.m": "0.5rem",
+    "size.border.radius.l": "1rem",
+    "color.ui.background.canvas": "#f7f5f2"
+  },
+  "dark": {
+    "color.ui.background.canvas": "#14171c"
+  }
+}
