@@ -1,12 +1,22 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { page } from '@vitest/browser/context';
+import darkColorsCss from '@haiilo/catalyst-tokens/dist/css/color-dark.css?raw';
 
 const COLORS = ['secondary', 'primary', 'danger', 'info', 'success', 'warning'] as const;
 const VARIANTS = ['outlined', 'filled', 'text', 'link'] as const;
 type Color = (typeof COLORS)[number];
 type Variant = (typeof VARIANTS)[number];
 const STATES = ['default', 'active', 'disabled'] as const;
+
+const SCHEMES = ['light', 'dark'] as const;
+type Scheme = (typeof SCHEMES)[number];
+
+const SCHEME_SURFACE = (scheme: Scheme) => ({
+  colorScheme: scheme,
+  background: 'light-dark(#ffffff, var(--cat-dark-bg-surface))',
+  color: 'light-dark(#1b1f26, var(--cat-dark-font-color-base))'
+});
 
 const COLORS_VARIANTS_MATRIX: [Variant, Color][] = VARIANTS.flatMap(v => COLORS.map(c => [v, c] as [Variant, Color]));
 
@@ -113,5 +123,122 @@ describe('cat-button', () => {
       </div>
     );
     await expect(root).toMatchScreenshot();
+  });
+  describe('color modes', () => {
+    const injected: HTMLStyleElement[] = [];
+
+    function addStyle(css: string): void {
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      injected.push(style);
+    }
+
+    beforeEach(() => {
+      addStyle(darkColorsCss);
+    });
+
+    afterEach(() => {
+      injected.splice(0).forEach(style => style.remove());
+    });
+
+    it.each(VARIANTS)('%s colors and states dark', async variant => {
+      const { root } = await render(
+        <div
+          style={{
+            ...SCHEME_SURFACE('dark'),
+            padding: '10px',
+            display: 'inline-grid',
+            gridTemplateColumns: `auto repeat(${STATES.length}, auto)`,
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <span></span>
+          {STATES.map(state => (
+            <span key={state}>{state}</span>
+          ))}
+          {COLORS.flatMap(color => [
+            <span key={color}>{color}</span>,
+            ...STATES.map(state => (
+              <cat-button
+                key={`${color}-${state}`}
+                variant={variant}
+                color={color}
+                active={state === 'active'}
+                disabled={state === 'disabled'}
+              >
+                Button
+              </cat-button>
+            ))
+          ])}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
+
+    it('override patterns light and dark', async () => {
+      addStyle(`
+        .legacy-wrapper { --cat-primary-bg: 200, 60, 90; }
+        .legacy-element cat-button { --cat-secondary-bg: 30, 120, 60; }
+        .full-color-wrapper { --cat-color-primary-bg: light-dark(#5b5edb, #a0a2f0); }
+        .part-styling cat-button::part(button) { border-radius: 999px; padding-left: 20px; padding-right: 20px; }
+      `);
+      const patterns = [
+        { name: 'default', className: '', color: 'primary' },
+        { name: 'legacy override on wrapper', className: 'legacy-wrapper', color: 'primary' },
+        { name: 'legacy override on cat-button', className: 'legacy-element', color: 'secondary' },
+        { name: 'full color override on wrapper', className: 'full-color-wrapper', color: 'primary' },
+        { name: '::part(button) styling', className: 'part-styling', color: 'primary' }
+      ] as const;
+      const { root } = await render(
+        <div style={{ padding: '10px', display: 'inline-grid', gridTemplateColumns: 'auto auto', gap: '4px 8px' }}>
+          {patterns.flatMap(pattern => [
+            <span key={pattern.name} style={{ gridColumn: '1 / -1' }}>
+              {pattern.name}
+            </span>,
+            ...SCHEMES.map(scheme => (
+              <div
+                key={`${pattern.name}-${scheme}`}
+                class={pattern.className}
+                style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}
+              >
+                <cat-button variant="filled" color={pattern.color}>
+                  {scheme}
+                </cat-button>
+                <cat-button variant="outlined" color={pattern.color}>
+                  {scheme}
+                </cat-button>
+              </div>
+            ))
+          ])}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
+
+    it('customer brand on root light and dark', async () => {
+      addStyle(
+        ':root { --btn-primary-bg-rgb: 91, 94, 219; --cat-primary-bg: var(--btn-primary-bg-rgb); --cat-primary-text: var(--btn-primary-bg-rgb); }'
+      );
+      const { root } = await render(
+        <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
+          {SCHEMES.map(scheme => (
+            <div key={scheme} style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}>
+              <cat-button variant="filled" color="primary">
+                {scheme}
+              </cat-button>
+              <cat-button variant="outlined" color="primary">
+                {scheme}
+              </cat-button>
+              <cat-button variant="text" color="primary">
+                {scheme}
+              </cat-button>
+            </div>
+          ))}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
   });
 });
