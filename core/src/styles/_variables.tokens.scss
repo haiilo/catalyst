@@ -70,9 +70,11 @@
 
 // -----
 // -- Accessor for themeable color tokens as full CSS color values.
-// -- Resolves to `--cat-color-*` (light/dark aware when the modern color
-// -- stylesheet is loaded) and falls back to the legacy RGB triplet property,
-// -- so overrides of `--cat-*` keep working. Alpha uses color-mix().
+// -- Resolves `--cat-color-*` first, then picks light or dark via light-dark():
+// -- light falls back to the legacy RGB triplet property, dark to `--cat-dark-*`
+// -- (set by the dark color stylesheet) and otherwise to the light value.
+// -- The chain is resolved where the component renders, so overrides on any
+// -- ancestor element keep working. Alpha uses color-mix().
 // -----
 @function cat-color($key, $alpha: 1) {
   $value: map.get(modern.$cat-colors-modern, $key);

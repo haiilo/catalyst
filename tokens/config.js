@@ -12,14 +12,9 @@ const legacyColor = token => {
   return `rgb(var(--cat-${token.cssProp}, ${r}, ${g}, ${b}))`;
 };
 
-const modernColorValue = (token, dictionary) => {
-  const light = legacyColor(token);
-  const darkRef = darkMode[token.path.join('.')];
-  if (!darkRef) {
-    return light;
-  }
-  const dark = resolveReferences(darkRef, dictionary.tokens, { usesDtcg: true });
-  return `light-dark(${light}, ${dark})`;
+const modernColorChain = token => {
+  const legacy = legacyColor(token);
+  return `var(--cat-color-${token.cssProp}, light-dark(${legacy}, var(--cat-dark-${token.cssProp}, ${legacy})))`;
 };
 
 const assertDarkModeKeys = dictionary => {
@@ -31,13 +26,16 @@ const assertDarkModeKeys = dictionary => {
 };
 
 StyleDictionary.registerFormat({
-  name: 'css/modernColors',
+  name: 'css/darkColors',
   format: async function({ dictionary, file }) {
     assertDarkModeKeys(dictionary);
     const header = await fileHeader({ file });
     const lines = dictionary.allTokens
-      .filter(isModernColor)
-      .map(token => `  --cat-color-${token.cssProp}: ${modernColorValue(token, dictionary)};`);
+      .filter(token => isModernColor(token) && darkMode[token.path.join('.')])
+      .map(token => {
+        const dark = resolveReferences(darkMode[token.path.join('.')], dictionary.tokens, { usesDtcg: true });
+        return `  --cat-dark-${token.cssProp}: ${dark};`;
+      });
     return `${header}:root {\n${lines.join('\n')}\n}\n`;
   }
 });
@@ -48,7 +46,7 @@ StyleDictionary.registerFormat({
     const header = await fileHeader({ file, commentStyle: 'short' });
     const entries = dictionary.allTokens
       .filter(isModernColor)
-      .map(token => `  '${token.path.join('.')}': string.unquote('var(--cat-color-${token.cssProp}, ${legacyColor(token)})')`);
+      .map(token => `  '${token.path.join('.')}': string.unquote('${modernColorChain(token)}')`);
     return `${header}@use 'sass:string';\n\n$cat-colors-modern: (\n${entries.join(',\n')}\n);\n`;
   }
 });
@@ -204,12 +202,12 @@ export default {
         }
       }]
     },
-    cssModern: {
+    cssDark: {
       transforms: ['cat/valueObjects', 'attribute/cti', 'name/kebab', 'color/css'],
       buildPath: 'dist/css/',
       files: [{
-        destination: 'color-modern.css',
-        format: 'css/modernColors',
+        destination: 'color-dark.css',
+        format: 'css/darkColors',
         options: {
           fileHeader: 'cat/header'
         }
