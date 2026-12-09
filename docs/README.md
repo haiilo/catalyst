@@ -50,7 +50,6 @@ Catalyst is and how to install it.
 | `scripts/migrate.mjs` | Regenerates `content/` and `examples/` from the Zeroheight export |
 | `scripts/zeroheight/` | The crawled export the migrator reads |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
-| `content/_changelog/` | Copies of the package changelogs, refreshed by the migrator |
 
 ## Examples
 
@@ -87,7 +86,11 @@ the old Zeroheight site (`migrate.mjs` → `split-examples.mjs` →
 dev/build. Re-running the import overwrites hand edits, so it is only useful if
 you deliberately re-import from `scripts/zeroheight/`.
 
-`content/_changelog/` is still a copy refreshed by `migrate.mjs`.
+The changelog is not in `content/`: `blume.config.ts` loads it from the GitHub
+releases of `haiilo/catalyst` (`githubReleases()`, one entry per package and
+release) and shows it under the "Changelog" header tab. Set `GITHUB_TOKEN` in CI
+to avoid the unauthenticated API rate limit. A build without network access
+falls back to the cached copy under `.blume/cache`.
 
 `content/_api/` is generated on every `pnpm run dev` and `pnpm run build` by
 `scripts/api.mjs`, which reads `core/.stencil/docs.json` (written by
