@@ -1,0 +1,32 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-labels-hints",
+    "label": "Labels & Hints",
+    "section": "Labels & Hints"
+  },
+  {
+    "file": "03-types-variations",
+    "label": "Types and variations",
+    "section": "Types & Variations"
+  },
+  {
+    "file": "09-prefix-suffix",
+    "label": "Prefix and suffix",
+    "section": "Prefix & Suffix"
+  },
+  {
+    "file": "13-clearable",
+    "label": "Clearable",
+    "section": "Clearable"
+  },
+  {
+    "file": "14-toggle-password-password",
+    "label": "Toggle password password",
+    "section": "Toggle password"
+  }
+]

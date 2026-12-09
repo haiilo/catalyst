@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-button",
+    "label": "Button",
+    "section": ""
+  },
+  {
+    "file": "02-variants-and-colors",
+    "label": "Variants and colors",
+    "section": "Variants and Colors"
+  },
+  {
+    "file": "08-sizes",
+    "label": "Sizes",
+    "section": "Sizes"
+  },
+  {
+    "file": "13-icons",
+    "label": "Icons",
+    "section": "Icons"
+  },
+  {
+    "file": "21-interaction-states",
+    "label": "Interaction states",
+    "section": "Interaction States"
+  },
+  {
+    "file": "24-links",
+    "label": "Links",
+    "section": "Links"
+  },
+  {
+    "file": "26-layout",
+    "label": "Layout",
+    "section": "Layout"
+  }
+]

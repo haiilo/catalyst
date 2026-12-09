@@ -1,0 +1,72 @@
+---
+title: "Color"
+description: "The Catalyst color palette, from base colors to the UI and theme tokens that components use. Colors convey meaning, importance and context in an interface."
+---
+
+Colors are one one most important core components of any functional design system. They are used to convey meaning, importance and context to an interface and build the backbone of everything that follows.
+
+Our color system is build around design tokens, which means they are split into 3 different types: **Base**, **Theme** and **UI**.
+
+## Base colors
+
+Base colors are the very first definition of the color system and store hard-coded values in them. They are used to later be referenced by other tokens (creating so called "Aliases") which makes it easier to update colors and create themes without adding more and more new color definitions.
+
+## Theme colors
+
+Theme colors are used to translate base colors into a semantic meaning. The most common case would be for example taking all "Greens" and building out a theme called "Success". This principles is followed for multiple themes.
+
+<Component path="colors/03-themes" />
+
+## Structure
+
+Each theme consists of 9 (3x3) color values in total, to make them usable for every component in the system. The logic behind these 9 colors looks like this:
+
+| **State ↓ / Type →** | **Background** | **Fill** | **Text** |
+|---|---|---|---|
+| **Default** | `bg` | `fill` | `text` |
+| **Hover** | `bgHover` | `fillHover` | `textHover` |
+| **Active** | `bgActive` | `fillActive` | `textActive` |
+
+To better understand each color definition, we can take our button as an example. Our default primary filled button looks like this:
+
+<Component path="colors/01-structure" />
+
+The button UI consist of a background and foreground (the label "Button). As you probably already thought, we are using the color `bg`to define the background and the `fill` color to set the foreground color. This is important to ensure enough color contrast to keep the default out-of-the-box appearance visually accessible.
+
+The third color definition `text` is used whenever you have text elements without a background to render. This comes in handy when the button variants `outlined` and `text`are used.
+
+<Component path="colors/02-structure" />
+
+Whenever the button is interacted with, the color definitions just swap to the respective color token in the matrix. Example: When you hover over the primary filled button, the background is set to `primary.bgHover`. Hover or press any button on this page to see it.
+
+All themes follow this structure, making it super simple to apply them to newly build components or swapping themes on the fly. Catalyst supports six different themes: **Primary**, **Secondary**, **Info**, **Success**, **Warning** and **Danger**.
+
+## UI colors
+
+UI colors are color definitions used for specific UI components throughout the system. They are currently divided into 3 groups: **Background**, **Border** and **Font**.
+
+These colors are also referencing the base color definitions and should be used consistently when building out interfaces.
+
+<Component path="colors/04-ui" />
+
+## Token reference
+
+For most components, colors are baked into them already. If you want to use colors to customize your interface, you can do so by using either design tokens or utility classes to apply them.
+
+Check out our page on using color as utilities to learn more.
+
+:::note
+**Important:** The tokens listed below are used internally and **should not be referenced in your project**.
+:::
+
+### Base palette
+
+<include>/_tokens/color-base.md</include>
+
+### UI tokens
+
+<include>/_tokens/color-ui.md</include>
+
+### Theme tokens
+
+<include>/_tokens/color-theme.md</include>

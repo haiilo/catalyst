@@ -1,0 +1,17 @@
+[
+  {
+    "file": "01-show-notifications",
+    "label": "Show Notifications",
+    "section": ""
+  },
+  {
+    "file": "02-placement-show-notifications",
+    "label": "Placement",
+    "section": "Placement"
+  },
+  {
+    "file": "03-light-mode-show-notifications",
+    "label": "Light mode",
+    "section": "Light mode"
+  }
+]

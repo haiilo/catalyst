@@ -1,0 +1,20 @@
+---
+title: "Navigation"
+description: "Navigation lists are built from native nav elements, Catalyst buttons and utility classes. Mark the current item with the active property on its button."
+---
+
+## Usage
+
+<Component path="navigation/01-example" />
+
+Use native HTML `nav` elements to create navigation components. Buttons with a `.cat-nav-item` class will spread over the full width of the parent and have their border radius removed. Use the `active` property on a button to add an active indicator. `nav` can be nicely integrated with `cat-card` or with `cat-dropdown` content.
+
+Utility classes `.cat-nav-head` and `.cat-nav-text` are available to add headlines and plain text respectively.
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Build navigation from the native `nav` element so assistive technologies announce it as a navigation landmark. Give each `nav` an `aria-label` when a page has more than one.
+- Mark the current page with the `a11y-current` property of `cat-button`, for example `a11y-current="page"`. The `active` property only changes the look.
+- Nav items are buttons, so they receive focus with `Tab` and are activated with `Enter` or `Space`.

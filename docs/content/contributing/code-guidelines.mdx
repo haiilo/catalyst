@@ -1,0 +1,60 @@
+---
+title: "Code Guidelines"
+description: "Guidelines for Catalyst styles and TypeScript: use REM units for sizes, margins and paddings, and add return types to public and protected methods."
+---
+
+Below you find a short list of additional guidelines that are not actively enforced (yet), but will help you write better and more maintainable styles:
+
+- **Do** add return types to public and protected methods.
+- **Do not** add return types to private methods.
+
+Below you find a short list of additional guidelines that are not actively enforced (yet), but will help you write better and more maintainable styles:
+
+- **Do** use REM units for all sizes, margins and paddings
+- **Do not** use REM units for...
+    - ...shadows
+  - ...border widths
+  - ...focus outline widths
+
+We follow established best practices from the sources listed below. Please follow them as close as possible and take your time to read through them. Here is a (non exhaustive) list of the most important rules.
+
+## File structure
+
+- One component per file.
+- One component per directory.
+- Implementation, styles **and tests** of a component should live in the same directory.
+
+## Naming
+
+- Components are using **"cat"** as prefix.
+- Component classes are not prefixed.
+- `@Event()` callbacks are named `on...` (e.g. `onClick()`)
+- `@Listen()` callbacks are named `on...Changed` (e.g. `onActiveChanged()`)
+
+## Code structure
+
+1. Own properties
+2. `@Element()` host reference
+3. `@State()` variables
+4. `@Prop()` variables and (possible) their `@Watch` counterparts
+5. `@Event()` callbacks
+6. Component lifecycle events
+7. `@Listen` methods
+8. `@Method` methods
+9. Local methods
+10. `render()` function
+11. Private methods
+
+## Implementation
+
+- Create a **shadow root** to encapsulate styles.
+- Set a `:host` display style (e.g. `block`, `inline-block`, `flex`) unless you prefer the default of `inline`.
+- Add a `:host` display style that respects the `hidden` attribute.
+- Do not override author-set, global attributes.
+- Make `@Prop()` boolean variables `false` by default.
+
+## Further readings
+
+- **Stencil Style Guide:** https://stenciljs.com/docs/style-guide
+- **Custom Element Best Practices:** https://developers.google.com/web/fundamentals/web-components/best-practices
+- **Web Components Best Practices:** https://www.webcomponents.org/community/articles/web-components-best-practices

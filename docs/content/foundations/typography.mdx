@@ -1,0 +1,83 @@
+---
+title: "Typography"
+description: "Type families, font weights and the text styles that ship with Catalyst, including the .cat-h1 to .cat-h6 headline classes."
+---
+
+## Headlines
+
+Use `.cat-h{n}` to easily apply headline styles with *n* ranging from 1 to 6. These classes will set the *font-family*, *font-size*, *line-height* and *color*.
+
+## Body text
+
+Use `.cat-text-{size}` to easily apply body text styles with different sizes with *size* ranging from `xs` to `xl`.  These classes will set the *font-size* and *line-height*. We are assuming that the correct *color* and *font-family* are inherited.
+
+## Monospace
+
+Use `.cat-mono-{size}` to easily apply monospace styles with *size* ranging from `xs` to `xl`. These classes will set the *font-family*, *font-size*, *line-height* and *color*.
+
+## Lead
+
+Make a paragraph stand out by adding `.cat-lead`.
+
+## Inline text elements
+
+Use common inline HTML5 elements to add semantic meaning to textual content.
+
+## Lists
+
+Remove the default `list-style` and left margin on list items (immediate children only) using the `.cat-plain` helper class. **This only applies to immediate children list items**, meaning you will need to add the class for any nested lists as well.
+
+## Blockquotes
+
+For quoting blocks of content from another source within your document. Wrap `<blockquote>` around any HTML as the quote.
+
+## Inline code
+
+Wrap inline snippets of code with `<code>`. Be sure to escape HTML angle brackets.
+
+## Code blocks
+
+Use `<pre>`s for multiple lines of code. Once again, be sure to escape any angle brackets in the code for proper rendering.
+
+## User input
+
+Use the `<kbd>` to indicate input that is typically entered via keyboard.
+
+## Text alignment
+
+Easily realign text to components with text alignment classes. For left, right, and center alignment, classes are available.
+
+## User selection
+
+Use utility classes to control the user selection options for textual content.
+
+## Text ellipsis
+
+Text ellipsis utilities prevent text from overflowing and also allow for multiline ellipsis with `.cat-ellipsis-{n}` with *n* ranging from 1 to 5 with `.cat-ellipsis-1` being an alias for `.cat-ellipsis`.
+
+## Word break
+
+Prevent long strings of text from breaking your components' layout by using `.cat-break-word` to set `word-wrap: break-word` and `word-break: break-word`. We use `word-wrap` instead of the more common `overflow-wrap` for wider browser support, and add the deprecated `word-break: break-word` to avoid issues with flex containers.
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `font.family.base` | fontFamily | `Lato` |
+| `font.family.mono` | fontFamily | empty, set your own |
+| `font.family.emoji` | fontFamily | empty, set your own |
+
+The base family is Lato. Its web fonts are in the tokens package, as `woff` and `woff2` files for the regular, italic and weights from Thin to Black. Monospace and emoji families have no default. Until you set them, Catalyst uses its fallback stacks: a system monospace stack (SFMono-Regular, Menlo, Consolas, and so on) and a system emoji stack.
+
+The heading font is not a token. Set the `--cat-font-family-head` CSS custom property to change it. It has no default value.
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `font.weight.mono` | fontWeight | `400` |
+| `font.weight.body` | fontWeight | `400` |
+| `font.weight.head` | fontWeight | `600` |
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `font.decoration.linkButtonHover` | fontDecoration | `underline` |
+| `font.decoration.linkButton` | fontDecoration | `none` |
+| `font.decoration.linkHover` | fontDecoration | `underline` |
+| `font.decoration.link` | fontDecoration | `none` |

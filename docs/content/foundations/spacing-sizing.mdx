@@ -1,0 +1,99 @@
+---
+title: "Spacing & sizing"
+description: "Spacing, border radius, modal and screen width, opacity and z-index tokens that Catalyst components are built from, with their values in one place."
+---
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.border.radius.s` | dimension | `0.125rem` |
+| `size.border.radius.m` | dimension | `0.25rem` |
+| `size.border.radius.l` | dimension | `0.5rem` |
+
+## Head
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.font.head.6` | dimension | `0.875rem` |
+| `size.font.head.5` | dimension | `0.9375rem` |
+| `size.font.head.4` | dimension | `1.125rem` |
+| `size.font.head.3` | dimension | `1.25rem` |
+| `size.font.head.2` | dimension | `1.5rem` |
+| `size.font.head.1` | dimension | `1.75rem` |
+| `size.line.head.6` | dimension | `1rem` |
+| `size.line.head.5` | dimension | `1.25rem` |
+| `size.line.head.4` | dimension | `1.5rem` |
+| `size.line.head.3` | dimension | `1.5rem` |
+| `size.line.head.2` | dimension | `1.75rem` |
+| `size.line.head.1` | dimension | `2rem` |
+
+## Body
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.font.body.xs` | dimension | `0.75rem` |
+| `size.font.body.s` | dimension | `0.875rem` |
+| `size.font.body.m` | dimension | `0.9375rem` |
+| `size.font.body.l` | dimension | `1.125rem` |
+| `size.font.body.xl` | dimension | `1.25rem` |
+| `size.line.body.xs` | dimension | `1rem` |
+| `size.line.body.s` | dimension | `1.125rem` |
+| `size.line.body.m` | dimension | `1.25rem` |
+| `size.line.body.l` | dimension | `1.5rem` |
+| `size.line.body.xl` | dimension | `1.5rem` |
+
+## Mono
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.font.mono.xs` | dimension | `0.625rem` |
+| `size.font.mono.s` | dimension | `0.75rem` |
+| `size.font.mono.m` | dimension | `0.875rem` |
+| `size.font.mono.l` | dimension | `0.9375rem` |
+| `size.font.mono.xl` | dimension | `1.125rem` |
+| `size.line.mono.xs` | dimension | `0.875rem` |
+| `size.line.mono.s` | dimension | `1rem` |
+| `size.line.mono.m` | dimension | `1.125rem` |
+| `size.line.mono.l` | dimension | `1.25rem` |
+| `size.line.mono.xl` | dimension | `1.5rem` |
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.modal.l` | dimension | `800px` |
+| `size.modal.m` | dimension | `600px` |
+| `size.modal.s` | dimension | `400px` |
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.screen.xl` | dimension | `1400px` |
+| `size.screen.l` | dimension | `1200px` |
+| `size.screen.m` | dimension | `992px` |
+| `size.screen.s` | dimension | `768px` |
+| `size.screen.xs` | dimension | `540px` |
+
+:::note
+**Important:** The tokens listed below are used internally and **should not be referenced in your project**.
+:::
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `size.spacing.xs` | dimension | `0.25rem` |
+| `size.spacing.s` | dimension | `0.5rem` |
+| `size.spacing.m` | dimension | `1rem` |
+| `size.spacing.l` | dimension | `1.5rem` |
+| `size.spacing.xl` | dimension | `2rem` |
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `opacity.tooltip` | opacity | `1` |
+| `opacity.backdrop` | opacity | `0.4` |
+| `opacity.disabled` | opacity | `0.65` |
+
+## Z-index
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `z-index.base` | number | `1000` |
+| `z-index.dropdown` | number | `100` |
+| `z-index.tooltip` | number | `200` |
+
+Use the `cat-z-index($key)` SCSS function instead of reading the tokens directly. It returns the base value plus the offset for the key, so `cat-z-index('dropdown')` gives `1100` and `cat-z-index('tooltip')` gives `1200`. Dropdowns and selects use the dropdown offset, and tooltips use the tooltip offset.

@@ -12,6 +12,9 @@ export type TooltipPlacement = Placement;
  * Tooltips display additional information when the user hovers over or
  * interacts with a trigger element. The tooltip can be customized with
  * different placements, sizes, and styles.
+ *
+ * @slot - The trigger element the tooltip belongs to.
+ * @slot content - Rich tooltip content. Replaces the text of the content property.
  */
 @Component({
   tag: 'cat-tooltip',

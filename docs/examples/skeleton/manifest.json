@@ -1,0 +1,27 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-variants-shapes",
+    "label": "Shapes",
+    "section": "Variants"
+  },
+  {
+    "file": "05-variants-text",
+    "label": "Text",
+    "section": "Variants"
+  },
+  {
+    "file": "07-sizes",
+    "label": "Sizes",
+    "section": "Sizes"
+  },
+  {
+    "file": "08-effects",
+    "label": "Effects",
+    "section": "Effects"
+  }
+]

@@ -106,6 +106,7 @@ Type: `Promise<void>`
 
 | Slot        | Description                                                                                                          |
 | ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| `"addon"`   | Optional element displayed after the input field, for example an action button.                                      |
 | `"counter"` | Custom counter element to be displayed in the top right corner of the label.                                         |
 | `"hint"`    | Optional hint element to be displayed with the input.                                                                |
 | `"label"`   | The slotted label. If both the label property and the label slot are present, only the label slot will be displayed. |

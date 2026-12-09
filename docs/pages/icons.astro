@@ -1,0 +1,364 @@
+---
+// Icon browser: every icon of @haiilo/catalyst-icons, rendered at build time (so it also works
+// without JavaScript), with search, a few filters and a button that copies the `icon` attribute.
+import RootLayout from "blume/components/layout/RootLayout.astro";
+import data from "blume:data";
+import { ci } from "@haiilo/catalyst-icons/dist/js/icons.object.js";
+
+const { config } = data;
+const collator = new Intl.Collator("en", { numeric: true });
+
+// Some monochrome icons hard-code a black fill, which vanishes on a dark theme. Let them follow
+// the text color, but leave icons with real colors (brands, flags, reactions) alone.
+const BLACK = /fill="(?:#000|#000000|black)"/g;
+const COLOR = /(?:fill|stroke)="([^"]+)"/g;
+const themed = (svg: string) => {
+  const colors = [...svg.matchAll(COLOR)].map((match) => match[1].toLowerCase());
+  const mono = colors.every((color) => ["none", "#000", "#000000", "black", "currentcolor"].includes(color));
+  return mono ? svg.replace(BLACK, 'fill="currentColor"') : svg;
+};
+
+const icons = Object.entries(ci as Record<string, string>)
+  .sort(([a], [b]) => collator.compare(a, b))
+  .map(([name, svg]) => ({
+    name,
+    svg: themed(svg),
+    kinds: [
+      name.endsWith("-outlined") ? "outlined" : "",
+      name.endsWith("-filled") ? "filled" : "",
+      name.startsWith("16-") ? "small" : "",
+      name.startsWith("flag-") ? "flag" : "",
+    ].filter(Boolean),
+  }));
+
+const count = (kind: string) => icons.filter((icon) => icon.kinds.includes(kind)).length;
+const filters = [
+  { id: "all", label: "All", count: icons.length },
+  { id: "outlined", label: "Outlined", count: count("outlined") },
+  { id: "filled", label: "Filled", count: count("filled") },
+  { id: "small", label: "16 px", count: count("small") },
+  { id: "flag", label: "Flags", count: count("flag") },
+];
+
+// RootLayout does not derive the canonical URL or the share card from the site URL the way
+// the generated pages do, so pass both. Blume writes the card for every static custom page.
+const siteUrl = config.site ? config.site.replace(/\/$/u, "") : null;
+const canonical = siteUrl ? `${siteUrl}/icons` : null;
+const ogImage = siteUrl ? `${siteUrl}/og/icons.png` : null;
+
+const description = `All ${icons.length} icons of the Catalyst icon set. Search by name and copy the value for the icon attribute.`;
+---
+
+<RootLayout
+  site={{ title: config.title, description: config.description }}
+  logo={config.logo}
+  banner={config.banner}
+  navigation={data.navigation}
+  page={{ title: "Icon browser", description, route: "/icons" }}
+  headings={[]}
+  themeMode={config.theme.mode}
+  searchEnabled={config.search.enabled}
+  indexable={true}
+  siteUrl={siteUrl}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogGenerated={Boolean(ogImage)}
+>
+  <section class="icon-browser">
+    <h1>Icons</h1>
+    <p class="icon-browser-lead">
+      {description} Use the name as the <code>icon</code> attribute of <code>cat-icon</code>,
+      <code>cat-button</code> and other components. See <a href="/foundations/icons">Icons</a> for
+      styles, sizes and custom icons.
+    </p>
+
+    <div class="icon-browser-tools">
+      <label class="icon-browser-search">
+        <span class="icon-browser-sr">Search icons</span>
+        <input type="search" id="icon-search" placeholder="Search icons" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="icon-browser-filters" role="group" aria-label="Filter icons">
+        {
+          filters.map((filter, index) => (
+            <button type="button" data-filter={filter.id} aria-pressed={index === 0 ? "true" : "false"}>
+              {filter.label} <span>{filter.count}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="icon-browser-status" id="icon-status" aria-live="polite">{icons.length} icons</p>
+
+    <ul class="icon-browser-grid" id="icon-grid">
+      {
+        icons.map((icon) => (
+          <li data-name={icon.name} data-kinds={icon.kinds.join(" ")}>
+            <button type="button" data-copy={icon.name} aria-label={`Copy icon="${icon.name}"`} title={`icon="${icon.name}"`}>
+              <Fragment set:html={icon.svg} />
+              <span>{icon.name}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="icon-browser-empty" id="icon-empty" hidden>No icons match your search.</p>
+    <p class="icon-browser-toast" id="icon-toast" role="status" aria-live="polite"></p>
+  </section>
+</RootLayout>
+
+<style is:global>
+  .icon-browser {
+    margin: 0 auto;
+    max-width: 72rem;
+    min-height: 70vh;
+    padding: 3rem 1rem 5rem;
+    color: var(--blume-foreground);
+  }
+  .icon-browser h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .icon-browser-lead {
+    margin: 0 0 1.5rem;
+    max-width: 44rem;
+    color: var(--blume-muted-foreground);
+    line-height: 1.6;
+  }
+  .icon-browser-lead code {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.3rem;
+    background: var(--blume-muted);
+    color: var(--blume-foreground);
+    font-size: 0.85em;
+  }
+  .icon-browser-lead a {
+    color: var(--blume-foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .icon-browser-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .icon-browser-search {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+  .icon-browser-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .icon-browser-search input {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--blume-border);
+    border-radius: 0.5rem;
+    background: var(--blume-background);
+    color: var(--blume-foreground);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .icon-browser-search input:focus-visible,
+  .icon-browser button:focus-visible {
+    outline: 2px solid var(--blume-accent);
+    outline-offset: 2px;
+  }
+  .icon-browser-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .icon-browser-filters button {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--blume-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--blume-muted-foreground);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .icon-browser-filters button span {
+    margin-left: 0.2rem;
+    opacity: 0.7;
+  }
+  .icon-browser-filters button[aria-pressed="true"] {
+    border-color: var(--blume-foreground);
+    background: var(--blume-muted);
+    color: var(--blume-foreground);
+  }
+  .icon-browser-status {
+    margin: 1rem 0 0.75rem;
+    color: var(--blume-muted-foreground);
+    font-size: 0.8rem;
+  }
+  .icon-browser-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .icon-browser-grid li[hidden] {
+    display: none;
+  }
+  .icon-browser-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    height: 100%;
+    padding: 1rem 0.4rem 0.75rem;
+    border: 1px solid var(--blume-border);
+    border-radius: 0.6rem;
+    background: var(--blume-background);
+    color: var(--blume-foreground);
+    cursor: pointer;
+    transition: background-color 0.12s;
+  }
+  .icon-browser-grid button:hover {
+    background: var(--blume-muted);
+  }
+  .icon-browser-grid svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    /* Some icons color themselves with this variable, which the components define. */
+    --link-color: var(--blume-accent);
+  }
+  /* Icons without a root fill follow the text color; brand icons and flags set their own fills. */
+  .icon-browser-grid svg:not([fill]) {
+    fill: currentColor;
+  }
+  .icon-browser-grid button span {
+    max-width: 100%;
+    color: var(--blume-muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .icon-browser-empty {
+    margin: 3rem 0;
+    color: var(--blume-muted-foreground);
+    text-align: center;
+  }
+  .icon-browser-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translate(-50%, 0.5rem);
+    margin: 0;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--blume-foreground);
+    color: var(--blume-background);
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .icon-browser-toast[data-visible="true"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (max-width: 40rem) {
+    .icon-browser {
+      padding-top: 2rem;
+    }
+    .icon-browser h1 {
+      font-size: 1.75rem;
+    }
+    .icon-browser-grid {
+      grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const grid = document.getElementById("icon-grid") as HTMLElement;
+  const search = document.getElementById("icon-search") as HTMLInputElement;
+  const status = document.getElementById("icon-status") as HTMLElement;
+  const empty = document.getElementById("icon-empty") as HTMLElement;
+  const toast = document.getElementById("icon-toast") as HTMLElement;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const items = Array.from(grid.querySelectorAll<HTMLLIElement>("li"));
+  let kind = "all";
+
+  const apply = () => {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      const name = item.dataset.name ?? "";
+      const visible =
+        (kind === "all" || (item.dataset.kinds ?? "").split(" ").includes(kind)) &&
+        terms.every((term) => name.includes(term));
+      item.hidden = !visible;
+      if (visible) shown += 1;
+    }
+    status.textContent = `${shown} ${shown === 1 ? "icon" : "icons"}`;
+    empty.hidden = shown > 0;
+  };
+
+  search.addEventListener("input", apply);
+  for (const button of filterButtons) {
+    button.addEventListener("click", () => {
+      kind = button.dataset.filter ?? "all";
+      for (const other of filterButtons) other.setAttribute("aria-pressed", String(other === button));
+      apply();
+    });
+  }
+
+  let toastTimer: number | undefined;
+  const announce = (message: string) => {
+    toast.textContent = message;
+    toast.dataset.visible = "true";
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.dataset.visible = "false";
+    }, 1600);
+  };
+
+  // The clipboard API needs a secure context; fall back to a hidden textarea elsewhere.
+  const copy = async (text: string) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    if (!done) throw new Error("copy command was rejected");
+  };
+
+  grid.addEventListener("click", async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>("[data-copy]");
+    if (!button) return;
+    const value = `icon="${button.dataset.copy}"`;
+    try {
+      await copy(value);
+      announce(`Copied ${value}`);
+    } catch (error) {
+      console.error("Could not copy the icon name", error);
+      announce("Copy failed. Select the name instead.");
+    }
+  });
+</script>

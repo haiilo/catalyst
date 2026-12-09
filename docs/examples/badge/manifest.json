@@ -1,0 +1,32 @@
+[
+  {
+    "file": "01-important",
+    "label": "Important",
+    "section": ""
+  },
+  {
+    "file": "02-variants-and-colors",
+    "label": "Variants and colors",
+    "section": "Variants and Colors"
+  },
+  {
+    "file": "08-sizes",
+    "label": "Sizes",
+    "section": "Sizes"
+  },
+  {
+    "file": "13-icons",
+    "label": "Icons",
+    "section": "Icons"
+  },
+  {
+    "file": "21-appearance",
+    "label": "Appearance",
+    "section": "Appearance"
+  },
+  {
+    "file": "23-pulse",
+    "label": "Pulse",
+    "section": "Pulse"
+  }
+]

@@ -31,6 +31,7 @@ export interface FormatDateMaskOptions {
  * @slot hint - Optional hint element to be displayed with the input.
  * @slot label - The slotted label. If both the label property and the label slot are present, only the label slot will be displayed.
  * @slot counter - Custom counter element to be displayed in the top right corner of the label.
+ * @slot addon - Optional element displayed after the input field, for example an action button.
  * @part label - The native label element.
  * @part input - The native input element.
  * @part prefix - The text prefix.

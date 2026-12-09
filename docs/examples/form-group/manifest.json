@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-alignment",
+    "label": "Alignment",
+    "section": "Alignment"
+  },
+  {
+    "file": "02-alignment-40",
+    "label": "Alignment 40%",
+    "section": "Alignment"
+  },
+  {
+    "file": "03-manually-setting-the-marker",
+    "label": "Manually setting the marker",
+    "section": "Manually setting the marker"
+  },
+  {
+    "file": "04-manually-setting-the-marker",
+    "label": "Manually setting the marker",
+    "section": "Manually setting the marker"
+  },
+  {
+    "file": "05-manually-setting-the-marker",
+    "label": "Manually setting the marker",
+    "section": "Manually setting the marker"
+  },
+  {
+    "file": "06-auto-marker",
+    "label": "Auto marker",
+    "section": "Auto marker"
+  },
+  {
+    "file": "07-auto-marker",
+    "label": "Auto marker",
+    "section": "Auto marker"
+  }
+]

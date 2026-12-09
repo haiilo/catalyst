@@ -1,0 +1,106 @@
+---
+title: Installation
+description: "Install Catalyst from npm, register the web components, load the stylesheet and the icon set. The steps are the same for every framework."
+---
+
+Catalyst is published to npm. The three steps below are the same for every
+framework; the [Angular](/frameworks/angular) and [React](/frameworks/react)
+guides add the wrapper-specific parts.
+
+## 1. Install the packages
+
+```bash
+npm install @haiilo/catalyst @haiilo/catalyst-icons
+```
+
+`@haiilo/catalyst` depends on `@haiilo/catalyst-tokens`, so the design tokens
+come along automatically. Add `@haiilo/catalyst-icons` only if you want the
+standard icon set.
+
+## 2. Register the components
+
+Web components have to be defined before the browser can render them. The
+loader in `@haiilo/catalyst/loader` registers every `cat-*` element and lazily
+loads the code each one needs.
+
+```ts
+import { defineCustomElements } from "@haiilo/catalyst/loader";
+
+defineCustomElements();
+```
+
+Call it once, as early as possible — in a plain page that is a module script,
+in Angular `main.ts` or `APP_INITIALIZER`, in React the entry module.
+
+## 3. Load the styles and fonts
+
+The components ship as shadow DOM elements with their own styles, but the
+**global** stylesheet carries the design tokens, the font faces and the small
+reset that the components rely on. Load it once per page:
+
+```html
+<link rel="stylesheet" href="/node_modules/@haiilo/catalyst/dist/catalyst/catalyst.css" />
+```
+
+For a bundler that understands CSS packages, import it instead:
+
+```ts
+import "@haiilo/catalyst/dist/catalyst/catalyst.css";
+```
+
+If you compile Sass yourself, import the stylesheet from source and point
+`$cat-font-path` at the fonts the package ships — otherwise the browser cannot
+find the Lato files:
+
+```scss
+$cat-font-path: "~@haiilo/catalyst/dist/catalyst/assets/fonts";
+@import "@haiilo/catalyst/dist/catalyst/scss/index";
+```
+
+## 4. Register the icons
+
+Icons are not bundled with the components; the icon set is a separate package
+that you hand to the registry once. Skipping this step leaves `icon` props
+empty.
+
+```ts
+import { catIconRegistry } from "@haiilo/catalyst";
+import { ci } from "@haiilo/catalyst-icons";
+
+catIconRegistry.addIcons(ci);
+```
+
+## Optional: built-in strings and formatting
+
+Components such as the datepicker, pagination and select render translated
+strings and format dates per locale. English is the default; to change it, set
+the entries you care about — anything you leave out falls back to English.
+
+```ts
+import { catI18nRegistry } from "@haiilo/catalyst";
+
+catI18nRegistry.set({
+  "pagination.prev": "Previous",
+  "pagination.next": "Next",
+  "dialog.close": "Close",
+});
+```
+
+See [Internationalization](/foundations/internationalization) for the full key
+list and locale handling.
+
+## Verifying the setup
+
+Render a component and check that it is upgraded — the element gets a
+`hydrated` class once the loader has defined it:
+
+```html
+<cat-button id="probe">Save</cat-button>
+<script>
+  customElements.whenDefined("cat-button").then(() => console.log("ready"));
+</script>
+```
+
+If the component renders as unstyled text, the loader ran but the global
+stylesheet did not, or it ran before the element was connected. The
+[troubleshooting notes](/foundations/debugging) cover both.

@@ -1,0 +1,736 @@
+{
+  "button": [
+    {
+      "file": "02-variants-and-colors",
+      "label": "Variants and colors",
+      "section": "Variants and Colors",
+      "sources": [
+        "02-variants-and-colors-primary",
+        "03-variants-and-colors-secondary",
+        "04-variants-and-colors-danger",
+        "05-variants-and-colors-warning",
+        "06-variants-and-colors-success",
+        "07-variants-and-colors-info"
+      ]
+    },
+    {
+      "file": "08-sizes",
+      "label": "Sizes",
+      "section": "Sizes",
+      "sources": [
+        "08-sizes-extra-small",
+        "09-sizes-small",
+        "10-sizes-medium",
+        "11-sizes-large",
+        "12-sizes-extra-large"
+      ]
+    },
+    {
+      "file": "13-icons",
+      "label": "Icons",
+      "section": "Icons",
+      "sources": [
+        "13-icons-prefix",
+        "14-icons-icon-right",
+        "15-icons-icon-only",
+        "16-icons-icon-only-extra-small",
+        "17-icons-icon-only-small",
+        "18-icons-icon-only-medium",
+        "19-icons-icon-only-large",
+        "20-icons-icon-only-extra-large"
+      ],
+      "markup": "<cat-button icon=\"check-circle-outlined\">Prefix</cat-button>\n<cat-button icon=\"check-circle-outlined\" icon-right=\"true\">Suffix</cat-button>\n<cat-button icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-button>"
+    },
+    {
+      "file": "21-interaction-states",
+      "label": "Interaction states",
+      "section": "Interaction States",
+      "sources": [
+        "21-interaction-states-disabled",
+        "22-interaction-states-loading",
+        "23-interaction-states-active"
+      ]
+    },
+    {
+      "file": "24-links",
+      "label": "Links",
+      "section": "Links",
+      "sources": [
+        "24-links-google",
+        "25-links-google-ext"
+      ]
+    }
+  ],
+  "badge": [
+    {
+      "file": "02-variants-and-colors",
+      "label": "Variants and colors",
+      "section": "Variants and Colors",
+      "sources": [
+        "02-variants-and-colors-primary",
+        "03-variants-and-colors-secondary",
+        "04-variants-and-colors-danger",
+        "05-variants-and-colors-warning",
+        "06-variants-and-colors-success",
+        "07-variants-and-colors-info"
+      ]
+    },
+    {
+      "file": "08-sizes",
+      "label": "Sizes",
+      "section": "Sizes",
+      "sources": [
+        "08-sizes-extra-small",
+        "09-sizes-small",
+        "10-sizes-medium",
+        "11-sizes-large",
+        "12-sizes-extra-large"
+      ]
+    },
+    {
+      "file": "13-icons",
+      "label": "Icons",
+      "section": "Icons",
+      "sources": [
+        "13-icons-prefix",
+        "14-icons-icon-right",
+        "15-icons-icon-only",
+        "16-icons-icon-only-extra-small",
+        "17-icons-icon-only-small",
+        "18-icons-icon-only-medium",
+        "19-icons-icon-only-large",
+        "20-icons-icon-only-extra-large"
+      ],
+      "markup": "<cat-badge icon=\"sparkle-filled\">Prefix</cat-badge>\n<cat-badge icon=\"sparkle-filled\" icon-right=\"true\">Suffix</cat-badge>\n<cat-badge icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-badge>"
+    },
+    {
+      "file": "23-pulse",
+      "label": "Pulse",
+      "section": "Pulse",
+      "sources": [
+        "23-pulse-important",
+        "24-pulse-outlined",
+        "25-pulse-danger"
+      ]
+    },
+    {
+      "file": "21-appearance",
+      "label": "Appearance",
+      "section": "Appearance",
+      "sources": [
+        "21-appearance-true",
+        "22-appearance-extra-small"
+      ],
+      "markup": "<cat-badge round=\"true\">Round</cat-badge>\n<cat-badge round=\"true\" size=\"xs\">3</cat-badge>\n<cat-badge round=\"true\" size=\"s\" color=\"danger\">12</cat-badge>"
+    }
+  ],
+  "avatar": [
+    {
+      "file": "03-sizing",
+      "label": "Sizing",
+      "section": "Sizing",
+      "sources": [
+        "03-sizing-extra-small",
+        "04-sizing-small",
+        "05-sizing-medium",
+        "06-sizing-large",
+        "07-sizing-extra-large"
+      ]
+    },
+    {
+      "file": "12-linking",
+      "label": "Linking",
+      "section": "Linking",
+      "sources": [
+        "12-linking",
+        "13-linking"
+      ]
+    },
+    {
+      "file": "08-variations",
+      "label": "Variations",
+      "section": "Variations",
+      "sources": [
+        "08-variations",
+        "09-variations",
+        "10-variations",
+        "11-variations"
+      ],
+      "markup": "<cat-avatar label=\"John Doe\"></cat-avatar>\n<cat-avatar label=\"John Doe\" initials=\"U\"></cat-avatar>\n<cat-avatar label=\"John Doe\" icon=\"sparkle-filled\"></cat-avatar>\n<cat-avatar label=\"John Doe\" round style=\"--cat-avatar-bg: #006b7a; --cat-avatar-fill: #ffffff\"></cat-avatar>"
+    }
+  ],
+  "icon": [
+    {
+      "file": "03-colors",
+      "label": "Colors",
+      "section": "Colors",
+      "sources": [
+        "03-colors",
+        "04-colors",
+        "05-colors"
+      ]
+    },
+    {
+      "file": "06-sizes",
+      "label": "Sizes",
+      "section": "Sizes",
+      "sources": [
+        "06-sizes-extra-small",
+        "07-sizes-small",
+        "08-sizes-medium",
+        "09-sizes-large",
+        "10-sizes-extra-large",
+        "11-sizes-inline"
+      ]
+    }
+  ],
+  "spinner": [
+    {
+      "file": "02-colors",
+      "label": "Colors",
+      "section": "Colors",
+      "sources": [
+        "02-colors",
+        "03-colors",
+        "04-colors"
+      ]
+    },
+    {
+      "file": "05-sizes",
+      "label": "Sizes",
+      "section": "Sizes",
+      "sources": [
+        "05-sizes-extra-small",
+        "06-sizes-small",
+        "07-sizes-medium",
+        "08-sizes-large",
+        "09-sizes-extra-large",
+        "10-sizes-inline"
+      ]
+    }
+  ],
+  "aspect-ratio": [
+    {
+      "file": "01-ratios",
+      "label": "Ratios",
+      "section": "Ratios",
+      "sources": [
+        "01-1x1",
+        "02-4x3",
+        "03-16x9",
+        "04-21x9",
+        "05-3x1",
+        "06-6x1"
+      ]
+    }
+  ],
+  "border": [
+    {
+      "file": "01-border-shorthand",
+      "label": "Border shorthand",
+      "section": "Border shorthand",
+      "sources": [
+        "01-border-shorthand-light",
+        "02-border-shorthand-default",
+        "03-border-shorthand-dark"
+      ]
+    },
+    {
+      "file": "04-border-radius",
+      "label": "Border radius",
+      "section": "Border radius",
+      "sources": [
+        "04-border-radius-0",
+        "05-border-radius-s",
+        "06-border-radius-m",
+        "07-border-radius-l",
+        "08-border-radius-full"
+      ]
+    }
+  ],
+  "spacing": [
+    {
+      "file": "01-margins",
+      "label": "Margins",
+      "section": "Margins",
+      "sources": [
+        "01-margins-xs",
+        "02-margins-s",
+        "03-margins-m",
+        "04-margins-l",
+        "05-margins-xl"
+      ]
+    },
+    {
+      "file": "06-paddings",
+      "label": "Paddings",
+      "section": "Paddings",
+      "sources": [
+        "06-paddings-xs",
+        "07-paddings-s",
+        "08-paddings-m",
+        "09-paddings-l",
+        "10-paddings-xl"
+      ]
+    }
+  ],
+  "elevation": [
+    {
+      "file": "01-levels",
+      "label": "Levels",
+      "section": "Levels",
+      "sources": [
+        "01-1",
+        "02-2",
+        "03-3",
+        "04-4",
+        "05-5",
+        "06-6",
+        "07-7"
+      ]
+    },
+    {
+      "file": "08-hover-states-and-transitions",
+      "label": "Hover states and transitions",
+      "section": "Hover states and transitions",
+      "sources": [
+        "08-hover-states-and-transitions-1",
+        "09-hover-states-and-transitions-2",
+        "10-hover-states-and-transitions-3",
+        "11-hover-states-and-transitions-4",
+        "12-hover-states-and-transitions-5",
+        "13-hover-states-and-transitions-6",
+        "14-hover-states-and-transitions-7"
+      ]
+    }
+  ],
+  "color": [
+    {
+      "file": "01-background-color",
+      "label": "Background color",
+      "section": "Background color",
+      "sources": [
+        "01-background-color",
+        "02-background-color"
+      ]
+    },
+    {
+      "file": "03-text-color",
+      "label": "Text color",
+      "section": "Text color",
+      "sources": [
+        "03-text-color",
+        "04-text-color",
+        "05-text-color",
+        "06-text-color-cat-muted"
+      ]
+    },
+    {
+      "file": "07-reset-color",
+      "label": "Reset color",
+      "section": "Reset color",
+      "sources": [
+        "07-reset-color",
+        "08-reset-color"
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "file": "01-flex-direction",
+      "label": "Flex direction",
+      "section": "Flex Direction",
+      "sources": [
+        "01-flex-direction-01-02-03",
+        "02-flex-direction-01-02-03"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "03-flex-wrap",
+      "label": "Flex wrap",
+      "section": "Flex Wrap",
+      "sources": [
+        "03-flex-wrap-01-02-03-04-05",
+        "04-flex-wrap-01-02-03-04-05"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "05-flex-grow-shrink-basis",
+      "label": "Flex grow, shrink and basis",
+      "section": "Flex Grow, Shrink & Basis",
+      "sources": [
+        "05-flex-grow-shrink-basis-01-02-wide-content-03",
+        "06-flex-grow-shrink-basis-01-02-wide-content-03"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "10-gap",
+      "label": "Gap",
+      "section": "Gap",
+      "sources": [
+        "10-setting-the-gap-between-elements-01-02-03",
+        "11-setting-the-gap-between-elements-01-02-03-04",
+        "12-changing-row-and-column-gaps-independently-01-02-03-04"
+      ],
+      "layout": "column"
+    }
+  ],
+  "typography": [
+    {
+      "file": "01-headlines",
+      "label": "Headlines",
+      "section": "Headlines",
+      "sources": [
+        "01-headlines-cat-h1-text",
+        "02-headlines-cat-h2-text",
+        "03-headlines-cat-h3-text",
+        "04-headlines-cat-h4-text",
+        "05-headlines-cat-h5-text",
+        "06-headlines-cat-h6-text"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "07-body-text",
+      "label": "Body text",
+      "section": "Body text",
+      "sources": [
+        "07-body-text-cat-text-xl-text",
+        "08-body-text-cat-text-l-text",
+        "09-body-text-cat-text-m-text",
+        "10-body-text-cat-text-s-text",
+        "11-body-text-cat-text-xs-text"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "12-monospace",
+      "label": "Monospace",
+      "section": "Monospace",
+      "sources": [
+        "12-monospace-cat-mono-xl-text",
+        "13-monospace-cat-mono-l-text",
+        "14-monospace-cat-mono-m-text",
+        "15-monospace-cat-mono-s-text",
+        "16-monospace-cat-mono-xs-text"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "18-inline-text-elements",
+      "label": "Inline text elements",
+      "section": "Inline text elements",
+      "sources": [
+        "18-inline-text-elements",
+        "19-inline-text-elements",
+        "20-inline-text-elements",
+        "21-inline-text-elements",
+        "22-inline-text-elements",
+        "23-inline-text-elements",
+        "24-inline-text-elements-this-line-rendered-as-bold-text",
+        "25-inline-text-elements"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "27-blockquotes",
+      "label": "Blockquotes",
+      "section": "Blockquotes",
+      "sources": [
+        "27-blockquotes",
+        "28-blockquotes",
+        "29-blockquotes"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "33-text-alignment",
+      "label": "Text alignment",
+      "section": "Text alignment",
+      "sources": [
+        "33-text-alignment-left-aligned-text",
+        "34-text-alignment-center-aligned-text",
+        "35-text-alignment-right-aligned-text"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "36-user-selection",
+      "label": "User selection",
+      "section": "User selection",
+      "sources": [
+        "36-user-selection-this-text-can-be-selected",
+        "37-user-selection-this-text-can-not-be-selected"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "38-text-ellipsis",
+      "label": "Text ellipsis",
+      "section": "Text ellipsis",
+      "sources": [
+        "38-text-ellipsis",
+        "39-text-ellipsis",
+        "40-text-ellipsis"
+      ],
+      "layout": "column"
+    }
+  ],
+  "skeleton": [
+    {
+      "file": "02-variants-shapes",
+      "label": "Shapes",
+      "section": "Variants",
+      "sources": [
+        "02-variants-square",
+        "03-variants-circle",
+        "04-variants-rectangle"
+      ]
+    },
+    {
+      "file": "05-variants-text",
+      "label": "Text",
+      "section": "Variants",
+      "sources": [
+        "05-variants-head",
+        "06-variants-body"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "07-sizes",
+      "label": "Sizes",
+      "section": "Sizes",
+      "sources": [],
+      "layout": "column",
+      "markup": "<cat-skeleton size=\"xs\"></cat-skeleton>\n<cat-skeleton size=\"s\"></cat-skeleton>\n<cat-skeleton size=\"m\"></cat-skeleton>\n<cat-skeleton size=\"l\"></cat-skeleton>\n<cat-skeleton size=\"xl\"></cat-skeleton>"
+    },
+    {
+      "file": "08-effects",
+      "label": "Effects",
+      "section": "Effects",
+      "sources": [],
+      "layout": "column",
+      "markup": "<cat-skeleton effect=\"plain\"></cat-skeleton>\n<cat-skeleton effect=\"sheen\"></cat-skeleton>\n<cat-skeleton effect=\"pulse\"></cat-skeleton>"
+    }
+  ],
+  "input": [
+    {
+      "file": "03-types-variations",
+      "label": "Types and variations",
+      "section": "Types & Variations",
+      "sources": [
+        "03-types-variations-password",
+        "04-types-variations",
+        "05-types-variations-number",
+        "06-types-variations-color",
+        "07-types-variations-file",
+        "08-types-variations-range"
+      ],
+      "layout": "column",
+      "markup": "<cat-input label=\"Search\" placeholder=\"Search\" icon=\"search-outlined\" round></cat-input>\n<cat-input label=\"Password\" type=\"password\" value=\"secret\"></cat-input>\n<cat-input label=\"Number\" type=\"number\" value=\"10\"></cat-input>\n<cat-input label=\"Color\" type=\"color\"></cat-input>\n<cat-input label=\"File\" type=\"file\"></cat-input>\n<cat-input label=\"Range\" type=\"range\"></cat-input>"
+    },
+    {
+      "file": "09-prefix-suffix",
+      "label": "Prefix and suffix",
+      "section": "Prefix & Suffix",
+      "sources": [
+        "09-prefix-suffix",
+        "10-prefix-suffix",
+        "11-prefix-suffix",
+        "12-prefix-suffix"
+      ],
+      "layout": "column"
+    }
+  ],
+  "alert": [
+    {
+      "file": "02-colors",
+      "label": "Colors",
+      "section": "Colors",
+      "sources": [
+        "02-colors-primary",
+        "03-colors-secondary",
+        "04-colors-danger",
+        "05-colors-success",
+        "06-colors-warning",
+        "07-colors-info"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "08-icons",
+      "label": "Icons",
+      "section": "Icons",
+      "sources": [
+        "08-icons",
+        "09-icons"
+      ],
+      "layout": "column"
+    }
+  ],
+  "pagination": [
+    {
+      "file": "03-sizes",
+      "label": "Sizes",
+      "section": "Size",
+      "sources": [
+        "03-size-small",
+        "04-size",
+        "05-size-large"
+      ],
+      "layout": "column"
+    },
+    {
+      "file": "06-variations",
+      "label": "Variations",
+      "section": "Variations",
+      "sources": [
+        "06-variations",
+        "07-variations"
+      ],
+      "layout": "column"
+    }
+  ],
+  "tooltip": [
+    {
+      "file": "02-sizes",
+      "label": "Sizes",
+      "section": "Size",
+      "sources": [
+        "02-size-small",
+        "03-size-medium",
+        "04-size-large"
+      ]
+    },
+    {
+      "file": "05-placement-bottom",
+      "label": "Placement",
+      "section": "Placement",
+      "sources": [
+        "05-placement-bottom"
+      ],
+      "markup": "<div class=\"cat-flex cat-flex-wrap cat-gap-m cat-items-center cat-justify-center\">\n  <cat-tooltip placement=\"top\" content=\"Tooltip on top\"><cat-button>Top</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"left\" content=\"Tooltip on the left\"><cat-button>Left</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"right\" content=\"Tooltip on the right\"><cat-button>Right</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"bottom\" content=\"Tooltip at the bottom\"><cat-button>Bottom</cat-button></cat-tooltip>\n</div>"
+    }
+  ],
+  "checkbox": [
+    {
+      "file": "08-hints",
+      "label": "Hints",
+      "section": "Hints",
+      "sources": [
+        "08-hints",
+        "09-hints",
+        "10-hints"
+      ],
+      "layout": "column"
+    }
+  ],
+  "radio": [
+    {
+      "file": "07-hints",
+      "label": "Hints",
+      "section": "Hints",
+      "sources": [
+        "07-hints",
+        "08-hints"
+      ],
+      "layout": "column"
+    }
+  ],
+  "toggle": [
+    {
+      "file": "06-hints",
+      "label": "Hints",
+      "section": "Hints",
+      "sources": [
+        "06-hints",
+        "07-hints"
+      ],
+      "layout": "column"
+    }
+  ],
+  "navigation": [
+    {
+      "file": "01-example",
+      "label": "Example",
+      "section": "",
+      "sources": [
+        "01-danger"
+      ]
+    }
+  ],
+  "scrollable": [
+    {
+      "file": "01-example",
+      "label": "Example",
+      "section": "",
+      "sources": [
+        "01-example"
+      ],
+      "markup": "<cat-scrollable style=\"max-height: 8rem; max-width: 20rem; background: #ffffff; color: #1f2328\" class=\"cat-border\">\n  <div class=\"cat-p-m\">\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n  </div>\n</cat-scrollable>"
+    }
+  ],
+  "segmented-control": [
+    {
+      "file": "01-don-t-option-1-option-2-option-3",
+      "label": "Do and don't",
+      "section": "Pattern",
+      "sources": [
+        "01-don-t-option-1-option-2-option-3"
+      ],
+      "markup": "<cat-segmented-control value=\"one\">\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>",
+      "stage": "white"
+    }
+  ],
+  "select": [
+    {
+      "file": "06-tagging",
+      "label": "Tagging",
+      "section": "Tagging",
+      "sources": [
+        "06-tagging",
+        "07-tagging"
+      ],
+      "layout": "column",
+      "markup": "<cat-select id=\"select\" label=\"Single Select with tagging support\" placeholder=\"Search for a country or capital\" required-marker=\"none\" tags tag-hint=\"Add new\" clearable></cat-select>\n<cat-select id=\"select-multiple\" label=\"Multiple Select with tagging support\" placeholder=\"Search for a country or capital\" required-marker=\"none\" multiple tags clearable></cat-select>"
+    }
+  ],
+  "tabs": [
+    {
+      "file": "02-alignment",
+      "label": "Alignment",
+      "section": "Alignment",
+      "sources": [
+        "02-alignment",
+        "03-alignment",
+        "04-alignment"
+      ],
+      "layout": "column",
+      "markup": "<p class=\"cat-text-s cat-muted\">tabs-align=\"center\"</p>\n<cat-tabs tabs-align=\"center\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>\n<p class=\"cat-text-s cat-muted\">tabs-align=\"right\"</p>\n<cat-tabs tabs-align=\"right\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>\n<p class=\"cat-text-s cat-muted\">tabs-align=\"justify\"</p>\n<cat-tabs tabs-align=\"justify\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>"
+    }
+  ],
+  "notification": [
+    {
+      "file": "02-placement-show-notifications",
+      "label": "Placement",
+      "section": "Placement",
+      "sources": [
+        "02-placement-show-notifications"
+      ],
+      "markup": "<cat-button id=\"notification-trigger\" data-placement=\"top-center\">Show Notifications</cat-button>"
+    },
+    {
+      "file": "03-light-mode-show-notifications",
+      "label": "Light mode",
+      "section": "Light mode",
+      "sources": [
+        "03-light-mode-show-notifications"
+      ],
+      "markup": "<cat-button id=\"notification-trigger\" data-mode=\"light\">Show Notifications</cat-button>"
+    }
+  ]
+}

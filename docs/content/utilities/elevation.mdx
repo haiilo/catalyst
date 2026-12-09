@@ -1,0 +1,29 @@
+---
+title: "Elevation"
+description: "Add box shadows with elevation utility classes, from level 1 to 7. A higher level looks like an element that sits further above the page."
+---
+
+## Levels
+
+Add a shadow with `.cat-elevation-{level}`, where *level* ranges from `1` to
+`7`. `.cat-elevation-none` removes the shadow again. A higher level reads as an
+element that sits further above the page.
+
+Box shadows are not stackable. An elevation class replaces any `box-shadow`
+the element already has.
+
+<Component path="elevation/01-levels" />
+
+## Hover states and transitions
+
+`.cat-elevation-hover-{level}` applies a level on hover, focus and
+focus-within. Combine it with `.cat-elevation-transition` to animate between
+the two shadows. Transitions are not stackable either, so the class may replace
+an existing `transition`.
+
+<Component path="elevation/08-hover-states-and-transitions" />
+
+## Mixins
+
+`cat-elevation` and `cat-elevation-transition` are also available as SCSS
+mixins.

@@ -1,0 +1,41 @@
+---
+title: "Scrollable"
+description: "Scrollable areas add overflow shadows to scroll containers and emit scroll events, so your application can react to scrolling."
+---
+
+## Usage
+
+<Component path="scrollable/01-example" />
+
+The scrollable component solved two problems. First, it creates overflow shadows for a scrollable container. This creates a more visual indicator for scrolling areas. Second, it provides an eventing system for scroll events, to easily implement features such as lazy loading.
+
+## Examples
+
+### Scroll behaviour
+
+The scroll behaviour of the component can be influenced using different input properties. Those include `noShadowX` and `noShadowY` to disable the horizontal and vertical overflow shadows respectively. The properties `noOverflowX` and `noOverflowY` disable scrolling all together. Finally, `noOverscroll` can be used to easily adjust the overscroll behaviour.
+
+### Scroll events
+
+Different events are emitted if the inner scroll area is scrolled. Those are:
+
+- **scrolledTop**: Emitted when the content is fully scrolled to the top.
+- **scrolledLeft**: Emitted when the content is fully scrolled to the left.
+- **scrolledRight**: Emitted when the content is fully scrolled to the right.
+- **scrolledBottom**: Emitted when the content is fully scrolled to the bottom.
+
+By default, the component will also emit an event after content initialisation (without a scroll action by the user). This can be disabled using the `noScrolledInit `property.
+
+The `scrolledBuffer` is used to calculate the scroll distance and defaults to `0`.
+
+## API
+
+<include>/_api/cat-scrollable.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- The scrollable area adds no role or tab stop of its own. Keyboard users can scroll it when it contains focusable elements, such as links or buttons.
+- If the content has nothing focusable, make the area reachable with the keyboard, for example by setting `tabindex="0"` on the content together with an accessible name.
+- The overflow shadows are a visual hint only. Do not rely on them to convey that more content exists.

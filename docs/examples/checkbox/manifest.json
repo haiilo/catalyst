@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "06-placement",
+    "label": "Placement",
+    "section": "Placement"
+  },
+  {
+    "file": "07-standalone",
+    "label": "Standalone",
+    "section": "Standalone"
+  },
+  {
+    "file": "08-hints",
+    "label": "Hints",
+    "section": "Hints"
+  }
+]

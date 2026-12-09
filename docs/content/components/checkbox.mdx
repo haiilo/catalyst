@@ -1,0 +1,54 @@
+---
+title: "Checkbox"
+description: "Checkboxes let users choose one or more options from a limited set. Set the checked state with checked, and use disabled or indeterminate for other states."
+---
+
+## Usage
+
+<Component path="checkbox/01-example" />
+
+Checkboxes consist of the box itself and a label. The state of the checkbox is set via the `checked` property. Additionally, a `disabled` state and an `indeterminate` state can be set.
+
+To place rich content in the checkbox label, use the *slotted* variant as seen in the example below. Catalyst will wrap the content in a `label` element.
+
+## Examples
+
+### Placement
+
+Use the `label-left` property to place the label on the other side of the checkbox. This will affect both the label and the description of the checkbox.
+
+<Component path="checkbox/06-placement" />
+
+### Standalone
+
+If you want to use the checkbox without a label, just add the `label-hidden` property. **Do not just drop the label itself**, as this will cause accessibility issues.
+
+<Component path="checkbox/07-standalone" />
+
+### Hints
+
+Checkboxes can have one or multiple hints, to add additional information. Add a `hint` via the corresponding property. Hints will be coloured red if contained in an element marked with `.cat-error`.
+
+To place rich content in the checkbox hint, use the *slotted* variant  as seen in the example below.
+
+<Component path="checkbox/08-hints" />
+
+## API
+
+<include>/_api/cat-checkbox.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- `label` property is always required for accessible checkbox control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- `disabled` property makes the checkbox component disabled. This prevents users from being able to interact with the checkbox, and conveys its inactive state to assistive technologies.
+
+### Keyboard
+
+The checkbox is a native `input`, so it behaves like one.
+
+| Key | Action |
+| --- | --- |
+| `Space` | Toggles the checkbox. |

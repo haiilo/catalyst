@@ -1,0 +1,17 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-min-max-dates",
+    "label": "Min & Max Dates",
+    "section": "Min & Max Dates"
+  },
+  {
+    "file": "03-inline-date-selection",
+    "label": "Inline date selection",
+    "section": "Inline date selection"
+  }
+]

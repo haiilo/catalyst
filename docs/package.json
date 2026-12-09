@@ -1,0 +1,21 @@
+{
+  "name": "@haiilo/catalyst-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "api": "node scripts/api.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "dev": "pnpm run assets && pnpm run api && pnpm run tokens && blume dev",
+    "build": "pnpm run assets && pnpm run api && pnpm run tokens && blume build",
+    "preview": "blume preview",
+    "doctor": "blume doctor",
+    "validate": "blume validate"
+  },
+  "dependencies": {
+    "@haiilo/catalyst": "workspace:*",
+    "@haiilo/catalyst-icons": "^2.6.1",
+    "blume": "2.2.7"
+  }
+}

@@ -80,6 +80,14 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot              | Description                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+|                   | The menu items, typically cat-menu-item elements.                                                   |
+| `"trigger-label"` | Custom content for the label of the trigger button. Replaces the text of the triggerLabel property. |
+
+
 ## Shadow Parts
 
 | Part        | Description |
