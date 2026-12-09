@@ -1,0 +1,70 @@
+---
+title: "Alert"
+description: "Informs user about important changes or conditions of the system."
+---
+
+## Usage
+
+<Component path="alert/01-example" />
+
+:::warning
+Work in progress
+:::
+
+Alerts are used to display important messages.
+
+:::note
+Use utility classes to adjust their margin, padding, border radius, elevation, and much more.
+:::
+
+## Examples
+
+### Colors
+
+Use the `color` attribute to set a theme color for the alert, each serving its own semantic purpose. These colors include: `primary` (default), `secondary`, `danger`, `warning` and `success`.
+
+<Component path="alert/02-colors" />
+
+### Icons
+
+Every alert comes with a default icon that aligns with the `color` of the alert. To customize the icon, use the `icon` and `noIcon` attributes.
+
+<Component path="alert/08-icons" />
+
+### Figma components
+
+Use`warning` banners when you want the user to take a specific action or to warn them that something is about to go wrong.
+
+Use`danger` to inform users something critical has happened and requires immediate attention.
+
+Use`secondary` to announcement general information about the status of the feature
+
+Use`success` to inform  that something works and is completed
+
+Use`primary` to highlight something within brand color of specific plattform
+
+---
+
+You can find a **example**  of the `altert` componente in the blog app.  Author/admin has decided to archive this article. The product then visibly displays a secondary alert component
+
+## API
+
+<include>/_api/cat-alert.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding the accessibility of this component below.
+
+- Danger and warning alerts have a `role="alert"` definition that makes sure assistive technologies announce them when they appear.
+- Default, secondary, info and success alert variations have a `role="status"` definition. This makes sure they’re being read after danger and warning alerts.
+- Alerts additionally use `tabindex="0"` to make it possible to access them using the tab key or programmatically move focus to them.
+
+A `alert` component displays a prominent message at the top of the screen.
+
+| Variant | Example text |
+| --- | --- |
+| Warning |  |
+| Danger |  |
+| Seconday |  |
+| Success |  |
+| Primary |  |

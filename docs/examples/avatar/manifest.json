@@ -1,0 +1,32 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "03-sizing",
+    "label": "Sizing",
+    "section": "Sizing"
+  },
+  {
+    "file": "08-variations",
+    "label": "Variations",
+    "section": "Variations"
+  },
+  {
+    "file": "12-linking",
+    "label": "Linking",
+    "section": "Linking"
+  },
+  {
+    "file": "14-customisation",
+    "label": "Customisation",
+    "section": "Customisation"
+  }
+]

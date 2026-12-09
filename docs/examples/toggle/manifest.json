@@ -1,0 +1,32 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "03-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "04-toggle-label",
+    "label": "Toggle Label",
+    "section": ""
+  },
+  {
+    "file": "05-standalone",
+    "label": "Standalone",
+    "section": "Standalone"
+  },
+  {
+    "file": "06-hints",
+    "label": "Hints",
+    "section": "Hints"
+  }
+]

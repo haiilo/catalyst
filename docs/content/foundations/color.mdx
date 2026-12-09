@@ -1,0 +1,398 @@
+---
+title: "Color"
+description: "The Catalyst palette, from raw base colors to the semantic tokens components consume."
+---
+
+Colors are one one most important core components of any functional design system. They are used to convey meaning, importance and context to an interface and build the backbone of everything that follows.
+
+Our color system is build around design tokens, which means they are split into 3 different types: **Base**, **Theme** and **UI**.
+
+## Base colors
+
+Base colors are the very first definition of the color system and store hard-coded values in them. They are used to later be referenced by other tokens (creating so called "Aliases") which makes it easier to update colors and create themes without adding more and more new color definitions.
+
+## Theme colors
+
+Theme colors are used to translate base colors into a semantic meaning. The most common case would be for example taking all "Greens" and building out a theme called "Success". This principles is followed for multiple themes.
+
+## Structure
+
+Each theme consists of 9 (3x3) color values in total, to make them usable for every component in the system. The logic behind these 9 colors looks like this:
+
+| **State ↓ / Type →** | **Background** | **Fill** | **Text** |
+|---|---|---|---|
+| **Default** | `bg` | `fill` | `text` |
+| **Hover** | `bgHover` | `fillHover` | `textHover` |
+| **Active** | `bgActive` | `fillActive` | `textActive` |
+
+To better understand each color definition, we can take our button as an example. Our default primary filled button looks like this:
+
+The button UI consist of a background and foreground (the label "Button). As you probably already thought, we are using the color `bg`to define the background and the `fill` color to set the foreground color. This is important to ensure enough color contrast to keep the default out-of-the-box appearance visually accessible.
+
+The third color definition `text` is used whenever you have text elements without a background to render. This comes in handy when the button variants `outlined` and `text`are used.
+
+Whenever the button is interacted with, the color definitions just swap to the respective color token in the matrix. Example: When you hover over the primary filled button, the background is set to `primary.bgHover`.
+
+All themes follow this structure, making it super simple to apply them to newly build components or swapping themes on the fly. Catalyst supports five different themes: **Primary**, **Secondary**, **Success**, **Warning** and **Danger**.
+
+## UI colors
+
+UI colors are color definitions used for specific UI components throughout the system. They are currently divided into 3 groups: **Background**, **Border** and **Font**.
+
+These colors are also referencing the base color definitions and should be used consistently when building out interfaces.
+
+## Brand
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Neutral
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Green
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Orange
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Red
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Others
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+
+## Primary
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Secondary
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Success
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Warning
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Danger
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Background
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Border
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+## Font
+
+| Variant | Example text |
+| --- | --- |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+
+For most components, colors are baked into them already. If you want to use colors to customize your interface, you can do so by using either design tokens or utility classes to apply them.
+
+Check out our page on using color as utilities to learn more.
+
+:::note
+**Important:** The tokens listed below are used internally and **should not be referenced in your project**.
+:::
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.base.neutral.700` | color | `#1b1f26` |
+| `color.base.neutral.600` | color | `#394251` |
+| `color.base.neutral.500` | color | `#515c6c` |
+| `color.base.neutral.400` | color | `#697687` |
+| `color.base.neutral.300` | color | `#d7dbe0` |
+| `color.base.neutral.200` | color | `#ebecf0` |
+| `color.base.neutral.100` | color | `#f2f4f7` |
+| `color.base.neutralInverted.400` | color | `#697687` |
+| `color.base.brand.700` | color | `#175b63` |
+| `color.base.brand.600` | color | `#026371` |
+| `color.base.brand.500` | color | `#017384` |
+| `color.base.brand.400` | color | `#008194` |
+| `color.base.brand.300` | color | `#29a3b1` |
+| `color.base.brand.200` | color | `#2db3c3` |
+| `color.base.brand.100` | color | `#c9e5e8` |
+| `color.base.brandInverted.600` | color | `#93b4f2` |
+| `color.base.brandInverted.500` | color | `#93b4f2` |
+| `color.base.brandInverted.400` | color | `#93b4f2` |
+| `color.base.green.700` | color | `#005f40` |
+| `color.base.green.600` | color | `#006946` |
+| `color.base.green.500` | color | `#00754e` |
+| `color.base.green.400` | color | `#008458` |
+| `color.base.green.300` | color | `#00aa71` |
+| `color.base.green.200` | color | `#00bb7d` |
+| `color.base.green.100` | color | `#d4ede4` |
+| `color.base.orange.700` | color | `#9f6100` |
+| `color.base.orange.600` | color | `#b0853e` |
+| `color.base.orange.500` | color | `#d6a75a` |
+| `color.base.orange.400` | color | `#ebb663` |
+| `color.base.orange.300` | color | `#ffce80` |
+| `color.base.orange.200` | color | `#ffd694` |
+| `color.base.orange.100` | color | `#ffdea8` |
+| `color.base.red.700` | color | `#9e2609` |
+| `color.base.red.600` | color | `#ae2a0a` |
+| `color.base.red.500` | color | `#c22e0b` |
+| `color.base.red.400` | color | `#d9340d` |
+| `color.base.red.300` | color | `#f46a49` |
+| `color.base.red.200` | color | `#f68368` |
+| `color.base.red.100` | color | `#fbc7bb` |
+| `color.base.black` | color | `#000000` |
+| `color.base.white` | color | `#ffffff` |
+
+## Background
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.ui.background.backdrop` | color | `#1b1f26` |
+| `color.ui.background.tooltip` | color | `#000000` |
+| `color.ui.background.skeletonHighlight` | color | `#d7dbe0` |
+| `color.ui.background.skeleton` | color | `#ebecf0` |
+| `color.ui.background.inputAutofill` | color | `#e8f0fe` |
+| `color.ui.background.input` | color | `#ffffff` |
+| `color.ui.background.muted` | color | `#f2f4f7` |
+| `color.ui.background.surfaceInverted` | color | `#1b1f26` |
+| `color.ui.background.surface` | color | `#ffffff` |
+| `color.ui.background.canvas` | color | `#f2f4f7` |
+
+## Border
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.ui.border.quote` | color | `#697687` |
+| `color.ui.border.focus` | color | `#0071ff` |
+| `color.ui.border.dark` | color | `#d7dbe0` |
+| `color.ui.border.default` | color | `#ebecf0` |
+| `color.ui.border.light` | color | `#f2f4f7` |
+
+## Font
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.ui.font.tooltip` | color | `#ffffff` |
+| `color.ui.font.quote` | color | `#515c6c` |
+| `color.ui.font.muted` | color | `#515c6c` |
+| `color.ui.font.monoInverted` | — | — |
+| `color.ui.font.mono` | — | — |
+| `color.ui.font.bodyInverted` | — | — |
+| `color.ui.font.body` | — | — |
+| `color.ui.font.headInverted` | — | — |
+| `color.ui.font.head` | — | — |
+
+## Primary
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.theme.primary.textActive` | color | `#026371` |
+| `color.theme.primary.textHover` | color | `#017384` |
+| `color.theme.primary.text` | color | `#008194` |
+| `color.theme.primary.fillActive` | color | `#ffffff` |
+| `color.theme.primary.fillHover` | color | `#ffffff` |
+| `color.theme.primary.fill` | color | `#ffffff` |
+| `color.theme.primary.bgActive` | color | `#026371` |
+| `color.theme.primary.bgHover` | color | `#017384` |
+| `color.theme.primary.bg` | color | `#008194` |
+| `color.theme.primaryInverted.textActive` | color | `#93b4f2` |
+| `color.theme.primaryInverted.textHover` | color | `#93b4f2` |
+| `color.theme.primaryInverted.text` | color | `#93b4f2` |
+| `color.theme.primaryInverted.fillActive` | color | `#000000` |
+| `color.theme.primaryInverted.fillHover` | color | `#000000` |
+| `color.theme.primaryInverted.fill` | color | `#000000` |
+| `color.theme.primaryInverted.bgActive` | color | `#93b4f2` |
+| `color.theme.primaryInverted.bgHover` | color | `#93b4f2` |
+| `color.theme.primaryInverted.bg` | color | `#93b4f2` |
+
+## Secondary
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.theme.secondary.textActive` | color | `#000000` |
+| `color.theme.secondary.textHover` | color | `#000000` |
+| `color.theme.secondary.text` | color | `#000000` |
+| `color.theme.secondary.fillActive` | color | `#ffffff` |
+| `color.theme.secondary.fillHover` | color | `#ffffff` |
+| `color.theme.secondary.fill` | color | `#ffffff` |
+| `color.theme.secondary.bgActive` | color | `#697687` |
+| `color.theme.secondary.bgHover` | color | `#697687` |
+| `color.theme.secondary.bg` | color | `#697687` |
+| `color.theme.secondaryInverted.textActive` | color | `#ffffff` |
+| `color.theme.secondaryInverted.textHover` | color | `#ffffff` |
+| `color.theme.secondaryInverted.text` | color | `#ffffff` |
+| `color.theme.secondaryInverted.fillActive` | color | `#000000` |
+| `color.theme.secondaryInverted.fillHover` | color | `#000000` |
+| `color.theme.secondaryInverted.fill` | color | `#000000` |
+| `color.theme.secondaryInverted.bgActive` | color | `#697687` |
+| `color.theme.secondaryInverted.bgHover` | color | `#697687` |
+| `color.theme.secondaryInverted.bg` | color | `#697687` |
+
+## Success
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.theme.success.textActive` | color | `#006946` |
+| `color.theme.success.textHover` | color | `#00754e` |
+| `color.theme.success.text` | color | `#008458` |
+| `color.theme.success.fillActive` | color | `#ffffff` |
+| `color.theme.success.fillHover` | color | `#ffffff` |
+| `color.theme.success.fill` | color | `#ffffff` |
+| `color.theme.success.bgActive` | color | `#006946` |
+| `color.theme.success.bgHover` | color | `#00754e` |
+| `color.theme.success.bg` | color | `#008458` |
+
+## Warning
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.theme.warning.textActive` | color | `#9f6100` |
+| `color.theme.warning.textHover` | color | `#9f6100` |
+| `color.theme.warning.text` | color | `#9f6100` |
+| `color.theme.warning.fillActive` | color | `#000000` |
+| `color.theme.warning.fillHover` | color | `#000000` |
+| `color.theme.warning.fill` | color | `#000000` |
+| `color.theme.warning.bgActive` | color | `#ffdea8` |
+| `color.theme.warning.bgHover` | color | `#ffd694` |
+| `color.theme.warning.bg` | color | `#ffce80` |
+
+## Danger
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `color.theme.danger.textActive` | color | `#ae2a0a` |
+| `color.theme.danger.textHover` | color | `#c22e0b` |
+| `color.theme.danger.text` | color | `#d9340d` |
+| `color.theme.danger.fillActive` | color | `#ffffff` |
+| `color.theme.danger.fillHover` | color | `#ffffff` |
+| `color.theme.danger.fill` | color | `#ffffff` |
+| `color.theme.danger.bgActive` | color | `#ae2a0a` |
+| `color.theme.danger.bgHover` | color | `#c22e0b` |
+| `color.theme.danger.bg` | color | `#d9340d` |

@@ -1,0 +1,81 @@
+---
+title: "Code style"
+---
+
+REM / no px
+
+custom transformations
+
+wrapped values
+
+## Construction
+
+We strive to create the most basic and simple version of an icon before it loses meaning or becomes too generic.
+
+## Types
+
+Our icon set hosts two different types of icons.
+
+**Standard icons**
+
+These are the default icons you would expect from an icon set.
+
+**Product & Brand icons**
+
+Icons that represent a specific brand or product and cannot be altered in color or shape (e.g. Chrome Browser, Microsoft Team)
+
+## Variants
+
+There are two different variations within our standard icons: **Outlined** and **Filled**. Outlined icons are our default choice, representing our brand but also reducing UI clutter.
+
+Filled variants are used when an icon represents a specific state (such as the active state inside the bottom navigation of our mobile apps). This is very important to create an accessible experience and not only rely on color when icons are used for communicating the status of a certain action but also on the shape of the symbol.
+
+## Size
+
+There are two icon sizes in our design system.
+
+**16px (Small)**
+
+Small icons are specifically designed to be used and displayed in compact spaces. We create them on a 16x16 frame size.
+
+**24px (default)**
+
+Default icons are used in the majority of our products. They represent our default icon style.
+
+## Style
+
+Icons are built on either a 24x24 (default) or 16x16 (small) frame size. They use a 1.5px stroke width and adhere to our keyline grid, ensuring visual consistency.
+
+For more detailed information and source files to contribute to our icon set, jump to Figma over here 👇.
+
+dfgfdgdf
+
+## Naming convention
+
+To be added by Markus
+
+## Sizing convention
+
+To be added by Markus
+
+## Icon structure
+
+If you want to add a new icon, make sure that your SVG icon conforms with the overall structure of the other SVG icons:
+
+## Release management
+
+The preferred way to publish a new release is via the corresponding GitHub Actions CI workflow. Navigate to Actions > Release and trigger a manual CI release by clicking the `Run workflow` button (Branch: `main` / Release level: `patch`).
+
+## Prettier
+
+To create a consistent coding environment for everyone, we are using Prettier to format our codebase. Prettier is an opinionated code formatter with support for many different languages, including JavaScript, Typescript and SCSS. It removes all original styling and ensures that all outputted code conforms to a consistent style. (See this blog post)
+
+Developers will always have different code styles and formatting tastes, but we think that this approach is the best way to achieve and enforce consistency in the code base.
+
+## Typescript
+
+Additional style guidelines are enforces using ESLint and we are following recommended configurations created and maintained by the Typescript community:
+
+## SCSS
+
+Just like our Typescript setup, our styles are additionally linted using Stylelint. Again, we are mainly following recommended configurations created and maintained by the community:

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "01-single-selection",
+    "label": "Single selection",
+    "section": "Single selection"
+  },
+  {
+    "file": "02-single-selection",
+    "label": "Single selection",
+    "section": "Single selection"
+  },
+  {
+    "file": "03-single-selection",
+    "label": "Single selection",
+    "section": "Single selection"
+  },
+  {
+    "file": "04-single-selection",
+    "label": "Single selection",
+    "section": "Single selection"
+  },
+  {
+    "file": "05-multiple-selection",
+    "label": "Multiple selection",
+    "section": "Multiple selection"
+  },
+  {
+    "file": "06-tagging",
+    "label": "Tagging",
+    "section": "Tagging"
+  },
+  {
+    "file": "07-tagging",
+    "label": "Tagging",
+    "section": "Tagging"
+  },
+  {
+    "file": "08-placement-top",
+    "label": "Placement top",
+    "section": "Placement"
+  }
+]

@@ -1,0 +1,62 @@
+---
+title: "Input"
+description: "Inputs are used to allow users to provide input when the expected input is short. Input supports various types of text, including passwords and numbers."
+---
+
+## Usage
+
+<Component path="input/01-example" />
+
+You can use native HTML5 validation with Input component via validation properties. This allows you to specify rules like whether a value needs to be filled in, the minimum and maximum length of the data, whether it needs to be a number, and a pattern that it must match.
+
+## Examples
+
+### Labels & Hints
+
+Inputs can have a label and one or multiple hints, to add additional information. They can be added using the `label` or `hint` property.
+
+To place rich content in the input's label or hint, use the *slotted* variant  as seen in the example below.
+
+<Component path="input/02-labels-hints" />
+
+### Types & Variations
+
+There are multiple different variations of an input that can be configured using different properties. Set the input `type` to `password` to hide the user input. you can also build a fancy *search input* by combining different other properties.
+
+Other input types follow the HTML Input type specification.
+
+<Component path="input/03-types-variations" />
+
+### Prefix & Suffix
+
+To add an icon prefix, use the `icon` property. The icon can be move to the right side of the input by adding the `icon-right` property.
+
+To add a textual prefix, use the `text-prefix` and `text-suffix` properties. Keep in mind that both textual prefix and icon prefix can be combined, if needed.
+
+<Component path="input/09-prefix-suffix" />
+
+### Clearable
+
+Use the `clearable` property to quickly add a clear button to the input, if the input contains a value.
+
+<Component path="input/13-clearable" />
+
+### Toggle password
+
+Use the `togglePassword` property to add a "Show / Hide password" button to a password input, if the input contains a value.
+
+<Component path="input/14-toggle-password-password" />
+
+## API
+
+<include>/_api/cat-input.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Input components uses a basic HTML `<input>` element behind the scenes and offers similar functionality and API for its users.
+- `label` property is always required for an accessible input control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- When you need to disable an input, use `disabled` property as it conveys this information correctly to assistive technologies as well.
+- Use the provided `type` property to adapt the input for different tasks. Depending on the device and browser this setting also switches the visible on-screen keyboard for users of supported devices.

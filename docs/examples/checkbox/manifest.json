@@ -1,0 +1,42 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "03-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "04-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "05-checkbox-label",
+    "label": "Checkbox Label",
+    "section": ""
+  },
+  {
+    "file": "06-placement",
+    "label": "Placement",
+    "section": "Placement"
+  },
+  {
+    "file": "07-standalone",
+    "label": "Standalone",
+    "section": "Standalone"
+  },
+  {
+    "file": "08-hints",
+    "label": "Hints",
+    "section": "Hints"
+  }
+]

@@ -1,0 +1,44 @@
+---
+title: "Tooltip"
+description: "Tooltips are floating labels that briefly explain the function of a user interface element. They are triggered when user hover or navigate to it via keyboard."
+---
+
+## Usage
+
+<Component path="tooltip/01-hover-me" />
+
+Tooltips are placed on an element by wrapping it into a custom `cat-tooltip` element. They are using a delay of 250ms by default and a touch delay of 1s on mobile devices.
+
+## Examples
+
+### Size
+
+Tooltip size is controlled by the `size`  attribute with valid values ranging from `s`  to `l` and `m` being the default value.
+
+<Component path="tooltip/02-sizes" />
+
+### Placement
+
+Use the placement property to adjust the placement of the tooltip. Available options are `top`, `left`, `right` and `bottom`. Each placement can optionally be suffixed with `-start` or `-end` for fine grained control.
+
+Placement will also choose the placement that has the most space available automatically if the tooltip does not fit the screen.
+
+<Component path="tooltip/05-placement-bottom" />
+
+### Round
+
+Use the `round` property to render tooltips with round edges.
+
+<Component path="tooltip/06-round-true" />
+
+## API
+
+<include>/_api/cat-tooltip.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Tooltips are triggered not only on mouse hover, but also if an element receives focus via the keyboard.
+- Tooltips on touch devices are triggered on long press after a duration that can be customised using the `longTouchDuration` property.
+- Tooltips are also displayed on focus of the trigger element. To be fully accessible, make sure that the trigger element has a non-negative tab index (i.e. make it focusable). This behaviour is not enforced by the tooltip component.

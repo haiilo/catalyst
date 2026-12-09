@@ -1,0 +1,100 @@
+---
+title: "Layout"
+description: "Build flexbox and grid layouts with container and item classes."
+---
+
+Layout classes set the flexbox and grid properties of containers and their
+items. Set the display type with `.cat-flex` or `.cat-grid` from the
+[display utilities](/utilities/display), or use a direction class, which sets
+`display: flex` itself. The CSS-Tricks guides *A Complete Guide to Flexbox* and
+*A Complete Guide to Grid* explain what each property does.
+
+## Flexbox
+
+### Direction
+
+| Class | Effect |
+| --- | --- |
+| `.cat-flex-row` | Items in a row |
+| `.cat-flex-row-rev` | Items in a reversed row |
+| `.cat-flex-col` | Items in a column |
+| `.cat-flex-col-rev` | Items in a reversed column |
+
+<Component path="layout/01-flex-direction" />
+
+### Wrap
+
+| Class | Effect |
+| --- | --- |
+| `.cat-flex-wrap` | Items wrap onto new lines |
+| `.cat-flex-nowrap` | Items stay on one line and may overflow |
+
+<Component path="layout/03-flex-wrap" />
+
+### Grow, shrink and basis
+
+| Class | `flex` | Effect |
+| --- | --- | --- |
+| `.cat-flex-init` | `0 1 auto` | Shrinks, does not grow, respects initial size |
+| `.cat-flex-1` | `1 1 0%` | Grows and shrinks, ignores initial size |
+| `.cat-flex-auto` | `1 1 auto` | Grows and shrinks, respects initial size |
+| `.cat-flex-none` | `none` | Neither grows nor shrinks |
+
+<Component path="layout/05-flex-grow-shrink-basis" />
+
+## Grid
+
+### Columns
+
+`.cat-grid-{n}` creates a grid with *n* equal columns, from 1 to 12.
+
+<Component path="layout/07-grid-template-columns-01-02-03-04-05-06-07-08-09" />
+
+`.cat-grid-auto` fills the width with as many columns as fit. Set the minimum
+column width with the `--grid-min` custom property on the container.
+
+<Component path="layout/08-auto-template-columns-01-02-03-04-05-06-07" />
+
+### Spanning
+
+`.cat-grid-col-{n}` makes an item span *n* columns (1 to 12) and
+`.cat-grid-row-{n}` makes it span *n* rows (1 to 6).
+
+<Component path="layout/09-grid-dimensions-01-02-03-04-05-06-07" />
+
+## Gap
+
+The gap utilities work for both grid and flexbox. Sizes are `xs`, `s`, `m`, `l`
+and `xl`, as on the [spacing scale](/utilities/spacing).
+
+| Class | Effect |
+| --- | --- |
+| `.cat-gap-{size}` | Gap between rows and columns |
+| `.cat-gap-x-{size}` | Gap between columns |
+| `.cat-gap-y-{size}` | Gap between rows |
+
+<Component path="layout/10-gap" />
+
+## Alignment
+
+These classes position flex and grid items along the main and cross axis of a
+container.
+
+| Class | Properties |
+| --- | --- |
+| `.cat-justify-start` | `justify-content: flex-start` |
+| `.cat-justify-end` | `justify-content: flex-end` |
+| `.cat-justify-center` | `justify-content: center` |
+| `.cat-justify-between` | `justify-content: space-between` |
+| `.cat-justify-items-start` | `justify-items: flex-start` |
+| `.cat-justify-items-end` | `justify-items: flex-end` |
+| `.cat-justify-items-center` | `justify-items: center` |
+| `.cat-justify-items-stretch` | `justify-items: stretch` |
+| `.cat-content-start` | `align-content: flex-start` |
+| `.cat-content-end` | `align-content: flex-end` |
+| `.cat-content-center` | `align-content: center` |
+| `.cat-content-between` | `align-content: space-between` |
+| `.cat-items-start` | `align-items: flex-start` |
+| `.cat-items-end` | `align-items: flex-end` |
+| `.cat-items-center` | `align-items: center` |
+| `.cat-items-stretch` | `align-items: stretch` |

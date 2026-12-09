@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01-filled",
+    "label": "Filled",
+    "section": ""
+  },
+  {
+    "file": "02-placement-top",
+    "label": "Placement top",
+    "section": "Placement"
+  },
+  {
+    "file": "03-placement-bottom",
+    "label": "Placement bottom",
+    "section": "Placement"
+  },
+  {
+    "file": "04-headlines-dividers-descriptions-filled",
+    "label": "Headlines, Dividers & Descriptions filled",
+    "section": "Headlines, Dividers & Descriptions"
+  }
+]

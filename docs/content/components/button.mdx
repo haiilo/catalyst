@@ -1,0 +1,88 @@
+---
+title: "Button"
+description: "Buttons are used to initialize an action. Button labels express what action will occur when the user interacts with it."
+---
+
+## Usage
+
+<Component path="button/01-button" />
+
+Buttons are used for interface actions and come in a variety of shapes and colors. They default to appearance that has dark text with gray border. Primary style should be used only once per view for main call-to-action.
+
+## Examples
+
+### Variants and Colors
+
+Buttons come in three different variants: `filled`, `outlined` (default), `text` and `link`. Additionally, a theme color can be set for every variant, each serving its own semantic purpose. These colors include: `primary`, `secondary` (default), `danger`, `warning`, `info` and `success`.
+
+:::note
+**Conveying meaning to assistive technologies**
+
+Using color to add meaning only provides a visual indication, which will not be conveyed to users of assistive technologies – such as screen readers. Ensure that information denoted by the color is either obvious from the content itself (e.g. the visible text)or is included through alternative means, such as additional text hidden with the `.cat-visually-hidden` class or aria-label.
+:::
+
+<Component path="button/02-variants-and-colors" />
+
+### Sizes
+
+Button size is controlled by the `size`  attribute with valid values ranging from `xs`  to `xl` and `m` being the default value. The size will not only affect the dimensions of the button, but also the size of its content such as text, icons or spinners.
+
+<Component path="button/08-sizes" />
+
+### Icons
+
+Use `icon` to add an icon to the button. The icon sits on the left by default; set `icon-right` to move it to the right.
+
+Use `icon-only` to render a button that only shows its icon. Always set `a11y-label` in this case, or the button logs a warning.
+
+`icon-only` also accepts a breakpoint (`xs`, `s`, `m`, `l`, `xl`). The button shows only the icon up to that viewport width and the full label above it. The size of the icon and text follows the `size` attribute.
+
+<Component path="button/13-icons" />
+
+<Component path="button/15-icons-icon-only" />
+
+### Interaction States
+
+Buttons support two different kinds of interactive states. Use the `disabled` attribute to fully disable a button, e.g. if the triggered action must not be performed. Do not disable buttons while loading an action or waiting for a response after a click. Browsers remove focus on disabled buttons and thus make keyboard navigation impossible.
+
+Use the `loading` attribute for loading states of a button. Both `disabled` and `loading` states will halt click events and make sure that the button is not clickable. However, the loading state will keep the button enabled and thus ensures that the button focus stays intact.
+
+Buttons can also be set into an `active` state. This is especially useful when used as navigational items.
+
+<Component path="button/21-interaction-states" />
+
+### Links
+
+The button component and renders either a native `<button>` or an `<a>` element to ensure an accessible experience by default. A `<button>` element should be used for any interaction that *performs an action on the current page*. An `<a>` element should be used for any interaction that *navigates to another URL*. Thus, the component will use a native `<a>` element, if the `url` property is provided.
+
+Use the `url-target` property to adjust the target of the native anchor.
+
+<Component path="button/24-links" />
+
+### Layout
+
+Use utility classes such as `.cat-block` or `.cat-text-left` to adjust the layout and text alignment of the button. Additionally, the default text ellipsis can be disabled with the `ellipsed` attribute.
+
+You can use pull out helper classes to re-align a button to match it with the surrounding text flow.
+
+- `.cat-button-pull`: Negate padding on **all sides**
+- `.cat-button-pull-h`: Negate **left and right** padding
+- `.cat-button-pull-v`: Negate **top and bottom** padding
+- `.cat-button-pull-t`: Negate **top** padding
+- `.cat-button-pull-l`: Negate **left** padding
+- `.cat-button-pull-r`: Negate **right** padding
+- `.cat-button-pull-b`: Negate **bottom** padding
+
+<Component path="button/26-layout" />
+
+## API
+
+<include>/_api/cat-button.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Users of assistive technology expect a button to submit data or do an action. If you need the button to navigate into another view, use the `url` property which will then output `<a>` tag instead of a `<button>`.
+- Use `a11yLabel` property to create a label for the button that is only shown for screen readers. Typically, this label text replaces the visible text on the button for users who use assistive technology.
+- When you need to disable a button, use `disabled` property as it conveys this information correctly to assistive technologies as well.

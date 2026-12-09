@@ -1,0 +1,20 @@
+---
+title: "Internationalization"
+description: "Translating built-in strings and formatting dates, times and numbers per locale."
+---
+
+## Register message keys
+
+Catalyst supports multi language setups but tries to stay framework or library agnostic at the same time. Thus, it ships with a very basic registry that can hold and manage language keys. Components will ask the registry for messages whenever they are rendered.
+
+The message registry does not support multiple languages per se. So it is your task to register keys in the current user language and update them whenever the user switches the user language. You can find an example below.
+
+## Missing message keys
+
+Whenever Catalyst encounters a missing message key, it will log an error and return the initial message key as a translation: `Unknown message key: dialog.close`.
+
+## Handling microfrontend setups
+
+The `CatI18nRegistry` is designed as a singleton that hides its public constructor. The exported `catI18nRegistry` is the only exported instance. In rare cases, the registry can still be initialized twice. This can happen in a micro frontend architecture where the registry is initialized in the host application and in the micro frontend. To prevent the registry in one application from overwriting the registry in the other, we listen for events that are dispatched when messages are added or removed in other applications and add or remove messages if the event was not dispatched by one registry.
+
+This means that message keys are synchronised between all instances of a Microfrontend setup.

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "03-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "04-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "05-radio-label",
+    "label": "Radio Label",
+    "section": ""
+  },
+  {
+    "file": "06-standalone",
+    "label": "Standalone",
+    "section": "Standalone"
+  },
+  {
+    "file": "07-hints",
+    "label": "Hints",
+    "section": "Hints"
+  }
+]

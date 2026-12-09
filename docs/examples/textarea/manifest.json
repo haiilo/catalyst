@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-labels-hints",
+    "label": "Labels & Hints",
+    "section": "Labels & Hints"
+  },
+  {
+    "file": "03-counter",
+    "label": "Counter",
+    "section": "Counter"
+  },
+  {
+    "file": "04-counter-custom-counter",
+    "label": "Counter custom counter",
+    "section": "Counter"
+  }
+]

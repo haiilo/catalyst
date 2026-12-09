@@ -1,0 +1,39 @@
+---
+title: "Timepicker"
+description: "The time picker lets users pick a time using a dropdown interface."
+---
+
+## Usage
+
+<Component path="timepicker/01-example" />
+
+The time picker is a modified dropdown to select a time of day. The value of the control must be given in HH:mm format.
+
+:::note
+**Note:** If you want to combine date and time selection, there is an Angular wrapper, that automatically handles the combination of date and time for you (see here).
+:::
+
+The time picker utilises a Catalyst input and a dropdown under the hood and builds additional functionality on top of it. Therefore, many attributes supported by these inputs (e.g. icons, placeholder, form alignment, error handling, dropdown placement, ...) are also supported by the time picker component.
+
+## Examples
+
+### Time ranges and date time selection
+
+Time ranges are **not supported** by the time picker and should be implemented by using two separate time picker components. The same applies to a combined date and time selection. Please also use two separate date and time picker components.
+
+### Min & Max Time
+
+The minimum and maximum time that a user can pick can be adjusted using the `min` and `max` attributes, given in HH:mm format.
+
+<Component path="timepicker/02-min-max-time" />
+
+## API
+
+<include>/_api/cat-time.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Changes in the time picker are announced by the screenreader.
+- The time picker offers keyboard support.

@@ -1,0 +1,68 @@
+---
+title: React
+description: Use Catalyst in React through @haiilo/catalyst-react, the generated wrapper around the web components.
+---
+
+`@haiilo/catalyst-react` wraps every Catalyst web component as a React
+component, so props are typed, events are React props and refs reach the
+element.
+
+## Install
+
+```bash
+npm install @haiilo/catalyst-react @haiilo/catalyst @haiilo/catalyst-tokens @haiilo/catalyst-icons
+```
+
+## Register the components
+
+The React wrapper renders the same custom elements, so the loader has to run
+once before the first render. Do it in your entry module:
+
+```tsx
+// main.tsx
+import { defineCustomElements } from "@haiilo/catalyst/loader";
+import "@haiilo/catalyst/dist/catalyst/catalyst.css";
+
+defineCustomElements();
+
+createRoot(document.getElementById("root")!).render(<App />);
+```
+
+## Use a component
+
+```tsx
+import { CatButton, CatInput } from "@haiilo/catalyst-react";
+
+export function Toolbar() {
+  return (
+    <>
+      <CatInput label="Name" value={name} catChange={(e) => setName(e.detail)} />
+      <CatButton color="primary" catClick={save}>
+        Save
+      </CatButton>
+    </>
+  );
+}
+```
+
+Events are exposed with their Catalyst names prefixed with `cat` — `catClick`,
+`catChange`, `catInput` — and receive a `CustomEvent` whose payload is on
+`detail`.
+
+## Icons
+
+Register the icon set once, next to the loader:
+
+```ts
+import { catIconRegistry } from "@haiilo/catalyst";
+import { ci } from "@haiilo/catalyst-icons";
+
+catIconRegistry.addIcons(ci);
+```
+
+## A note on SSR
+
+Web components are defined in the browser, so a server render produces the
+elements without their shadow DOM. Either render the components client-side, or
+accept the unstyled flash and let the loader upgrade them on hydration — the
+elements keep their slot content either way.

@@ -1,0 +1,57 @@
+---
+title: "Datepicker"
+description: "The date picker lets users pick a single date using a special calendar like date picker interface."
+---
+
+## Usage
+
+<Component path="datepicker-new/01-example" />
+
+The date picker is a fully self-built solution that aims for high accessibility, incl. screenreader support, keyboard control and focus management. The value of the control must be given in local ISO 8601 date format `YYYY-MM-DD`.
+
+The date picker utilises a Catalyst input and a dropdown under the hood and builds additional functionality on top of it. Therefore, many attributes supported by these inputs (e.g. icons, placeholder, form alignment, error handling, dropdown placement, ...) are also supported by the date picker component.
+
+:::warning
+**Legacy components:** `cat-datepicker` and `cat-datepicker-inline` are the previous implementation and are not documented here. Use `cat-date` and `cat-date-inline` for new work.
+:::
+
+:::note
+**Note:** The Angular wrapper for this component automatically converts the string value into a JS Date object and expects the same as input.
+:::
+
+## Examples
+
+### Min & Max Dates
+
+The minimum and maximum date that a user can pick can be adjusted using the `min` and `max` attributes, given in local ISO 8601 date format `YYYY-MM-DD`.
+
+<Component path="datepicker-new/02-min-max-dates" />
+
+### Inline date selection
+
+A separate inline date picker (`cat-date-inline`) exists to support the selection of date values in an inline style.
+
+<Component path="datepicker-new/03-inline-date-selection" />
+
+### Date ranges and date time selection
+
+Date ranges are **not supported** by the date picker and should be implemented by using two separate date picker components. The same applies to a combined date and time selection. Please also use two separate date and time picker components.
+
+To combine date and time selection, use two separate components. There is an Angular wrapper that automatically handles combining the two values into a JS Date object.
+
+### Localisation
+
+The date picker is fully localised without using any additional localisation files. This is achieved by utilising the new ECMAScript Internationalization API, that is supported by all major browsers.
+
+The only thing necessary is to set the correct locale via the `CatI18nRegistry`. The registry will fallback to the browser language if no other locale has been set via `setLocale`.
+
+## API
+
+<include>/_api/cat-date.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Changes in the date picker are announced by the screenreader.
+- The date picker offers keyboard support.

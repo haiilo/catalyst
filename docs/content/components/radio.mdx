@@ -1,0 +1,40 @@
+---
+title: "Radio"
+description: "Radio Buttons are graphical interface elements that allow user to choose only one of a predefined set of mutually exclusive options."
+---
+
+## Usage
+
+<Component path="radio/01-example" />
+
+Radio buttons consist of the radio button itself and a label. The state of the radio is set via the `checked` property. Additionally, a `disabled` state can be set. To make the radio buttons mutually exclusive and combine them in a group, give all buttons the same `name`.
+
+To place rich content in the radio button, use the *slotted* variant as seen in the example below.
+
+## Examples
+
+### Standalone
+
+If you want to use the radio button without a label, just add the `label-hidden` property. **Do not just drop the label itself**, as this will cause accessibility issues.
+
+<Component path="radio/06-standalone" />
+
+### Hints
+
+Radio buttons can have one or multiple hints, to add additional information. Add a `hint` via the corresponding property.
+
+To place rich content in the radio button hint, use the *slotted* variant  as seen in the example below.
+
+<Component path="radio/07-hints" />
+
+## API
+
+<include>/_api/cat-radio.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- `label` property is always required for accessible radio button control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- `disabled` property makes the radio button component disabled. This prevents users from being able to interact with the checkbox, and conveys its inactive state to assistive technologies.

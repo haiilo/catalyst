@@ -1,0 +1,22 @@
+[
+  {
+    "file": "01-hover-me",
+    "label": "Hover Me!",
+    "section": ""
+  },
+  {
+    "file": "02-sizes",
+    "label": "Sizes",
+    "section": "Size"
+  },
+  {
+    "file": "05-placement-bottom",
+    "label": "Placement bottom",
+    "section": "Placement"
+  },
+  {
+    "file": "06-round-true",
+    "label": "Round true",
+    "section": "Round"
+  }
+]

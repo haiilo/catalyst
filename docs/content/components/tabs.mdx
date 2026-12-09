@@ -1,0 +1,52 @@
+---
+title: "Tabs"
+description: "Tabs are used to display multiple panels to be contained within a single window, using tabs as a navigational element."
+---
+
+## Usage
+
+<Component path="tabs/01-example" />
+
+Tabs can be realised as a combination of `cat-tabs` and `cat-tab` components. Note that tabs will only take care of rendering the actual tab header part. It is your task to create the tabs body and switch the content based on the selected tab.
+
+## Examples
+
+### Alignment
+
+Tabs can be aligned using the `tabs-align` property. Tabs are aligned to the left by default, but also support `center`, `right` and `justify` alignment.
+
+<Component path="tabs/02-alignment" />
+
+<Component path="tabs/03-alignment" />
+
+<Component path="tabs/04-alignment" />
+
+### Icons
+
+Icons can be added to a single tab via the `icon` property. Just like buttons, the alignment can be customised using `icon-right`.
+
+<Component path="tabs/05-icons" />
+
+### Urls
+
+To attach a link to a tab, use the `url` property. This will automatically convert the tab button into an `<a>` element to ensure an accessible experience by default.
+
+Use the `url-target` property to adjust the target of the native anchor.
+
+:::note
+Note that opening **external** links does not work in embedded live examples of this documentation.
+:::
+
+<Component path="tabs/06-urls" />
+
+## API
+
+<include>/_api/cat-tabs.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Tabs are using buttons as single tab elements and will inherit their accessible behaviour.
+- Keyboard navigation is available using the left and right key if one tab receives keyboard focus.
+- Tab component uses `role="tab"` to convey its functionality correctly to assistive technologies.

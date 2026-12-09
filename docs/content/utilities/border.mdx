@@ -1,0 +1,32 @@
+---
+title: "Border"
+description: "Use border utilities to style the border and border radius of an element."
+---
+
+## Border shorthand
+
+Set a 1px border on all sides:
+
+| Class | Result |
+| --- | --- |
+| `.cat-border-light` | Light border |
+| `.cat-border` | Default border |
+| `.cat-border-dark` | Dark border |
+| `.cat-border-none` | No border |
+
+<Component path="border/01-border-shorthand" />
+
+To border a single side, use `.cat-border-{side}` with *side* set to `top`,
+`right`, `bottom` or `left`. Append `-light` or `-dark` to change the color, as
+in `.cat-border-top-dark`.
+
+## Border radius
+
+Use `.cat-radius-{size}` to round an element. Sizes are `0`, `s`, `m`, `l` and
+`full`. `full` makes round elements such as avatars.
+
+<Component path="border/04-border-radius" />
+
+## Mixins
+
+The border radius is also available as the SCSS function `cat-border-radius`.

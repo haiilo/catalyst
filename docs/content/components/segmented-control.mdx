@@ -1,0 +1,75 @@
+---
+title: "Segmented Control"
+description: "A horizontal set of options"
+---
+
+## Usage
+
+<Component path="segmented-control/01-don-t-option-1-option-2-option-3" />
+
+Use a segmented control for closely related options to pick from. The selection is immediately applied. Only one segment can be selected at a time.
+
+## Examples
+
+### Pattern
+
+### Do
+
+- use it to switch between different views or formats **of the same content**
+- limit to a maximum of 5 choices
+- keep labels short
+
+### Don't
+
+- use it in a **form** - use a Radio Group instead
+- use it to **navigate** or to **change the subject matter** - use Tabs instead
+- use it to **trigger an action** rather than selecting a state - use a Button Group instead
+
+<Component path="segmented-control/01-don-t-option-1-option-2-option-3" />
+
+### Sizes
+
+Available sizes: `xs` through `xl`, mirroring the sizes of Button.
+
+Default size: `m`
+
+The width of a segment is fixed and depending on the selected size. Long segment labels are ellipsed to fit the available width.
+
+<Component path="segmented-control/02-sizes-extra-small" />
+
+### Icons
+
+Segments can also have **text-with-icon** and  **icon-only** labels.
+
+<Component path="segmented-control/03-icons-option-1" />
+
+### Disabled State
+
+It is possible to disable **individual** segments or the **entire** segmented control.
+
+### Individual Segments Disabled
+
+<Component path="segmented-control/04-individual-segments-disabled" />
+
+### Entire Segmented Control Disabled
+
+<Component path="segmented-control/05-entire-segmented-control-disabled-option-1-option-2-option-3" />
+
+### **Focus and keyboard**
+
+- Uses roving tab focus: only selected segment is tabbable. If none is selected, first enabled segment receives tab focus.
+- **Arrow Right** or **Arrow Down** selects and focuses next enabled segment.
+- **Arrow Left** or **Arrow Up** selects and focuses previous enabled segment.
+- Navigation wraps around from last segment to first, and vice versa.
+
+<br />
+
+## API
+
+<include>/_api/cat-segmented-control.md</include>
+
+## Accessibility
+
+- Uses radio-button semantics: control has **`role="radiogroup"`**; each segment has **`role="radio"`** and exposes its selected state with **`aria-checked`**.
+- Provide **`a11y-label`** on the control to give screen readers a group name. Icon-only segments also require an **`a11y-label`**.
+- Disabled segments use native **`disabled`** behavior and are skipped during keyboard navigation.

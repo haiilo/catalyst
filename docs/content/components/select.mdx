@@ -1,0 +1,81 @@
+---
+title: "Select"
+description: "Select lets users choose one option from an options menu. Consider using select when you have 5 or more options to choose from."
+---
+
+## Usage
+
+<Component path="select/01-single-selection" />
+
+A Catalyst select follows a different approach to most other select implementations. It can be rendered using the `cat-select` component. The heart of every select component is the so called **select connector**. It connects the component to a data source. To render data use the `connect` method with the desired `connector` object.
+
+## Examples
+
+### Connector
+
+Every connector works on an item type `T`, which provides an `id` property.  A connector then defines three main properties / functions:
+
+- `resolve` – A select has an initial selection represented by the respective IDs. To be able to display the initial selection properly, the IDs must be resolved to actual items. This usually is a *remote call*.
+- `retrieve` – The select component supports searching / filtering as well as pagination / lazy loading. To allow for all this functionality out of the box, a function needs to retrieve the next set of data using the current search term and page number. This usually is a *remote call*.
+- `render` – The last function defines how items of type `T` are displayed in the select component. It converts a single item into rendering information.
+
+### Pre-built connectors
+
+:::note
+Catalyst provides multiple helper functions to quickly and easily create connectors.
+
+- `stringArrayConnector` function creates a new connector for local string array data.
+- `stringMapConnector` uses a local map (key value bindings) to create a connector.
+- `objectArrayConnector` creates a new connector from local objects.
+:::
+
+### Single selection
+
+<Component path="select/01-single-selection" />
+
+<Component path="select/02-single-selection" />
+
+<Component path="select/03-single-selection" />
+
+<Component path="select/04-single-selection" />
+
+### Multiple selection
+
+Add the `multiple` property to turn a select component into a multi-select component.
+
+<Component path="select/05-multiple-selection" />
+
+### Tagging
+
+When `tags` prop is enabled, the user will be able to type and select new entries. User can change the tag hint message by changing the `tagHint` prop. For the selected `value` you can read more on the API section
+
+<Component path="select/06-tagging" />
+
+<Component path="select/07-tagging" />
+
+### Placement
+
+Use the placement property to adjust the placement of the select dropdown. Available options are `top`, `left`, `right` and `bottom`. Each placement can optionally be suffixed with `-start` or `-end` for fine grained control.
+
+Placement will also choose the placement that has the most space available automatically if the select dropdown does not fit the screen.
+
+<Component path="select/08-placement-top" />
+
+### Customization
+
+The select component uses other components to display data and information. One of those inner components is the Avatar component. This component is specced with specific Catalyst CSS variables to adjust the component's look to your specific use case.
+
+You can read more about the customization of the avatar component here.
+
+## API
+
+<include>/_api/cat-select.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Select components uses a basic HTML `<select>` element behind the scenes and offers similar functionality and API for its users.
+- `label` property is always required for an accessible input control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- When you need to disable the select, use `disabled` property as it conveys this information correctly to assistive technologies as well.

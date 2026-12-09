@@ -1,0 +1,49 @@
+---
+title: "Icon"
+description: "Icons are visual symbols that represent ideas, objects, or actions. They communicate messages at a glance, afford interactivity, and draw attention to information."
+---
+
+## Usage
+
+<Component path="icon/01-example" />
+
+This component displays SVG icons by directly inlining the SVG content into the DOM as a child of itself. You can use any of the icons registered via the `CatIconRegistry` .
+
+In addition to `CatIconRegistry`  you can use any html as the icon's source via `iconSrc` property, e.g. emoji
+
+## Examples
+
+### Colors
+
+By default the icon will inherit the text color from the parent element, but you can use the color property to override this behaviour.
+
+<Component path="icon/03-colors" />
+
+### Sizes
+
+Icon size is controlled by the `size`  attribute with valid values ranging from `xs`  to `xl` and `m` being the default value. If the attribute is set to `inline` the icon will inherit the size from the parent element, so you can use the font-size property to set to an arbitrary size.
+
+To correctly display icons that use a non-standard square view box, you can use the --cat-icon-ratio property to adjust the aspect ratio of the icon. You can find an example below.
+
+<Component path="icon/06-sizes" />
+
+<Component path="icon/12-sizes-extra-large" />
+
+### Registering icons
+
+Use the `CatIconRegistry` to register new SVG icons that can be used via the Icon component. The registry provides methods to register icons and icon sets and will emit custom `cat-icon(s)-added` and `cat-icon(s)-removed` events.
+
+:::note
+**Note:** Catalyst provides a custom **Angular** injection token for the icon registry to make your life easier: `CAT_ICON_REGISTRY_TOKEN`.
+:::
+
+## API
+
+<include>/_api/cat-icon.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Icon components are hidden from assistive technologies by default.
+- A text label is always required via the `a11y-label` attribute when an icon is used for a purpose other than illustration.

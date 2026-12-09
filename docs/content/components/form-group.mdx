@@ -1,0 +1,56 @@
+---
+title: "Form Group"
+description: "Form groups are used to control the alignment and required marker of multiple input element(s) at once."
+---
+
+## Usage
+
+<Component path="form-group/01-alignment" />
+
+## Examples
+
+### Alignment
+
+By default, the label appears above the form input element(s).
+
+But you may optionally render it horizontally (label to the left of the input), with `label-size` prop determining the size allocated to the label and `horizontal`property that tells the component the preferred alignment
+
+<Component path="form-group/01-alignment" />
+
+<Component path="form-group/02-alignment-40" />
+
+### Markers
+
+Form fields can be marked as required or optional by setting the `required-marker` property. By default, it is set to `auto` and it will display the mark depending on the number of required and optional fields:
+
+- If there are more required, the optional will be marked.
+- If there are less required, it will mark the required.
+- If a form field had "!", the `required-marker` of the field would not change.
+
+`required-marker` property also support `none`, `required` (it will show only the required marker) and `optional` (it will show only the optional marker) value.
+
+### Manually setting the marker
+
+<Component path="form-group/03-manually-setting-the-marker" />
+
+<Component path="form-group/04-manually-setting-the-marker" />
+
+<Component path="form-group/05-manually-setting-the-marker" />
+
+### Auto marker
+
+<Component path="form-group/06-auto-marker" />
+
+<Component path="form-group/07-auto-marker" />
+
+### Accesibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+## API
+
+<include>/_api/cat-form-group.md</include>
+
+## Accessibility
+
+Catalyst targets [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/). The notes above cover what this component does or requires on top of that baseline.

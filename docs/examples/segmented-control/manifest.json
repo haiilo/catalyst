@@ -1,0 +1,27 @@
+[
+  {
+    "file": "01-don-t-option-1-option-2-option-3",
+    "label": "Don't option 1 option 2 option 3",
+    "section": "Don't"
+  },
+  {
+    "file": "02-sizes-extra-small",
+    "label": "Sizes extra small",
+    "section": "Sizes"
+  },
+  {
+    "file": "03-icons-option-1",
+    "label": "Icons option 1",
+    "section": "Icons"
+  },
+  {
+    "file": "04-individual-segments-disabled",
+    "label": "Individual Segments Disabled",
+    "section": "Individual Segments Disabled"
+  },
+  {
+    "file": "05-entire-segmented-control-disabled-option-1-option-2-option-3",
+    "label": "Entire Segmented Control Disabled option 1 option 2 option 3",
+    "section": "Entire Segmented Control Disabled"
+  }
+]

@@ -1,0 +1,41 @@
+---
+title: "Display"
+description: "Toggle the display value of an element, optionally from a breakpoint upward."
+---
+
+Change `display` with a utility class. Only a subset of values is supported,
+and every class uses `!important`.
+
+| Class | Value |
+| --- | --- |
+| `.cat-none` | `none` |
+| `.cat-inline` | `inline` |
+| `.cat-inline-block` | `inline-block` |
+| `.cat-block` | `block` |
+| `.cat-grid` | `grid` |
+| `.cat-flex` | `flex` |
+| `.cat-inline-flex` | `inline-flex` |
+
+<Component path="display/01-notation" />
+
+## Responsive display
+
+Add a breakpoint suffix to apply a class from that screen width upward:
+`.cat-{value}:{breakpoint}`. A class without suffix applies at every width.
+
+| Breakpoint | Applies from |
+| --- | --- |
+| `xs` | 540px |
+| `s` | 768px |
+| `m` | 992px |
+| `l` | 1200px |
+| `xl` | 1400px |
+
+`.cat-none:l`, for example, hides an element on `l` and `xl` screens. Combine
+classes to change the display at several widths, such as `cat-none cat-block:m`
+to show an element only from `m` upward.
+
+## Flex and grid
+
+Direction, wrapping, alignment and gap utilities live on the
+[Layout](/utilities/layout) page.

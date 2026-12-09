@@ -1,0 +1,41 @@
+---
+title: "Color"
+description: "Utility classes that apply theme colors to text, links and backgrounds."
+---
+
+The color utilities read from the [theme colors](/foundations/color), so they
+follow a theme. Use *theme* for `primary`, `secondary`, `info`, `success`,
+`warning` or `danger`. Every class sets its color with `!important`.
+
+| Class | Effect |
+| --- | --- |
+| `.cat-bg-{theme}` | Theme background with a matching text color |
+| `.cat-bg-{theme}-hover` | The same on hover, with a transition |
+| `.cat-text-{theme}` | Theme text color |
+| `.cat-text-{theme}-hover` | Theme text color on hover |
+| `.cat-link-{theme}` | Theme link color with hover and active states |
+| `.cat-text-muted`, `.cat-bg-muted` | Muted text and background |
+| `.cat-text-active` | Primary text color for an active item |
+| `.cat-text-reset` | Inherit the text color |
+| `.cat-link-reset` | Inherit text color and decoration |
+
+`.cat-muted` and `.cat-active` still work but are deprecated. Use
+`.cat-text-muted` and `.cat-text-active` instead.
+
+## Background color
+
+`.cat-bg-{theme}` also adjusts the text color and the color of nested links so
+the content stays readable.
+
+<Component path="color/01-background-color" />
+
+## Text color
+
+<Component path="color/03-text-color" />
+
+## Reset color
+
+Use the reset classes to take a link out of its theme color, for example inside
+a colored message.
+
+<Component path="color/07-reset-color" />

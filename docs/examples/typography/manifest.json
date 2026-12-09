@@ -1,0 +1,72 @@
+[
+  {
+    "file": "01-headlines",
+    "label": "Headlines",
+    "section": "Headlines"
+  },
+  {
+    "file": "07-body-text",
+    "label": "Body text",
+    "section": "Body text"
+  },
+  {
+    "file": "12-monospace",
+    "label": "Monospace",
+    "section": "Monospace"
+  },
+  {
+    "file": "17-lead",
+    "label": "Lead",
+    "section": "Lead"
+  },
+  {
+    "file": "18-inline-text-elements",
+    "label": "Inline text elements",
+    "section": "Inline text elements"
+  },
+  {
+    "file": "26-lists",
+    "label": "Lists",
+    "section": "Lists"
+  },
+  {
+    "file": "27-blockquotes",
+    "label": "Blockquotes",
+    "section": "Blockquotes"
+  },
+  {
+    "file": "30-inline-code",
+    "label": "Inline code",
+    "section": "Inline code"
+  },
+  {
+    "file": "31-code-blocks",
+    "label": "Code blocks",
+    "section": "Code blocks"
+  },
+  {
+    "file": "32-user-input",
+    "label": "User input",
+    "section": "User input"
+  },
+  {
+    "file": "33-text-alignment",
+    "label": "Text alignment",
+    "section": "Text alignment"
+  },
+  {
+    "file": "36-user-selection",
+    "label": "User selection",
+    "section": "User selection"
+  },
+  {
+    "file": "38-text-ellipsis",
+    "label": "Text ellipsis",
+    "section": "Text ellipsis"
+  },
+  {
+    "file": "41-word-break",
+    "label": "Word break",
+    "section": "Word break"
+  }
+]

@@ -1,0 +1,180 @@
+---
+title: "Theming"
+description: "How tokens become CSS custom properties, and how to override them at runtime."
+---
+
+The possibility to adjust the colors and appearance of styles and components are an essential aspect of every design system and is hence baked into Catalyst right from the start. However, it is important to understand that not every little detail of any given component is adjustable via theming - and **this is intentional**.
+
+Catalyst components are used to build complex layouts and user interfaces. Making every aspect of a component configurable has an effect on those layouts and might lead to unintentional layout shifts and ultimately a broken UI. Hence, some visual aspects (such as colors or border radiuses) can be adjusted while others (such as font sizes and inner paddings) cannot. This ensures that layouts build with Catalyst stay maintainable and intact even across updates and migrations.
+
+CSS properties are a great way to ensure this "Theming API". Every Catalyst components is encapsulated in a Shadow DOM, shielding it from arbitrary CSS adjustments from the outside. But they expose a set of CSS custom properties (or CSS variables) to provide a solid foundation for theming. Make sure to read about both Shadow DOM and CS variables in our Shadow DOM documentation section.
+
+Catalyst combines both global and local CSS variables. You can find a list of all global variables in the CSS properties section of this Theming guide. Additionally, local variables are listed in the API definition of the respective components (e.g. the avatar component API).
+
+## Adjusting variables
+
+With few exceptions and use cases, CSS variables should be customised at `:root` level. This way, they affect all UI elements that are based on Catalyst. This includes situations where CSS helper classes are used.
+
+:::note
+Please note that the variable names in this documentation are missing their Catalyst prefix (`cat`). Thus, a variable like `primary-bg` becomes `--cat-primary-bg`.
+:::
+
+## Colors variables
+
+It is important to know that even if color variables are given in HEX values in this documentation, all Catalyst color variables are **defined as RGB parts**. This means that you also need to override them in this way. To correctly override the background of a **primary button** to rebeccapurple (`#663399`), you need to convert the HEX color to the RGB equivalent and then redefine the variable with the RGB parts as follows:
+
+As you can see, the button (as well as other UI elements) will automatically adjust their color. However, this is only part of the story. When you hover over the button, you can see that it still uses the old background color. Head over to the Colors section of this documentation to learn more about Catalyst's concept to compose every theme (**Primary**, **Secondary**, **Success**, **Warning** and **Danger**) into 9 (3x3) color values. A fully adjusted primary theme looks like this:
+
+## Other variables
+
+All other CSS properties can easily be adjusted, too. They follow the same naming pattern and can be placed on `:root` level. This allows to load a custom font face for your UI, use custom Emojis, have all your links be underlined by default or even remove rounded corners from all UI elements provided via Catalyst.
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `primary-bg` | color | `#008194` |
+| `primary-bg-hover` | color | `#017384` |
+| `primary-bg-active` | color | `#026371` |
+| `primary-bg-outlined` | color | `#ffffff` |
+| `primary-fill` | color | `#ffffff` |
+| `primary-fill-hover` | color | `#ffffff` |
+| `primary-fill-active` | color | `#ffffff` |
+| `primary-text` | color | `#008194` |
+| `primary-text-hover` | color | `#017384` |
+| `primary-text-active` | color | `#026371` |
+| `secondary-bg` | color | `#697687` |
+| `secondary-bg-hover` | color | `#697687` |
+| `secondary-bg-active` | color | `#697687` |
+| `secondary-bg-outlined` | color | `#ffffff` |
+| `secondary-fill` | color | `#ffffff` |
+| `secondary-fill-hover` | color | `#ffffff` |
+| `secondary-fill-active` | color | `#ffffff` |
+| `secondary-text` | color | `#000000` |
+| `secondary-text-hover` | color | `#000000` |
+| `secondary-text-active` | color | `#000000` |
+| `success-bg` | color | `#008458` |
+| `success-bg-hover` | color | `#00754e` |
+| `success-bg-active` | color | `#006946` |
+| `success-bg-outlined` | color | `#ffffff` |
+| `success-fill` | color | `#ffffff` |
+| `success-fill-hover` | color | `#ffffff` |
+| `success-fill-active` | color | `#ffffff` |
+| `success-text` | color | `#008458` |
+| `success-text-hover` | color | `#00754e` |
+| `success-text-active` | color | `#006946` |
+| `warning-bg` | color | `#ffce80` |
+| `warning-bg-hover` | color | `#ffd694` |
+| `warning-bg-active` | color | `#ffdea8` |
+| `warning-bg-outlined` | color | `#ffffff` |
+| `warning-fill` | color | `#000000` |
+| `warning-fill-hover` | color | `#000000` |
+| `warning-fill-active` | color | `#000000` |
+| `warning-text` | color | `#9f6100` |
+| `warning-text-hover` | color | `#9f6100` |
+| `warning-text-active` | color | `#9f6100` |
+| `danger-bg` | color | `#d9340d` |
+| `danger-bg-hover` | color | `#c22e0b` |
+| `danger-bg-active` | color | `#ae2a0a` |
+| `danger-bg-outlined` | color | `#ffffff` |
+| `danger-fill` | color | `#ffffff` |
+| `danger-fill-hover` | color | `#ffffff` |
+| `danger-fill-active` | color | `#ffffff` |
+| `danger-text` | color | `#d9340d` |
+| `danger-text-hover` | color | `#c22e0b` |
+| `danger-text-active` | color | `#ae2a0a` |
+| `bg` | color | `#f2f4f7` |
+| `bg-tooltip` | color | `#000000` |
+| `bg-backdrop` | color | `#1b1f26` |
+| `border-color-light` | color | `#f2f4f7` |
+| `border-color` | color | `#ebecf0` |
+| `border-color-dark` | color | `#d7dbe0` |
+| `border-color-card` | color | `#00000000` |
+| `border-color-focus` | color | `#0071ff` |
+| `font-color-base` | color | `#000000` |
+| `font-color-muted` | color | `#515c6c` |
+| `font-color-quote` | color | `#515c6c` |
+| `font-color-tooltip` | color | `#ffffff` |
+| `font-family-base` | fontFamily | `Lato` |
+| `font-family-mono` | fontFamily | `''` |
+| `font-family-emoji` | fontFamily | `''` |
+| `font-weight-head` | fontWeight | `600` |
+| `font-weight-body` | fontWeight | `400` |
+| `font-weight-mono` | fontWeight | `400` |
+| `link-decoration` | fontDecoration | `none` |
+| `link-decoration-hover` | fontDecoration | `underline` |
+| `link-button-decoration` | fontDecoration | `none` |
+| `link-button-decoration-hover` | fontDecoration | `underline` |
+| `opacity-disabled` | opacity | `0.65` |
+| `opacity-backdrop` | opacity | `0.4` |
+| `opacity-tooltip` | opacity | `1` |
+| `border-radius-l` | dimension | `0.5rem` |
+| `border-radius-m` | dimension | `0.25rem` |
+| `border-radius-s` | dimension | `0.125rem` |
+| `info-bg` | color | `#0073e6` |
+| `info-bg-active` | color | `#0060df` |
+| `info-bg-hover` | color | `#006be3` |
+| `info-bg-outlined` | color | `#ffffff` |
+| `info-fill` | color | `#ffffff` |
+| `info-fill-active` | color | `#ffffff` |
+| `info-fill-hover` | color | `#ffffff` |
+| `info-text` | color | `#0073e6` |
+| `info-text-active` | color | `#0060df` |
+| `info-text-hover` | color | `#006be3` |
+
+Design tokens are a great way to replace hard-coded values for fundamental properties of a design system. They serve as the single source of truth and ensure better UI consistency across different platforms. Catalyst's design tokens live in their own project called `tokens` and are published separately via *npm* as `@haiilo/catalyst-tokens`. The project includes design tokens for the following areas:
+
+- **colors** (base color palettes, theme color palettes, UI colors)
+- **sizes** (basic size values, border sizes, font sizes, breakpoints, spacings)
+- **fonts** (font families, font weights, font assets)
+- **opacity values**
+- **time definitions**
+
+## Style Dictionary
+
+We are using Amazon Style Dictionary to build our style definitions from a single JSON definition. This very JSON definition serves as the **single source of truth** both for the design system itself as well as for the design team's Figma files.
+
+> **Style Dictionary** is a build system that allows you to define styles once, in a way for any platform or language to consume. A single place to create and edit your styles, and a single command exports these rules to all the places you need them - iOS, Android, CSS, JS, HTML, sketch files, style documentation, or anything you can think of. It is available as a CLI through npm, but can also be used like any normal node module if you want to extend its functionality.
+
+Style Dictionary uses a simple architecture of parsers, transformations, and output formats. Each of which is defined in the dictionary's `config.js`.
+
+Basically, the workflow is as follows:
+
+1. **Parse** all token files and deep merge them into a single object.
+2. Apply **transform**ations in the order defined in the config.
+3. Replace any references with their final value.
+4. Write files according to the file **format**s defined in the config.
+
+## Approach & Custom Transforms
+
+Style Dictionary ships with a lot of default transformations and output formats. We are using a mixture of **SCSS variables** and **CSS properties** for the Catalyst design system. This is to ensure the right level of customization possibilities for our developers as well as for our customers. We want to...
+
+- ...ensure that all design tokens are easily usable by our developers in their SCSS code.
+- ...provide a decent amount of customization possibilities for our customers using CSS properties.
+- ...not provide customization possibilities for all of our tokens in order to still work with a predictable UI.
+
+We are thus generating SCSS variables from our token set, but only generate corresponding CSS properties **for a subset** of them. To achieve this result, we are using custom transformations that can also be found in the `config.js`.
+
+## Setup
+
+Design tokens are provided in a lot of different forms by Catalyst. This includes CSS custom properties, SCSS variables, JS & TS constants as well as a JSON map. The most common way to interact with the tokens during development probably is via SCSS variables. To have access to catalyst's design tokens, include the module `variables` at the start of your stylesheet via the `@use` rule.
+
+:::note
+**Note:** If you are using `@import` to access any styles, you should consider switching to `@use`, as advised by the official spec here.
+:::
+
+## Usage
+
+To use catalyst design tokens, the system provides a dedicated function called `cat-token`. It is strongly advised to use this function to access token values (in contrast to directly using the SCSS variables). The reason for this is that due to various reasons, catalyst's color tokens are not provided as HEX colors but as a triple of RGB values. The `cat-token` function recognises the access of a color token and automatically wraps its value in a `rgb()` tag. It also takes care of correctly handling `calc` expressions and much more.
+
+:::note
+**Note:** The `cat-token($key, $alpha: 1, $wrap: true)` function accepts additional parameters.  You can provide  an `$alpha` value to adjust the transparency of any color or pass `$wrap: false` to prevent the automatic wrapping inside a `rgb()` tag (and receive the plain list values).
+:::
+
+## Best Practices
+
+✅ Use the cat-token function to access design tokens.
+
+❌ Include the tokens directly by referencing the SCSS variable.
+
+✅ Use variables instead of hard coded values (esp. colors).
+
+❌ Use internal varibales such as color.base... or size.spacing...

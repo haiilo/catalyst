@@ -1,0 +1,27 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "03-colors",
+    "label": "Colors",
+    "section": "Colors"
+  },
+  {
+    "file": "06-sizes",
+    "label": "Sizes",
+    "section": "Sizes"
+  },
+  {
+    "file": "12-sizes-extra-large",
+    "label": "Sizes extra large",
+    "section": "Sizes"
+  }
+]

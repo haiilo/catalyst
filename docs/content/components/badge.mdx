@@ -1,0 +1,68 @@
+---
+title: "Badge"
+description: "Badges are used to inform users of the status of an object or of an action that’s been taken."
+---
+
+## Usage
+
+<Component path="badge/01-important" />
+
+Badges are used to draw attention and display statuses or counts.
+
+:::note
+Use utility classes to adjust their margin, padding, border radius, elevation, and much more.
+:::
+
+## Examples
+
+### Variants and Colors
+
+Badges come in two different variants: `filled`  (default) and `outlined`. Additionally, a theme color can be set for every variant, each serving its own semantic purpose. These colors include: `primary`, `secondary` (default), `danger`, `warning` and `success`.
+
+<Component path="badge/02-variants-and-colors" />
+
+### Sizes
+
+Badge size is controlled by the `size`  attribute with valid values ranging from `xs`  to `xl` and `m` being the default value.
+
+<Component path="badge/08-sizes" />
+
+### Icons
+
+Use `icon` to add an icon to the badge. The icon sits on the left by default; set `icon-right` to move it to the right.
+
+Use `icon-only` to render a badge that only shows its icon. Always set `a11y-label` in this case.
+
+`icon-only` also accepts a breakpoint (`xs`, `s`, `m`, `l`, `xl`). The badge shows only the icon up to that viewport width and the full label above it.
+
+<Component path="badge/13-icons" />
+
+<Component path="badge/15-icons-icon-only" />
+
+### Appearance
+
+Use the `round` attribute to change the appearance of the badge or to render a small circular badge without any content
+
+<Component path="badge/21-appearance" />
+
+### Pulse
+
+Use the `pulse` attribute to draw attention to the badge with a subtle animation.
+
+<Component path="badge/23-pulse" />
+
+### Conveying meaning to assistive technologies
+
+Note that depending on how they are used, badges may be confusing for users of screen readers and similar assistive technologies. While the styling of badges provides a visual cue as to their purpose, these users will simply be presented with the content of the badge. Depending on the specific situation, these badges may seem like random additional words or numbers at the end of a sentence, link, or button.
+
+Unless the context is clear, consider including additional context with a visually hidden piece of additional text.
+
+## API
+
+<include>/_api/cat-badge.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Badge is a normal span element with text inside which doesn’t have any added functionality for assistive technologies.

@@ -1,0 +1,45 @@
+---
+title: "Notification"
+description: "Notifications inform users about important news and optionally encourage them to take an action related to a recent update or an opportunity."
+---
+
+## Usage
+
+<Component path="notification/01-show-notifications" />
+
+Notifications are triggered calling the `show` method on the `catNotificationService`. They can be configured using a configuration object, that is passed as an optional parameter. Notifications are composed of a `message` and an optional `icon`. They may also contain an optional `action` button.
+
+:::note
+**Note** that due to limitations of this documentation, we need to manually inject the required JavaScript code into the head section of the document. Of course, the actual usage allows for a direct call of the `catNotificationService`.
+:::
+
+## Examples
+
+### Placement
+
+Use the placement config option to adjust the placement of the notification. Available options are `top` and `bottom` in combination with on of the suffixes `-left` , `-center` or `-right` .
+
+<Component path="notification/02-placement-show-notifications" />
+
+### Light mode
+
+In 99.9% of all cases you should use the default dark themed notification component to ensure a high contrast against the background.
+
+Notifications support a light mode (default is `dark`) that can be enabled by setting `mode: 'light'`. The light mode was implemented to complement the dark mode but is rarely used.
+
+<Component path="notification/03-light-mode-show-notifications" />
+
+### Additional configurations
+
+Notifications support additional configuration options:
+
+- `autoClose`: Enables auto-closing the notification after the specified duration. (D**efault**: `true`)
+- `duration`: Sets the time the notification will stay on screen. If the notification is hovered or receives focus, the duration time is interrupted. (**Default**: `3000`ms)
+- `escapeMarkup`: Enable markup escape and sanitise HTML input. (**Default**: `true`)
+- `onAction`: Callback executed when the action button is clicked. Receives a reference to the notification as first argument.
+- `onClick`: Callback executed when the notification is clicked. Receives a reference to the notification as first argument.
+- `onDismiss`: Callback executed when the notification is dismissed. Receives a reference to the notification as first argument.
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines.

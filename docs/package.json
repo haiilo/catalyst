@@ -1,0 +1,20 @@
+{
+  "name": "@haiilo/catalyst-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "dev": "pnpm run assets && blume dev",
+    "build": "pnpm run assets && blume build",
+    "preview": "blume preview",
+    "doctor": "blume doctor",
+    "validate": "blume validate",
+    "migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "@haiilo/catalyst": "workspace:*",
+    "@haiilo/catalyst-icons": "^2.6.1",
+    "blume": "^2.2.7"
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "01-background-color",
+    "label": "Background color",
+    "section": "Background color"
+  },
+  {
+    "file": "03-text-color",
+    "label": "Text color",
+    "section": "Text color"
+  },
+  {
+    "file": "07-reset-color",
+    "label": "Reset color",
+    "section": "Reset color"
+  }
+]

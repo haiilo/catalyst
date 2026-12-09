@@ -1,0 +1,40 @@
+---
+title: "Menu"
+description: "Menu is used to present list of actions or selectable items. Cat-dropdown is used under the hood."
+---
+
+## Usage
+
+<Component path="menu/01-item-1-item-2-item-3" />
+
+Use `cat-menu-item` HTML tag to provide a list of options for the user to choose from.
+
+## Examples
+
+### Placement
+
+Use the placement property to adjust the placement of the dropdown. Available options are `top`, `left`, `right` and `bottom`. Each placement can optionally be suffixed with `-start` or `-end` for fine grained control.
+
+Placement will also choose the placement that has the most space available automatically if the dropdown does not fit the screen.
+
+<Component path="menu/02-placement-top" />
+
+<Component path="menu/03-placement-bottom" />
+
+### Headlines, Dividers & Descriptions
+
+`Cat-menu` will display all nested html, including headers, descriptions and dividers.
+
+<Component path="menu/04-headlines-dividers-descriptions-danger" />
+
+## API
+
+<include>/_api/cat-menu.md</include>
+
+## Accessibility
+
+The menu trigger is a standard cat-button element augmented with `aria-haspopup=menu` . `aria-expanded`, and `aria-controls` attributes are inherited from cat-dropdown.
+
+The pop-up menu implements the `role="menu"` pattern, handling keyboard interaction and focus management. Upon opening, the trigger will focus the first focusable menu item. Upon close, the menu will return focus to its trigger. Avoid creating a menu in which all items are disabled, instead hiding or disabling the menu trigger.
+
+Use `triggerA11yLabel` to provide an accessible label.
