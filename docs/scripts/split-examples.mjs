@@ -326,6 +326,18 @@ const preselectTabs = (html) => {
   });
 };
 
+// Popups (date, select, dropdown) need room below the example and sit at the top of the stage.
+// The top edge is the main axis for column layouts (justify-content), and the cross axis otherwise.
+const popupStageRule = (selector, html, column, centered) => {
+  const tall = /<cat-(date|datepicker|time|timepicker)[\s>]/.test(html);
+  const short = /<cat-(select|dropdown)[\s>]/.test(html);
+  if (!tall && !short) return null;
+  const topAlign = column
+    ? (centered ? "  justify-content: flex-start;\n" : "")
+    : "  align-items: flex-start;\n";
+  return `${selector} {\n${topAlign}  padding: 1rem 0;\n  min-height: ${tall ? "34rem" : "24rem"};\n}`;
+};
+
 const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
   const html = (() => {
     const base = useUtilityClasses(rawHtml);
@@ -353,15 +365,8 @@ const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
   // Popups (calendar, listbox, menu) extend past the wrapper, and the frame clips them.
   // Align the example to the top and reserve room below it.
   // The top edge is the main axis for column layouts (justify-content), and the cross axis otherwise.
-  const tall = /<cat-(date|datepicker|time|timepicker)[\s>]/.test(html);
-  const short = /<cat-(select|dropdown)[\s>]/.test(html);
-  if (tall || short) {
-    const column = layout["flex-direction"] === "column";
-    const topAlign = column
-      ? (layout["justify-content"] === "center" ? "  justify-content: flex-start;\n" : "")
-      : "  align-items: flex-start;\n";
-    frameRules.push(`${scope} ${WRAPPER} {\n${topAlign}  padding: 1rem 0;\n  min-height: ${tall ? "34rem" : "24rem"};\n}`);
-  }
+  const popupRule = popupStageRule(`${scope} ${WRAPPER}`, html, layout["flex-direction"] === "column", layout["justify-content"] === "center");
+  if (popupRule) frameRules.push(popupRule);
   fs.writeFileSync(path.join(dir, `${name}.astro`), `${balanceTags(dropZeroheightScripts(html)).trim()}\n`);
   return name;
 };
@@ -406,6 +411,9 @@ const mergeExamples = (dir, folder, entries) => {
       "gap: 1rem",
     ];
     frameRules.push(`html[data-example="${key}"] ${WRAPPER} {\n${layout.map((l) => `  ${l};`).join("\n")}\n}`, ...rekeyed);
+    // Merged groups replace their sources' rules, popup room included, so set it again for the group.
+    const popupMerged = popupStageRule(`html[data-example="${key}"] ${WRAPPER}`, group.markup ?? markup.join("\n"), stacked, true);
+    if (popupMerged) frameRules.push(popupMerged);
     // `stage: "white"` paints the whole frame (stage and preview) white, for previews that are a white card.
     if (group.stage === "white") {
       frameRules.push(`html[data-example="${key}"] body,\nhtml[data-example="${key}"] ${WRAPPER} {\n  background: #ffffff;\n  padding: 1.5rem;\n  border-radius: 0.5rem;\n}`);
