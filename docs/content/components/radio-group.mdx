@@ -29,3 +29,11 @@ This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can 
 
 - Each radio group will have `role` property set to "radiogroup"
 - `a11y-label` property adds an accessible label for the radio group that it is only shown in assistive technologies, like screen readers
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus into the group on the selected radio button, or on the first one if none is selected, and out of the group again. |
+| `ArrowDown` / `ArrowRight` | Selects the next enabled radio button and moves focus to it, and wraps around. |
+| `ArrowUp` / `ArrowLeft` | Selects the previous enabled radio button and moves focus to it, and wraps around. |

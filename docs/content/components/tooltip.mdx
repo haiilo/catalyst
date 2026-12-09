@@ -42,3 +42,11 @@ This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can 
 - Tooltips are triggered not only on mouse hover, but also if an element receives focus via the keyboard.
 - Tooltips on touch devices are triggered on long press after a duration that can be customised using the `longTouchDuration` property.
 - Tooltips are also displayed on focus of the trigger element. To be fully accessible, make sure that the trigger element has a non-negative tab index (i.e. make it focusable). This behaviour is not enforced by the tooltip component.
+
+### Keyboard
+
+Focusing the trigger element shows the tooltip, so keyboard users get the same information as mouse users.
+
+| Key | Action |
+| --- | --- |
+| `Escape` | Hides the tooltip. |

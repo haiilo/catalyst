@@ -187,3 +187,10 @@ Dialogs are built on the Angular CDK dialog. Check the Angular CDK documentation
 - Set `role` to `alertdialog` for dialogs that interrupt the user with an urgent message.
 - Use `restoreFocus` to make sure focus returns to a sensible element after the dialog closes.
 - Do not set `disableClose` unless the dialog offers another way to leave it.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift` + `Tab` | Moves focus inside the dialog. Focus stays in the dialog while it is open. |
+| `Escape` | Closes the dialog, unless `disableClose` is set. |

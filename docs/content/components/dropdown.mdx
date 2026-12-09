@@ -42,3 +42,17 @@ In order to position dropdown content properly we use Floating UI library with *
 ## Accessibility
 
 This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- While open, the dropdown content traps focus (see `focusTrap`). When it closes, focus returns to the trigger if the keyboard was used.
+- The trigger can be any focusable element. A `cat-button` opens the dropdown on `Enter` and `Space` like it handles a click.
+
+### Keyboard
+
+Arrow key navigation is set with the `arrowNavigation` property (`vertical` is the default, `none` turns it off).
+
+| Key | Action |
+| --- | --- |
+| `Escape` | Closes the dropdown. |
+| `Tab` / `Shift` + `Tab` | Moves focus forward or backward inside the open dropdown. |
+| `ArrowDown` / `ArrowUp` | Same as `Tab` / `Shift` + `Tab` with the default `arrowNavigation="vertical"`. |
+| `ArrowRight` / `ArrowLeft` | Same as `Tab` / `Shift` + `Tab` with `arrowNavigation="horizontal"`. |

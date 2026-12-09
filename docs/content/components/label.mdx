@@ -13,4 +13,8 @@ If you still need to mimic the style of a form label, Catalyst provides the util
 
 ## Accessibility
 
-Catalyst targets [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/). The notes above cover what this component does or requires on top of that baseline.
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Use the `label` property or the `label` slot of the form components. They are connected to the field for you, which a standalone label cannot do across the shadow DOM boundary.
+- The `.cat-label` utility class only copies the look of a label. It does not associate the text with a field, so it must not replace a real label.
+- `labelHidden` hides a label visually and keeps it available to assistive technologies.

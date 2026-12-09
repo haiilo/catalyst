@@ -34,4 +34,8 @@ The `scrolledBuffer` is used to calculate the scroll distance and defaults to `0
 
 ## Accessibility
 
-Catalyst targets [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/). The notes above cover what this component does or requires on top of that baseline.
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- The scrollable area adds no role or tab stop of its own. Keyboard users can scroll it when it contains focusable elements, such as links or buttons.
+- If the content has nothing focusable, make the area reachable with the keyboard, for example by setting `tabindex="0"` on the content together with an accessible name.
+- The overflow shadows are a visual hint only. Do not rely on them to convey that more content exists.

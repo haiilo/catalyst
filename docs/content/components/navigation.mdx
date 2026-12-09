@@ -13,4 +13,8 @@ Utility classes `.cat-nav-head` and `.cat-nav-text` are available to add headlin
 
 ## Accessibility
 
-Catalyst targets [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/). The notes above cover what this component does or requires on top of that baseline.
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Build navigation from the native `nav` element so assistive technologies announce it as a navigation landmark. Give each `nav` an `aria-label` when a page has more than one.
+- Mark the current page with the `a11y-current` property of `cat-button`, for example `a11y-current="page"`. The `active` property only changes the look.
+- Nav items are buttons, so they receive focus with `Tab` and are activated with `Enter` or `Space`.

@@ -49,20 +49,15 @@ It is possible to disable **individual** segments or the **entire** segmented co
 
 ### Individual Segments Disabled
 
+Set `disabled` on a segment to disable only that segment. It cannot be selected and keyboard navigation skips it.
+
 <Component path="segmented-control/04-individual-segments-disabled" />
 
 ### Entire Segmented Control Disabled
 
+Set `disabled` on the segmented control to disable all of its segments.
+
 <Component path="segmented-control/05-entire-segmented-control-disabled-option-1-option-2-option-3" />
-
-### **Focus and keyboard**
-
-- Uses roving tab focus: only selected segment is tabbable. If none is selected, first enabled segment receives tab focus.
-- **Arrow Right** or **Arrow Down** selects and focuses next enabled segment.
-- **Arrow Left** or **Arrow Up** selects and focuses previous enabled segment.
-- Navigation wraps around from last segment to first, and vice versa.
-
-<br />
 
 ## API
 
@@ -73,3 +68,10 @@ It is possible to disable **individual** segments or the **entire** segmented co
 - Uses radio-button semantics: control has **`role="radiogroup"`**; each segment has **`role="radio"`** and exposes its selected state with **`aria-checked`**.
 - Provide **`a11y-label`** on the control to give screen readers a group name. Icon-only segments also require an **`a11y-label`**.
 - Disabled segments use native **`disabled`** behavior and are skipped during keyboard navigation.
+
+### Keyboard
+
+- Uses roving tab focus: only the selected segment is tabbable. If none is selected, the first enabled segment receives tab focus.
+- `ArrowRight` or `ArrowDown` selects and focuses the next enabled segment.
+- `ArrowLeft` or `ArrowUp` selects and focuses the previous enabled segment.
+- Navigation wraps around from the last segment to the first, and the other way around.

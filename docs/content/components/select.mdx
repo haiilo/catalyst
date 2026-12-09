@@ -31,6 +31,8 @@ Catalyst provides multiple helper functions to quickly and easily create connect
 
 ### Single selection
 
+The `render` function of the connector decides how an option looks. The examples show plain text, an avatar image, initials and icons.
+
 <Component path="select/01-single-selection" />
 
 <Component path="select/02-single-selection" />
@@ -75,7 +77,20 @@ You can read more about the customization of the avatar component here.
 
 This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
 
-- Select components uses a basic HTML `<select>` element behind the scenes and offers similar functionality and API for its users.
+- The select follows the ARIA combobox pattern. The search field has `role="combobox"` and controls a `role="listbox"` of `role="option"` items. The highlighted option is exposed through `aria-activedescendant`, and selected options through `aria-selected`. With `multiple`, the listbox is `aria-multiselectable`.
 - `label` property is always required for an accessible input control.
 - `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
 - When you need to disable the select, use `disabled` property as it conveys this information correctly to assistive technologies as well.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `ArrowDown` | Opens the list if it is closed, otherwise moves to the next enabled option. |
+| `ArrowUp` | Moves to the previous enabled option. Closes the list when no option is highlighted. |
+| `Enter` or `Space` | Selects the highlighted option. With `multiple` it toggles the option. With `tags` and no highlighted option, `Enter` creates a tag from the typed text. |
+| `Escape` | Closes the list. |
+| `Backspace` or `Delete` | Removes the highlighted selected item, or the last selected item when the search field is empty. |
+| `ArrowLeft` or `ArrowRight` | With `multiple`, moves the highlight through the selected items. `ArrowLeft` starts at the beginning of the search field. |
+| `Tab` | Moves focus on. With single selection, the highlighted option is selected first. |
+| Any character | Moves focus to the search field and filters the options. |

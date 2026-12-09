@@ -38,3 +38,12 @@ The menu trigger is a standard cat-button element augmented with `aria-haspopup=
 The pop-up menu implements the `role="menu"` pattern, handling keyboard interaction and focus management. Upon opening, the trigger will focus the first focusable menu item. Upon close, the menu will return focus to its trigger. Avoid creating a menu in which all items are disabled, instead hiding or disabling the menu trigger.
 
 Use `triggerA11yLabel` to provide an accessible label.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `ArrowDown` / `ArrowUp` | Moves focus to the next or previous enabled item, and wraps around. With `arrowNavigation="horizontal"` use `ArrowRight` / `ArrowLeft` instead. |
+| `Home` / `End` | Moves focus to the first or last enabled item. |
+| `Enter` or `Space` | Activates the focused item. |
+| `Escape` | Closes the menu and returns focus to the trigger. |

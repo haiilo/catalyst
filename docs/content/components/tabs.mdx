@@ -48,5 +48,12 @@ Note that opening **external** links does not work in embedded live examples of 
 This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
 
 - Tabs are using buttons as single tab elements and will inherit their accessible behaviour.
-- Keyboard navigation is available using the left and right key if one tab receives keyboard focus.
 - Tab component uses `role="tab"` to convey its functionality correctly to assistive technologies.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `ArrowRight` / `ArrowDown` | Moves focus to the next enabled tab, and wraps around. |
+| `ArrowLeft` / `ArrowUp` | Moves focus to the previous enabled tab, and wraps around. |
+| `Enter` or `Space` | Activates the focused tab. |

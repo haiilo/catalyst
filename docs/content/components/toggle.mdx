@@ -33,10 +33,16 @@ To place rich content in the toggle hint, use the *slotted* variant  as seen in 
 
 ## Accessibility
 
-Cat-toggle uses an internal `<button role="switch">` to provide an accessible experience.
+Cat-toggle uses an internal `<input type="checkbox" role="switch">` to provide an accessible experience.
 
 This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
 
 - `label` property is always required for accessible toggle control.
 - `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
 - `disabled` property makes the toggle component disabled. This prevents users from being able to interact with the toggle, and conveys its inactive state to assistive technologies.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Space` | Switches the toggle on or off. |

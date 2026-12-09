@@ -31,6 +31,8 @@ Form fields can be marked as required or optional by setting the `required-marke
 
 ### Manually setting the marker
 
+The same three fields are shown with `required-marker` set to `none`, `optional` and `required`. Field 3 is required.
+
 <Component path="form-group/03-manually-setting-the-marker" />
 
 <Component path="form-group/04-manually-setting-the-marker" />
@@ -39,13 +41,11 @@ Form fields can be marked as required or optional by setting the `required-marke
 
 ### Auto marker
 
+With the default `auto`, the less common state is marked. In the first group most fields are required, so Field 1 is marked as optional. In the second group only Field 3 is required, so it is the one that gets marked.
+
 <Component path="form-group/06-auto-marker" />
 
 <Component path="form-group/07-auto-marker" />
-
-### Accesibility
-
-This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
 
 ## API
 
@@ -53,4 +53,8 @@ This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can 
 
 ## Accessibility
 
-Catalyst targets [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/). The notes above cover what this component does or requires on top of that baseline.
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- The form group does not add a role of its own. It aligns the labels of the fields it contains and sets their required or optional marker, so every field keeps its own accessible label.
+- The required or optional marker is visible text next to the label, so it does not rely on color. Screen readers get the required state from the field itself (`required`), not from the marker, which is hidden from them.
+- Use a [radio group](/components/radio-group) with an `a11y-label` to group related radio buttons for assistive technologies.
