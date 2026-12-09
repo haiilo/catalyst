@@ -472,6 +472,9 @@ for (const page of pages) {
   if (!previews.length) continue;
 
   const out = path.join(DOCS, "examples", dir);
+  // A folder shared by two source pages (both "Typography" pages) is rewritten: drop the CSS of the
+  // examples it held before, or their rules outlive the files.
+  for (let i = frameRules.length - 1; i >= 0; i--) if (frameRules[i].includes(`html[data-example="${dir}/`)) frameRules.splice(i, 1);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   manifest[dir] = previews.map((p, i) => ({
@@ -489,6 +492,43 @@ for (const dir of Object.keys(manifest)) {
   const folder = path.join(DOCS, "examples", dir);
   mergeExamples(dir, folder, manifest[dir]);
   fs.writeFileSync(path.join(folder, "manifest.json"), `${JSON.stringify(manifest[dir], null, 2)}\n`);
+}
+
+// Only publish the previews a page shows. The Zeroheight export holds many that no page uses
+// (legacy datepicker, empty-state variants, ...); Blume would still build and index each one.
+// Hand-written example folders are left alone: they have no source to regenerate them from.
+const referencedExamples = () => {
+  const referenced = new Set();
+  const walk = (folder) => {
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      const file = path.join(folder, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (/\.mdx?$/.test(entry.name)) {
+        for (const match of fs.readFileSync(file, "utf8").matchAll(/\bpath="([^"]+)"/g)) referenced.add(match[1]);
+      }
+    }
+  };
+  walk(path.join(DOCS, "content"));
+  return referenced;
+};
+if (!only) {
+  const referenced = referencedExamples();
+  for (const dir of Object.keys(manifest)) {
+    const folder = path.join(DOCS, "examples", dir);
+    const [kept, dropped] = [manifest[dir].filter((e) => referenced.has(`${dir}/${e.file}`)), manifest[dir].filter((e) => !referenced.has(`${dir}/${e.file}`))];
+    for (const entry of dropped) {
+      fs.rmSync(path.join(folder, `${entry.file}.astro`), { force: true });
+      const key = `html[data-example="${dir}/${entry.file}"]`;
+      for (let i = frameRules.length - 1; i >= 0; i--) if (frameRules[i].includes(key)) frameRules.splice(i, 1);
+    }
+    if (kept.length) {
+      manifest[dir] = kept;
+      fs.writeFileSync(path.join(folder, "manifest.json"), `${JSON.stringify(kept, null, 2)}\n`);
+    } else {
+      fs.rmSync(folder, { recursive: true, force: true });
+      delete manifest[dir];
+    }
+  }
 }
 
 // Hand-written examples (colors, theming) are not in the Zeroheight pages above.

@@ -76,53 +76,6 @@ html[data-example] [data-blume-example] cat-skeleton[variant="circle"] {
   width: auto;
 }
 
-html[data-example="icons/01-styles-extra-large"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6rem;
-}
-
-html[data-example="icons/02-styles-extra-large"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6rem;
-}
-
-html[data-example="icons/03-styles-extra-large"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6rem;
-}
-
-html[data-example="icons/04-sizes"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 3rem;
-  width: 100%;
-  flex-direction: column;
-}
-
-html[data-example="icons/04-sizes"] [data-blume-example] section {
-  display: flex;
-  align-items: end;
-}
-
-html[data-example="typography/01-margins-editorial-typography"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
 html[data-example="button/01-button"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -144,15 +97,6 @@ html[data-example="button/26-layout"] [data-blume-example] > .cat-border {
 }
 
 html[data-example="icon/01-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="icon/02-example"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -442,42 +386,6 @@ html[data-example="checkbox/01-example"] [data-blume-example] {
   flex-direction: column;
 }
 
-html[data-example="checkbox/02-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="checkbox/03-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="checkbox/04-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="checkbox/05-checkbox-label"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
 html[data-example="checkbox/06-placement"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -497,42 +405,6 @@ html[data-example="checkbox/07-standalone"] [data-blume-example] {
 }
 
 html[data-example="radio/01-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="radio/02-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="radio/03-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="radio/04-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="radio/05-radio-label"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -635,33 +507,6 @@ html[data-example="toggle/01-example"] [data-blume-example] {
   flex-direction: column;
 }
 
-html[data-example="toggle/02-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="toggle/03-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="toggle/04-toggle-label"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
 html[data-example="toggle/05-standalone"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -685,14 +530,6 @@ html[data-example="aspect-ratio/07-custom-ratios-2x1"] [data-blume-example] .cat
 }
 
 html[data-example="avatar/01-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="avatar/02-example"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -965,22 +802,6 @@ html[data-example="radio-group/01-selected-value-none"] [data-blume-example] {
   gap: 1rem;
 }
 
-html[data-example="radio-group/02-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="radio-group/03-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
 html[data-example="radio-group/04-placement"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -989,133 +810,7 @@ html[data-example="radio-group/04-placement"] [data-blume-example] {
   gap: 1rem;
 }
 
-html[data-example="datepicker-old/01-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="datepicker-old/01-example"] [data-blume-example] {
-  align-items: flex-start;
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/02-mode"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="datepicker-old/02-mode"] [data-blume-example] cat-datepicker {
-  min-width: 50%;
-}
-
-html[data-example="datepicker-old/02-mode"] [data-blume-example] {
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/03-mode"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="datepicker-old/03-mode"] [data-blume-example] cat-datepicker {
-  min-width: 50%;
-}
-
-html[data-example="datepicker-old/03-mode"] [data-blume-example] {
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/04-mode"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="datepicker-old/04-mode"] [data-blume-example] cat-datepicker {
-  min-width: 50%;
-}
-
-html[data-example="datepicker-old/04-mode"] [data-blume-example] {
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/05-mode"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="datepicker-old/05-mode"] [data-blume-example] cat-datepicker {
-  min-width: 50%;
-}
-
-html[data-example="datepicker-old/05-mode"] [data-blume-example] {
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/06-mode"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="datepicker-old/06-mode"] [data-blume-example] cat-datepicker {
-  min-width: 50%;
-}
-
-html[data-example="datepicker-old/06-mode"] [data-blume-example] {
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
-html[data-example="datepicker-old/07-min-max-dates"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="datepicker-old/07-min-max-dates"] [data-blume-example] {
-  align-items: flex-start;
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
 html[data-example="label/01-custom-label"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="recipies/01-divider-with-content-click-me"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1159,20 +854,6 @@ html[data-example="datepicker-new/03-inline-date-selection"] [data-blume-example
   gap: 1rem;
 }
 
-html[data-example="datepicker-new/04-date-and-time-selection"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-html[data-example="datepicker-new/04-date-and-time-selection"] [data-blume-example] {
-  align-items: flex-start;
-  padding: 1rem 0;
-  min-height: 34rem;
-}
-
 html[data-example="timepicker/01-example"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -1211,58 +892,6 @@ html[data-example="tags/01-example"] [data-blume-example] {
 }
 
 html[data-example="tags/01-example"] [data-blume-example] cat-tag {
-  width: 20rem;
-}
-
-html[data-example="tags/02-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="tags/02-example"] [data-blume-example] cat-tag {
-  width: 20rem;
-}
-
-html[data-example="tags/03-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="tags/03-example"] [data-blume-example] cat-tag {
-  width: 20rem;
-}
-
-html[data-example="tags/04-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="tags/04-example"] [data-blume-example] cat-tag {
-  width: 20rem;
-}
-
-html[data-example="tags/05-example"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  flex-direction: column;
-}
-
-html[data-example="tags/05-example"] [data-blume-example] cat-tag {
   width: 20rem;
 }
 
