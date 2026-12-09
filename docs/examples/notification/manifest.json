@@ -6,12 +6,12 @@
   },
   {
     "file": "02-placement-show-notifications",
-    "label": "Placement show notifications",
+    "label": "Placement",
     "section": "Placement"
   },
   {
     "file": "03-light-mode-show-notifications",
-    "label": "Light mode show notifications",
+    "label": "Light mode",
     "section": "Light mode"
   }
 ]

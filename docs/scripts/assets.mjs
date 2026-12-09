@@ -61,7 +61,7 @@ fs.copyFileSync(
 fs.writeFileSync(
   path.join(OUT, "preview.js"),
   `import "/catalyst/catalyst.esm.js";
-import { catI18nRegistry, catIconRegistry } from "/catalyst/index.esm.js";
+import { catI18nRegistry, catIconRegistry, catNotificationService } from "/catalyst/index.esm.js";
 import { ci } from "/catalyst/icons.object.js";
 import { connectSelectPreviews } from "/catalyst/select-preview.js";
 
@@ -102,6 +102,18 @@ catI18nRegistry.set({
   "select.open": "Open"
 });
 connectSelectPreviews();
+
+// Any "Show Notifications" trigger in an example shows a toast. Placement and mode come from data attributes.
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest?.("#notification-trigger");
+  if (!trigger) return;
+  catNotificationService.show("Lorem ipsum dolor sit amet, consetetur sadipscing elitr.", {
+    icon: "sparkle-filled",
+    closeButton: true,
+    placement: trigger.dataset.placement || "bottom-left",
+    mode: trigger.dataset.mode || "dark",
+  });
+});
 `,
 );
 

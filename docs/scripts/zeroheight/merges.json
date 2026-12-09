@@ -104,15 +104,6 @@
       ]
     },
     {
-      "file": "21-appearance",
-      "label": "Appearance",
-      "section": "Appearance",
-      "sources": [
-        "21-appearance-true",
-        "22-appearance-extra-small"
-      ]
-    },
-    {
       "file": "23-pulse",
       "label": "Pulse",
       "section": "Pulse",
@@ -135,6 +126,16 @@
         "20-icons-icon-only-extra-large"
       ],
       "markup": "<cat-badge icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-badge>\n<cat-badge icon=\"check-circle-outlined\" icon-only=\"m\" a11y-label=\"Confirm\">Confirm</cat-badge>"
+    },
+    {
+      "file": "21-appearance",
+      "label": "Appearance",
+      "section": "Appearance",
+      "sources": [
+        "21-appearance-true",
+        "22-appearance-extra-small"
+      ],
+      "markup": "<cat-badge round=\"true\">Round</cat-badge>\n<cat-badge round=\"true\" size=\"xs\">3</cat-badge>\n<cat-badge round=\"true\" size=\"s\" color=\"danger\">12</cat-badge>"
     }
   ],
   "avatar": [
@@ -151,6 +152,15 @@
       ]
     },
     {
+      "file": "12-linking",
+      "label": "Linking",
+      "section": "Linking",
+      "sources": [
+        "12-linking",
+        "13-linking"
+      ]
+    },
+    {
       "file": "08-variations",
       "label": "Variations",
       "section": "Variations",
@@ -159,16 +169,8 @@
         "09-variations",
         "10-variations",
         "11-variations"
-      ]
-    },
-    {
-      "file": "12-linking",
-      "label": "Linking",
-      "section": "Linking",
-      "sources": [
-        "12-linking",
-        "13-linking"
-      ]
+      ],
+      "markup": "<cat-avatar label=\"John Doe\"></cat-avatar>\n<cat-avatar label=\"John Doe\" initials=\"U\"></cat-avatar>\n<cat-avatar label=\"John Doe\" icon=\"sparkle-filled\"></cat-avatar>\n<cat-avatar label=\"John Doe\" round style=\"--cat-avatar-bg: #006b7a; --cat-avatar-fill: #ffffff\"></cat-avatar>"
     }
   ],
   "icon": [
@@ -617,6 +619,15 @@
         "03-size-medium",
         "04-size-large"
       ]
+    },
+    {
+      "file": "05-placement-bottom",
+      "label": "Placement",
+      "section": "Placement",
+      "sources": [
+        "05-placement-bottom"
+      ],
+      "markup": "<div class=\"cat-flex cat-flex-wrap cat-gap-m cat-items-center cat-justify-center\">\n  <cat-tooltip placement=\"top\" content=\"Tooltip on top\"><cat-button>Top</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"left\" content=\"Tooltip on the left\"><cat-button>Left</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"right\" content=\"Tooltip on the right\"><cat-button>Right</cat-button></cat-tooltip>\n  <cat-tooltip placement=\"bottom\" content=\"Tooltip at the bottom\"><cat-button>Bottom</cat-button></cat-tooltip>\n</div>"
     }
   ],
   "checkbox": [
@@ -664,6 +675,75 @@
       "sources": [
         "01-danger"
       ]
+    }
+  ],
+  "scrollable": [
+    {
+      "file": "01-example",
+      "label": "Example",
+      "section": "",
+      "sources": [
+        "01-example"
+      ],
+      "markup": "<cat-scrollable style=\"max-height: 8rem; max-width: 20rem; background: #ffffff; color: #1f2328\" class=\"cat-border\">\n  <div class=\"cat-p-m\">\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n    <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>\n  </div>\n</cat-scrollable>"
+    }
+  ],
+  "segmented-control": [
+    {
+      "file": "01-don-t-option-1-option-2-option-3",
+      "label": "Do and don't",
+      "section": "Pattern",
+      "sources": [
+        "01-don-t-option-1-option-2-option-3"
+      ],
+      "markup": "<div style=\"background: #ffffff; padding: 1rem; border-radius: 0.5rem\">\n  <cat-segmented-control>\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>\n</div>"
+    }
+  ],
+  "select": [
+    {
+      "file": "06-tagging",
+      "label": "Tagging",
+      "section": "Tagging",
+      "sources": [
+        "06-tagging",
+        "07-tagging"
+      ],
+      "layout": "column",
+      "markup": "<cat-select id=\"select\" label=\"Single Select with tagging support\" placeholder=\"Search for a country or capital\" required-marker=\"none\" tags tag-hint=\"Add new\" clearable></cat-select>\n<cat-select id=\"select-multiple\" label=\"Multiple Select with tagging support\" placeholder=\"Search for a country or capital\" required-marker=\"none\" multiple tags clearable></cat-select>"
+    }
+  ],
+  "tabs": [
+    {
+      "file": "02-alignment",
+      "label": "Alignment",
+      "section": "Alignment",
+      "sources": [
+        "02-alignment",
+        "03-alignment",
+        "04-alignment"
+      ],
+      "layout": "column",
+      "markup": "<p class=\"cat-text-s cat-muted\">tabs-align=\"center\"</p>\n<cat-tabs tabs-align=\"center\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>\n<p class=\"cat-text-s cat-muted\">tabs-align=\"right\"</p>\n<cat-tabs tabs-align=\"right\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>\n<p class=\"cat-text-s cat-muted\">tabs-align=\"justify\"</p>\n<cat-tabs tabs-align=\"justify\">\n  <cat-tab label=\"First\"></cat-tab>\n  <cat-tab label=\"Second\"></cat-tab>\n  <cat-tab label=\"Third\"></cat-tab>\n</cat-tabs>"
+    }
+  ],
+  "notification": [
+    {
+      "file": "02-placement-show-notifications",
+      "label": "Placement",
+      "section": "Placement",
+      "sources": [
+        "02-placement-show-notifications"
+      ],
+      "markup": "<cat-button id=\"notification-trigger\" data-placement=\"top-center\">Show Notifications</cat-button>"
+    },
+    {
+      "file": "03-light-mode-show-notifications",
+      "label": "Light mode",
+      "section": "Light mode",
+      "sources": [
+        "03-light-mode-show-notifications"
+      ],
+      "markup": "<cat-button id=\"notification-trigger\" data-mode=\"light\">Show Notifications</cat-button>"
     }
   ]
 }

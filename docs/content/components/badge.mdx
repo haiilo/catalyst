@@ -35,13 +35,19 @@ Use `icon-only` to render a badge that only shows its icon. Always set `a11y-lab
 
 `icon-only` also accepts a breakpoint (`xs`, `s`, `m`, `l`, `xl`). The badge shows only the icon up to that viewport width and the full label above it.
 
+With text, the icon sits on the left by default. Set `icon-right` to move it to the right.
+
 <Component path="badge/13-icons" />
+
+The first badge always shows only its icon. The second one, with `icon-only="m"`, shows only the icon up to the medium viewport width and the full label above it. Resize the window to see the switch.
 
 <Component path="badge/15-icons-icon-only" />
 
 ### Appearance
 
-Use the `round` attribute to change the appearance of the badge or to render a small circular badge without any content
+Use the `round` attribute to change the appearance of the badge or to render a small circular badge with a short number
+
+The round attribute draws a pill. A short number or label fits inside it.
 
 <Component path="badge/21-appearance" />
 

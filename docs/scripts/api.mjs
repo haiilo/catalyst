@@ -57,14 +57,14 @@ function handwritten(readme) {
   let fenced = false;
   return head
     .split("\n")
-    .filter((line) => !/^#\s+cat-/.test(line))
+    .filter((line) => !/^\s*#\s+cat-/.test(line))
     .map((line) => {
       if (/^\s*(```|~~~)/.test(line)) {
         fenced = !fenced;
         return line;
       }
       if (fenced) return line;
-      const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+      const heading = /^(#{1,6})\s+(.*)$/.exec(line.trimStart());
       if (heading) return `${"#".repeat(Math.min(heading[1].length + 2, 6))} ${heading[2]}`;
       return prose(line);
     })

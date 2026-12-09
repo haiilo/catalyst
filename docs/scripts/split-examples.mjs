@@ -317,12 +317,14 @@ const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
   // Popups (calendar, listbox, menu) extend past the wrapper, and the frame clips them.
   // Align the example to the top and reserve room below it.
   // The top edge is the main axis for column layouts (justify-content), and the cross axis otherwise.
-  if (/<cat-(date|datepicker|time|timepicker|select|dropdown)[\s>]/.test(html)) {
+  const tall = /<cat-(date|datepicker|time|timepicker)[\s>]/.test(html);
+  const short = /<cat-(select|dropdown)[\s>]/.test(html);
+  if (tall || short) {
     const column = layout["flex-direction"] === "column";
     const topAlign = column
       ? (layout["justify-content"] === "center" ? "  justify-content: flex-start;\n" : "")
       : "  align-items: flex-start;\n";
-    frameRules.push(`${scope} ${WRAPPER} {\n${topAlign}  padding: 1rem 0;\n  min-height: 34rem;\n}`);
+    frameRules.push(`${scope} ${WRAPPER} {\n${topAlign}  padding: 1rem 0;\n  min-height: ${tall ? "34rem" : "24rem"};\n}`);
   }
   fs.writeFileSync(path.join(dir, `${name}.astro`), `${balanceTags(dropZeroheightScripts(html)).trim()}\n`);
   return name;
