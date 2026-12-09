@@ -8,6 +8,9 @@ import { FormatTimeOptions } from 'cleave-zen';
 
 /**
  * A time input component to select a time in a dropdown.
+ *
+ * @slot hint - Optional hint element to be displayed with the input.
+ * @slot label - The slotted label. If both the label property and the label slot are present, only the label slot will be displayed.
  */
 @Component({
   tag: 'cat-time',
