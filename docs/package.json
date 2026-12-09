@@ -10,8 +10,7 @@
     "build": "pnpm run assets && pnpm run api && blume build",
     "preview": "blume preview",
     "doctor": "blume doctor",
-    "validate": "blume validate",
-    "migrate": "node scripts/migrate.mjs"
+    "validate": "blume validate"
   },
   "dependencies": {
     "@haiilo/catalyst": "workspace:*",

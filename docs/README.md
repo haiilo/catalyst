@@ -14,8 +14,9 @@ pnpm run build:core
 pnpm --filter @haiilo/catalyst-docs run dev
 ```
 
-`pnpm run dev:docs` does the first two and then starts the site. The same
-prerequisite applies to `pnpm run build:docs` and to CI.
+`pnpm run dev:docs` only starts the site, so the two builds above must have run
+first. `pnpm run build:docs` runs both itself (plus the Angular prettier step, since
+`build:core` rewrites the Angular proxies), and so should CI.
 
 `scripts/assets.mjs` copies `core/dist/catalyst` plus the icon set into
 `public/catalyst` before every dev run and build, and writes the bootstrap
@@ -47,7 +48,7 @@ Catalyst is and how to install it.
 | `examples/` | One `.astro` per component example, used by `<Component path>` |
 | `integrations/` | Loads the Catalyst bundle inside Blume's example frames only |
 | `public/uploads/` | Images migrated from the old site |
-| `scripts/migrate.mjs` | Regenerates `content/` and `examples/` from the Zeroheight export |
+| `scripts/migrate.mjs` | One-time import from the Zeroheight export. **Deletes `content/` and `examples/`**, so it has no package script |
 | `scripts/zeroheight/` | The crawled export the migrator reads |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
 
@@ -83,8 +84,9 @@ them.
 The `scripts/` folder holds the **one-time** import that produced this tree from
 the old Zeroheight site (`migrate.mjs` → `split-examples.mjs` →
 `restructure.mjs` → `fix-links.mjs`), plus `assets.mjs`, which does run on every
-dev/build. Re-running the import overwrites hand edits, so it is only useful if
-you deliberately re-import from `scripts/zeroheight/`.
+dev/build. Re-running the import deletes and overwrites hand edits, which is why
+`migrate.mjs` is not a package script. Only run it by hand if you deliberately
+re-import from `scripts/zeroheight/`.
 
 The changelog is not in `content/`: `blume.config.ts` loads it from the GitHub
 releases of `haiilo/catalyst` (`githubReleases()`, one entry per package and
