@@ -49,7 +49,7 @@ Catalyst is and how to install it.
 | `public/uploads/` | Images migrated from the old site |
 | `scripts/migrate.mjs` | Regenerates `content/` and `examples/` from the Zeroheight export |
 | `scripts/zeroheight/` | The crawled export the migrator reads |
-| `content/_api/` | Copies of `core/src/components/*/readme.md`, refreshed by the migrator |
+| `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
 | `content/_changelog/` | Copies of the package changelogs, refreshed by the migrator |
 
 ## Examples
@@ -87,8 +87,13 @@ the old Zeroheight site (`migrate.mjs` → `split-examples.mjs` →
 dev/build. Re-running the import overwrites hand edits, so it is only useful if
 you deliberately re-import from `scripts/zeroheight/`.
 
-`content/_api/` and `content/_changelog/` are still copies refreshed by
-`migrate.mjs`; `_api` is sourced from `core/src/components/*/readme.md`.
+`content/_changelog/` is still a copy refreshed by `migrate.mjs`.
+
+`content/_api/` is generated on every `pnpm run dev` and `pnpm run build` by
+`scripts/api.mjs`, which reads `core/.stencil/docs.json` (written by
+`pnpm run build:core`). Properties render as a `TypeTable`, everything else as
+markdown tables. To change an API row, change the JSDoc in the component source
+(`@slot`, `@part`, `@prop --css-var`), never the generated file.
 
 ## Checks
 

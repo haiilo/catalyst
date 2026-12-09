@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "assets": "node scripts/assets.mjs",
-    "dev": "pnpm run assets && blume dev",
-    "build": "pnpm run assets && blume build",
+    "api": "node scripts/api.mjs",
+    "dev": "pnpm run assets && pnpm run api && blume dev",
+    "build": "pnpm run assets && pnpm run api && blume build",
     "preview": "blume preview",
     "doctor": "blume doctor",
     "validate": "blume validate",

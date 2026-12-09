@@ -772,15 +772,12 @@ for (const [index, meta] of metas.entries()) {
   );
 }
 
-// ---------------------------------------------------------------- api + changelog snippets
+// ---------------------------------------------------------------- changelog snippets
+// The API snippets (content/_api) are generated from the Stencil docs-json output by scripts/api.mjs.
 
 const REPO = path.resolve(DOCS, "..");
-const apiDir = path.join(CONTENT, "_api");
 const changelogDir = path.join(CONTENT, "_changelog");
-fs.mkdirSync(apiDir, { recursive: true });
 fs.mkdirSync(changelogDir, { recursive: true });
-
-const componentDir = path.join(REPO, "core/src/components");
 
 /**
  * Braces are JSX expressions in MDX, so escape the ones that sit in prose.
@@ -822,18 +819,6 @@ function sanitizeMarkdown(text, demote = 0) {
     .replace(/\n-{3,}\s*$/u, "");
 }
 
-let apis = 0;
-for (const entry of fs.readdirSync(componentDir, { withFileTypes: true })) {
-  if (!entry.isDirectory() || !entry.name.startsWith("cat-")) continue;
-  const readme = path.join(componentDir, entry.name, "readme.md");
-  if (!fs.existsSync(readme)) continue;
-  // The generated dependency lists and graph repeat what the component pages say and
-  // include internal demo components, so they are left out of the API snippets.
-  const api = sanitizeMarkdown(fs.readFileSync(readme, "utf8"), 2).replace(/^#{3,5} Dependencies\s*$[\s\S]*$/m, "").trimEnd();
-  fs.writeFileSync(path.join(apiDir, `${entry.name}.md`), `${api}\n`);
-  apis++;
-}
-
 const changelog = [
   ["core/CHANGELOG.md"],
   ["tokens/CHANGELOG.md"],
@@ -868,7 +853,7 @@ const missingUploads = await downloadUploads();
 
 // ---------------------------------------------------------------- report
 
-log(`\nMigrated ${written} pages, ${apis} API snippets, ${usedUploads.size} images.`);
+log(`\nMigrated ${written} pages, ${usedUploads.size} images.`);
 if (missingUploads.length) log(`Missing uploads: ${missingUploads.join(", ")}`);
 const unused = pages.filter((p) => !used.has(p.id) && p.name !== "___cover");
 if (unused.length) log(`Pages not reachable from the sidebar: ${unused.map((p) => p.name).join(", ")}`);
