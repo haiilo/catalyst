@@ -15,6 +15,6 @@
   "dependencies": {
     "@haiilo/catalyst": "workspace:*",
     "@haiilo/catalyst-icons": "^2.6.1",
-    "blume": "^2.2.7"
+    "blume": "2.2.7"
   }
 }

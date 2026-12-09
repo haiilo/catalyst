@@ -24,6 +24,29 @@ if (!fs.existsSync(SOURCE)) {
 
 const { components } = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
 
+/**
+ * Snippets sit under the page's "API" heading (h2), so their sections start at
+ * h3. A page that documents several components gives each one its own h3
+ * ("### cat-date"); those snippets move one level further down so no level is skipped.
+ */
+const COMPONENT_PAGES = path.join(DOCS, "content/components");
+const nested = new Set(
+  fs
+    .readdirSync(COMPONENT_PAGES)
+    .filter((file) => /\.mdx?$/.test(file))
+    .flatMap((file) =>
+      [...fs.readFileSync(path.join(COMPONENT_PAGES, file), "utf8").matchAll(/^###\s+(cat-[\w-]+)\s*$/gm)].map(
+        (match) => match[1],
+      ),
+    ),
+);
+
+/** Returns a function that renders a heading of the given level below the page's "API" heading. */
+const headingFor = (tag) => {
+  const offset = nested.has(tag) ? 1 : 0;
+  return (level) => "#".repeat(Math.min(level + offset, 6));
+};
+
 /** Braces are JSX expressions in MDX, so the ones in prose are escaped. Code spans are left alone. */
 const prose = (text) =>
   text
@@ -52,7 +75,7 @@ const AUTO_MARKER = "<!-- Auto Generated Below -->";
  * example "Per-day variants" in cat-date). They are kept, with their headings
  * demoted below the page's own "API" heading and braces escaped outside of code.
  */
-function handwritten(readme) {
+function handwritten(readme, h) {
   const [head] = readme.split(AUTO_MARKER);
   let fenced = false;
   return head
@@ -65,7 +88,7 @@ function handwritten(readme) {
       }
       if (fenced) return line;
       const heading = /^(#{1,6})\s+(.*)$/.exec(line.trimStart());
-      if (heading) return `${"#".repeat(Math.min(heading[1].length + 2, 6))} ${heading[2]}`;
+      if (heading) return `${h(heading[1].length + 1)} ${heading[2]}`;
       return prose(line);
     })
     .join("\n")
@@ -102,14 +125,14 @@ function events(list) {
   return table(["Event", "Description", "Type"], rows);
 }
 
-function methods(list) {
+function methods(list, h) {
   return list
     .map((m) => {
-      const out = [`##### \`${m.signature}\``, "", oneLine(m.docs)];
+      const out = [`${h(4)} \`${m.signature}\``, "", oneLine(m.docs)];
       if (m.parameters.length) {
         out.push(
           "",
-          "###### Parameters",
+          `${h(5)} Parameters`,
           "",
           table(
             ["Name", "Type", "Description"],
@@ -117,7 +140,7 @@ function methods(list) {
           ),
         );
       }
-      out.push("", "###### Returns", "", `Type: \`${m.returns.type}\``);
+      out.push("", `${h(5)} Returns`, "", `Type: \`${m.returns.type}\``);
       if (m.returns.docs) out.push("", oneLine(m.returns.docs));
       return out.join("\n");
     })
@@ -132,9 +155,10 @@ const named = (head, list) =>
 
 function snippet(component) {
   const sections = [];
-  const add = (title, body) => sections.push(`#### ${title}\n\n${body}`);
+  const h = headingFor(component.tag);
+  const add = (title, body) => sections.push(`${h(3)} ${title}\n\n${body}`);
 
-  const custom = handwritten(component.readme ?? "");
+  const custom = handwritten(component.readme ?? "", h);
   if (custom) sections.push(custom);
 
   const overview = [
@@ -144,7 +168,7 @@ function snippet(component) {
   if (overview.length) add("Overview", overview.join("\n\n"));
   if (component.props.length) add("Properties", properties(component.props));
   if (component.events.length) add("Events", events(component.events));
-  if (component.methods.length) add("Methods", methods(component.methods));
+  if (component.methods.length) add("Methods", methods(component.methods, h));
   if (component.slots.length) add("Slots", named("Slot", component.slots));
   if (component.parts.length) add("Shadow Parts", named("Part", component.parts));
   if (component.styles.length) add("CSS Custom Properties", named("Name", component.styles));

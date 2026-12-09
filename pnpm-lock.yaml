@@ -296,7 +296,7 @@ importers:
         specifier: ^2.6.1
         version: 2.34.0
       blume:
-        specifier: ^2.2.7
+        specifier: 2.2.7
         version: 2.2.7(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.12.2(ws@8.21.0))(csstype@3.2.3)(esbuild@0.28.2)(less@4.6.7)(prettier@3.10.2)(rollup@4.62.2)(sass-embedded@1.108.2)(sass@1.108.2)(supports-color@8.1.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.6.7)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))(ws@8.21.0)(yaml@2.9.1)
 
   react:
