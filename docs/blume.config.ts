@@ -5,6 +5,7 @@ import { defineConfig } from "blume";
 import type { ComponentMarkdown } from "blume";
 import { filesystem, githubReleases } from "blume/sources";
 import catalystPreviews from "./integrations/catalyst-previews.mjs";
+import sectionTabs from "./integrations/section-tabs.mjs";
 
 const EXAMPLES = path.join(path.dirname(fileURLToPath(import.meta.url)), "examples");
 
@@ -29,21 +30,24 @@ export default defineConfig({
       filesystem({ root: "content" }),
       // Release notes come straight from the GitHub releases (one per package), so there is
       // nothing to copy or keep in sync. Set GITHUB_TOKEN in CI to avoid the API rate limit.
-      githubReleases({ prefix: "changelog", owner: "haiilo", repo: "catalyst" }),
+      githubReleases({ prefix: "changelog", owner: "haiilo", repo: "catalyst", limit: 50 }),
     ],
   },
   examples: {
     source: "examples",
     css: "styles/example-frame.css",
   },
-  // The changelog is a header tab so its ~100 releases stay out of the docs sidebar.
+  // Three header tabs, but the docs sidebar stays on every page. A tab scopes the sidebar to the
+  // routes under its path, so Icons and Changelog use a section path no route lives under and link
+  // to their real pages with `href`.
   navigation: {
     tabs: [
       { label: "Docs", path: "/" },
-      { label: "Changelog", path: "/changelog" },
+      { label: "Icons", path: "/tab-icons", href: "/icons" },
+      { label: "Changelog", path: "/tab-changelog", href: "/changelog" },
     ],
   },
-  integrations: [catalystPreviews()],
+  integrations: [catalystPreviews(), sectionTabs()],
   footer: {
     copyright: "© Haiilo · Made with love in Hamburg, Germany",
     links: [

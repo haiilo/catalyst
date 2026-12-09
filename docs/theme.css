@@ -1,0 +1,8 @@
+/*
+ * The changelog has its own header tab, and its ~100 release pages would only add a long group to
+ * the docs sidebar. Blume has no option to hide a generated group, so hide its row here. The
+ * pages stay reachable through the tab, the changelog index and previous/next links.
+ */
+li:has(> details > .blume-nav-summary > a[href="/changelog"]) {
+  display: none;
+}
