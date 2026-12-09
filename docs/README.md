@@ -51,6 +51,7 @@ Catalyst is and how to install it.
 | `scripts/migrate.mjs` | One-time import from the Zeroheight export. **Deletes `content/` and `examples/`**, so it has no package script |
 | `scripts/zeroheight/` | The crawled export the migrator reads |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
+| `content/_tokens/`, `examples/color-tokens/` | Color token tables and previews generated from `tokens/src` by `scripts/tokens.mjs` (gitignored) |
 
 ## Examples
 
@@ -99,6 +100,11 @@ falls back to the cached copy under `.blume/cache`.
 `pnpm run build:core`). Properties render as a `TypeTable`, everything else as
 markdown tables. To change an API row, change the JSDoc in the component source
 (`@slot`, `@part`, `@prop --css-var`), never the generated file.
+
+The color tables and the theme/UI previews on the color page are generated the same
+way by `scripts/tokens.mjs`, straight from `tokens/src` (no build needed), including
+the WCAG contrast of each theme's `fill` and `text` colors. To change a color, change
+the token, never the generated files.
 
 ## Checks
 

@@ -10,3 +10,5 @@ docs/.blume
 docs/.blume-verify
 docs/public/catalyst
 docs/content/_api
+docs/content/_tokens
+docs/examples/color-tokens

@@ -6,3 +6,48 @@
 li:has(> details > .blume-nav-summary > a[href="/changelog"]) {
   display: none;
 }
+
+/*
+ * Color swatch next to a token in the generated color tables. The border keeps light colors
+ * (white, surfaces) visible on a light page and dark colors visible on a dark page.
+ */
+.docs-swatch {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--blume-border);
+  border-radius: 0.375rem;
+  vertical-align: middle;
+}
+
+/*
+ * Tables size their columns to their content, so every generated color table would get different
+ * widths. Fix the layout instead: Color, Value and Contrast get a set width and Token takes the
+ * rest, so the columns line up from table to table. The minimum widths keep the longest token
+ * names on one line; narrow screens scroll the table instead.
+ */
+table:has(.docs-swatch) {
+  width: 100%;
+  min-width: 34rem;
+  table-layout: fixed;
+}
+
+table:has(.docs-swatch):has(th:nth-child(4)) {
+  min-width: 44rem;
+}
+
+table:has(.docs-swatch) th:nth-child(2) {
+  width: 4.5rem;
+}
+
+table:has(.docs-swatch) th:nth-child(3) {
+  width: 8rem;
+}
+
+table:has(.docs-swatch) th:nth-child(4) {
+  width: 9rem;
+}
+
+table:has(.docs-swatch) td:first-child code {
+  white-space: nowrap;
+}
