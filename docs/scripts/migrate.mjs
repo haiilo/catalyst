@@ -42,7 +42,7 @@ const htmlEscape = (s) =>
 
 /** Escape text that MDX would otherwise read as JSX or an expression. */
 const mdxEscape = (s) =>
-  s.replace(/</g, "&lt;").replace(/\{/g, "&#123;").replace(/\[/g, "\\[").replace(/\]/g, "\\]");
+  s.replace(/\\/g, "\\\\").replace(/</g, "&lt;").replace(/\{/g, "&#123;").replace(/\[/g, "\\[").replace(/\]/g, "\\]");
 
 const codeSpan = (s) => {
   const ticks = s.includes("`") ? "``" : "`";
@@ -787,9 +787,9 @@ fs.mkdirSync(changelogDir, { recursive: true });
 function sanitizeMarkdown(text, demote = 0) {
   let fenced = false;
   return text
+    .replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*(\r?\n|$)/gm, "")
     .split("\n")
     .filter((line) => !(demote > 0 && /^\s*#\s+cat-/.test(line)))
-    .filter((line) => !/^\s*<!--.*-->\s*$/.test(line))
     .filter((line) => !/^Made with love in Hamburg, Germany\s*$/.test(line))
     .map((line) => {
       if (/^\s*(```|~~~)/.test(line)) {

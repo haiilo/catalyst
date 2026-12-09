@@ -280,7 +280,16 @@ const scopeCss = (css, scope) => {
 };
 
 /** Zeroheight pages reference a `index.js` that is not part of the docs and leave the tag unclosed. */
-const dropZeroheightScripts = (html) => html.replace(/<script\b[^>]*\bsrc="index\.js"[^>]*>(\s*<\/script>)?/gi, "");
+const dropZeroheightScripts = (html) => {
+  const pattern = /<script\b[^>]*\bsrc="index\.js"[^>]*>(\s*<\/script>)?/gi;
+  let out = html;
+  let previous;
+  do {
+    previous = out;
+    out = out.replace(pattern, "");
+  } while (out !== previous);
+  return out;
+};
 
 /** Rules of each written example, keyed by "<dir>/<file>", without its wrapper layout. */
 const exampleRules = new Map();

@@ -22,6 +22,8 @@ const EXAMPLES = path.join(DOCS, "examples/color-tokens");
 
 const merge = (target, source) => {
   for (const [key, value] of Object.entries(source)) {
+    // Token keys come from the repo, but never let a key reach the prototype chain.
+    if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
     if (value && typeof value === "object" && target[key] && typeof target[key] === "object") merge(target[key], value);
     else target[key] = value;
   }

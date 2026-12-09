@@ -57,10 +57,13 @@ const prose = (text) =>
 /** A single line for table cells and list items. */
 const oneLine = (text) => prose(text.replace(/\s*\n\s*/g, " ").trim());
 
-const cell = (text) => oneLine(text).replace(/\|/g, "\\|");
+/** Escape backslashes first, then pipes, so input cannot break out of a table cell. */
+const escapePipes = (text) => text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
+
+const cell = (text) => escapePipes(oneLine(text));
 
 /** Inline code that survives pipes in unions and sits in a table cell. */
-const code = (text) => `\`${text.replace(/\|/g, "\\|")}\``;
+const code = (text) => `\`${escapePipes(text)}\``;
 
 const table = (head, rows) => {
   const widths = head.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
