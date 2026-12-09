@@ -309,8 +309,30 @@ const preselectSegments = (html) => html.replace(/<cat-segmented-control\b([^>]*
   return `<cat-segmented-control value="${value[1]}"${attrs}>${inner}</cat-segmented-control>`;
 });
 
+// Tabs start on their first tab, the normal use case. Each tab bar gets its own id prefix so
+// several bars in one preview do not share ids.
+const preselectTabs = (html) => {
+  let bar = 0;
+  return html.replace(/<cat-tabs\b([^>]*)>([\s\S]*?)<\/cat-tabs>/g, (block, attrs, inner) => {
+    bar += 1;
+    if (/\bactive-tab=/.test(attrs)) return block;
+    const first = [...inner.matchAll(/<cat-tab\b([^>]*)>/g)].find((m) => !/\bdeactivated\b/.test(m[1]));
+    if (!first) return block;
+    const existing = /\bid="([^"]*)"/.exec(first[1]);
+    const id = existing ? existing[1] : `cat-preview-tab-${bar}`;
+    const open = existing ? first[0] : `<cat-tab id="${id}"${first[1]}>`;
+    const nextInner = inner.replace(first[0], open);
+    return `<cat-tabs active-tab="${id}"${attrs}>${nextInner}</cat-tabs>`;
+  });
+};
+
 const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
-  const html = key === "segmented-control" ? preselectSegments(useUtilityClasses(rawHtml)) : useUtilityClasses(rawHtml);
+  const html = (() => {
+    const base = useUtilityClasses(rawHtml);
+    if (key === "segmented-control") return preselectSegments(base);
+    if (key === "tabs") return preselectTabs(base);
+    return base;
+  })();
   const css = rawCss == null ? rawCss : dropHelperRules(rawCss);
   const name = `${String(index).padStart(2, "0")}-${slug(label) || "example"}`;
   const scope = `html[data-example="${key}/${name}"]`;
@@ -389,7 +411,8 @@ const mergeExamples = (dir, folder, entries) => {
       frameRules.push(`html[data-example="${key}"] body,\nhtml[data-example="${key}"] ${WRAPPER} {\n  background: #ffffff;\n  padding: 1.5rem;\n  border-radius: 0.5rem;\n}`);
     }
     for (const src of group.sources) fs.rmSync(path.join(folder, `${src}.astro`));
-    fs.writeFileSync(path.join(folder, `${group.file}.astro`), `${(group.markup ?? markup.join("\n")).trim()}\n`);
+    const merged = group.markup ?? markup.join("\n");
+    fs.writeFileSync(path.join(folder, `${group.file}.astro`), `${(dir === "tabs" ? preselectTabs(merged) : merged).trim()}\n`);
     // A group without sources is a hand-written example: it is added after the generated ones.
     const first = indices.length ? Math.min(...indices) : entries.length;
     const kept = entries.filter((e) => !group.sources.includes(e.file));

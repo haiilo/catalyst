@@ -31,8 +31,15 @@
       "section": "Icons",
       "sources": [
         "13-icons-prefix",
-        "14-icons-icon-right"
-      ]
+        "14-icons-icon-right",
+        "15-icons-icon-only",
+        "16-icons-icon-only-extra-small",
+        "17-icons-icon-only-small",
+        "18-icons-icon-only-medium",
+        "19-icons-icon-only-large",
+        "20-icons-icon-only-extra-large"
+      ],
+      "markup": "<cat-button icon=\"check-circle-outlined\">Prefix</cat-button>\n<cat-button icon=\"check-circle-outlined\" icon-right=\"true\">Suffix</cat-button>\n<cat-button icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-button>"
     },
     {
       "file": "21-interaction-states",
@@ -52,20 +59,6 @@
         "24-links-google",
         "25-links-google-ext"
       ]
-    },
-    {
-      "file": "15-icons-icon-only",
-      "label": "Icon only",
-      "section": "Icons",
-      "sources": [
-        "15-icons-icon-only",
-        "16-icons-icon-only-extra-small",
-        "17-icons-icon-only-small",
-        "18-icons-icon-only-medium",
-        "19-icons-icon-only-large",
-        "20-icons-icon-only-extra-large"
-      ],
-      "markup": "<cat-button icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-button>\n<cat-button icon=\"check-circle-outlined\" icon-only=\"m\" a11y-label=\"Confirm\">Confirm</cat-button>"
     }
   ],
   "badge": [

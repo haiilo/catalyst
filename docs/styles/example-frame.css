@@ -1519,15 +1519,6 @@ html[data-example="button/24-links"] [data-blume-example] {
   gap: 1rem;
 }
 
-html[data-example="button/15-icons-icon-only"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  flex-direction: row;
-  gap: 1rem;
-}
-
 html[data-example="icon/03-colors"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
