@@ -314,6 +314,10 @@ const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
   const css = rawCss == null ? rawCss : dropHelperRules(rawCss);
   const name = `${String(index).padStart(2, "0")}-${slug(label) || "example"}`;
   const scope = `html[data-example="${key}/${name}"]`;
+  // Segmented control previews sit on a white card in both themes, the stage included.
+  if (key === "segmented-control") {
+    frameRules.push(`${scope} body,\n${scope} ${WRAPPER} {\n  background: #ffffff;\n  padding: 1.5rem;\n  border-radius: 0.5rem;\n}`);
+  }
   const layout = frameLayout(css ?? "");
   const layoutDecls = Object.entries(layout).map(([p, v]) => `  ${p}: ${v};`).join("\n");
   frameRules.push(`${scope} ${WRAPPER} {\n${layoutDecls}\n}`);
