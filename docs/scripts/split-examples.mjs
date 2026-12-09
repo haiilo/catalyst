@@ -370,6 +370,10 @@ const mergeExamples = (dir, folder, entries) => {
       "gap: 1rem",
     ];
     frameRules.push(`html[data-example="${key}"] ${WRAPPER} {\n${layout.map((l) => `  ${l};`).join("\n")}\n}`, ...rekeyed);
+    // `stage: "white"` paints the whole frame (stage and preview) white, for previews that are a white card.
+    if (group.stage === "white") {
+      frameRules.push(`html[data-example="${key}"] body,\nhtml[data-example="${key}"] ${WRAPPER} {\n  background: #ffffff;\n  padding: 1.5rem;\n  border-radius: 0.5rem;\n}`);
+    }
     for (const src of group.sources) fs.rmSync(path.join(folder, `${src}.astro`));
     fs.writeFileSync(path.join(folder, `${group.file}.astro`), `${(group.markup ?? markup.join("\n")).trim()}\n`);
     // A group without sources is a hand-written example: it is added after the generated ones.

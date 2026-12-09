@@ -100,8 +100,15 @@
       "section": "Icons",
       "sources": [
         "13-icons-prefix",
-        "14-icons-icon-right"
-      ]
+        "14-icons-icon-right",
+        "15-icons-icon-only",
+        "16-icons-icon-only-extra-small",
+        "17-icons-icon-only-small",
+        "18-icons-icon-only-medium",
+        "19-icons-icon-only-large",
+        "20-icons-icon-only-extra-large"
+      ],
+      "markup": "<cat-badge icon=\"sparkle-filled\">Prefix</cat-badge>\n<cat-badge icon=\"sparkle-filled\" icon-right=\"true\">Suffix</cat-badge>\n<cat-badge icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-badge>"
     },
     {
       "file": "23-pulse",
@@ -112,20 +119,6 @@
         "24-pulse-outlined",
         "25-pulse-danger"
       ]
-    },
-    {
-      "file": "15-icons-icon-only",
-      "label": "Icon only",
-      "section": "Icons",
-      "sources": [
-        "15-icons-icon-only",
-        "16-icons-icon-only-extra-small",
-        "17-icons-icon-only-small",
-        "18-icons-icon-only-medium",
-        "19-icons-icon-only-large",
-        "20-icons-icon-only-extra-large"
-      ],
-      "markup": "<cat-badge icon=\"check-circle-outlined\" icon-only=\"true\" a11y-label=\"Confirm\"></cat-badge>\n<cat-badge icon=\"check-circle-outlined\" icon-only=\"m\" a11y-label=\"Confirm\">Confirm</cat-badge>"
     },
     {
       "file": "21-appearance",
@@ -696,7 +689,8 @@
       "sources": [
         "01-don-t-option-1-option-2-option-3"
       ],
-      "markup": "<div style=\"background: #ffffff; padding: 1rem; border-radius: 0.5rem\">\n  <cat-segmented-control>\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>\n</div>"
+      "markup": "<cat-segmented-control>\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>",
+      "stage": "white"
     }
   ],
   "select": [

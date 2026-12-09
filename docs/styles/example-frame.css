@@ -1674,15 +1674,6 @@ html[data-example="badge/23-pulse"] [data-blume-example] {
   gap: 1rem;
 }
 
-html[data-example="badge/15-icons-icon-only"] [data-blume-example] {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  flex-direction: row;
-  gap: 1rem;
-}
-
 html[data-example="badge/21-appearance"] [data-blume-example] {
   display: flex;
   flex-wrap: wrap;
@@ -2049,4 +2040,11 @@ html[data-example="segmented-control/01-don-t-option-1-option-2-option-3"] [data
   justify-content: center;
   flex-direction: row;
   gap: 1rem;
+}
+
+html[data-example="segmented-control/01-don-t-option-1-option-2-option-3"] body,
+html[data-example="segmented-control/01-don-t-option-1-option-2-option-3"] [data-blume-example] {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
 }
