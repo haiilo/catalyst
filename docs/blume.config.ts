@@ -20,7 +20,8 @@ const example: ComponentMarkdown = ({ props }) => {
 };
 
 export default defineConfig({
-  description: "A framework-agnostic design system and component library based on web components and SCSS.",
+  title: "Catalyst",
+  description: "Catalyst is Haiilo's design system: framework-agnostic cat-* web components with Angular and React bindings, design tokens, utility classes and icons. Use it when building UI with Catalyst components, tokens or icons.",
   logo: {
     image: "/logo.png",
     text: "Catalyst",

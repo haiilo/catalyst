@@ -1,0 +1,66 @@
+---
+title: "Using with AI agents"
+description: "Install the Catalyst docs skill in your coding agent and get reliable component code from the docs instead of from memory."
+---
+
+Coding agents like Claude Code or Codex often know older versions of Catalyst, or none at all, and then guess attribute names. The docs are published so an agent can read the current page before it writes code. The skill below tells your agent where the docs are and how to read them.
+
+## Install the skill
+
+The docs site publishes a skill file at [`/skill.md`](https://design.haiilo.com/skill.md). It is a map of every docs page, each linked as Markdown. Install it once and your agent knows where to look.
+
+Claude Code loads a skill from a folder that holds a `SKILL.md` file:
+
+1. Pick a location:
+   - **Personal** (all your projects): `~/.claude/skills/catalyst/`
+   - **Project** (only this repository): `.claude/skills/catalyst/`
+2. Download the file into it:
+
+```sh
+mkdir -p ~/.claude/skills/catalyst
+curl -fsSL https://design.haiilo.com/skill.md -o ~/.claude/skills/catalyst/SKILL.md
+```
+
+For a project-level install, use `.claude/skills/catalyst/` instead, and keep the folder out of version control. Haiilo's policy keeps AI tooling configuration out of commits, so add `.claude/` to `.git/info/exclude` rather than to `.gitignore`.
+
+Other agents: put the file where that agent loads its skills, or paste its contents into the agent's instructions. The file is plain Markdown and works the same way everywhere.
+
+To check that the install worked, start a new agent session and ask it which skills it has. The `catalyst` skill should be listed.
+
+### Keep it up to date
+
+The skill is a snapshot. It does not refresh itself. When the docs gain or rename pages, download the file again with the same `curl` command. The file also changes when the docs change, so an outdated copy can point to pages that have moved.
+
+## Read the docs as Markdown
+
+Every docs page is also available as Markdown. Add `.md` to its URL:
+
+| Resource | URL |
+| --- | --- |
+| A component page | `https://design.haiilo.com/components/button.md` |
+| Every page, with a one-line summary | `https://design.haiilo.com/llms.txt` |
+| Every page in one file | `https://design.haiilo.com/llms-full.txt` |
+
+Give your agent one of these URLs when you want it to work from a specific page. Markdown is smaller than the HTML page, and it keeps the attribute tables and code examples intact.
+
+## Practical tips
+
+**Name the component and the framework.** Say "use `cat-date` in Angular", not "add a date picker". The skill links each component page, and each framework page lists its bindings.
+
+**Ask the agent to read the API before writing code.** Every component page has an API section with attributes, events, methods and slots. Ask the agent to check it for the exact names. Attribute names are not always the same as the property names in your framework.
+
+**Use the current component.** Some components are deprecated, for example `cat-datepicker`. Ask for the replacement, such as `cat-date`, and check the component's page when in doubt. The [Datepicker](/components/datepicker) page links to the legacy docs if you need them.
+
+**Use tokens, not hard-coded values.** Ask for colors, spacing, radii and font sizes from the design tokens instead of literal values. In plain CSS, use the `--cat-*` custom properties. In SCSS, use `cat-token()`. The [Color](/foundations/color), [Spacing & sizing](/foundations/spacing-sizing) and [Theming](/foundations/theming) pages list the names and explain how to use them.
+
+**Find icons in the icon browser.** Icon names are not guessable. Point the agent at the [Icons](/icons) page or the [icon set](/foundations/icons) page, and ask it to use names from there.
+
+**Enforce the accessibility rules.** Icon-only buttons and badges need an `a11y-label`. Ask the agent to add one. The component pages list the other requirements.
+
+**Check the output in a browser.** Agents can write markup that renders but behaves wrongly, such as a missing `slot` or a disabled state set on the wrong element. Open the page in a browser and try the interaction before you accept the code.
+
+**Ask for a short plan first.** For larger work, such as a new form or a page layout, ask the agent to list the components it plans to use and the pages it read. Correct the list before it writes code. A wrong component choice is easier to fix at that stage.
+
+## Limits
+
+The skill points to the docs. It does not replace them. An agent can still misread a page or combine two components in a way that is not supported. Treat the agent's output the way you would treat a colleague's first draft: check it against the component page and test it in your app.

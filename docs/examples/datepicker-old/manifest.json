@@ -1,0 +1,37 @@
+[
+  {
+    "file": "01-example",
+    "label": "",
+    "section": ""
+  },
+  {
+    "file": "02-mode",
+    "label": "Date",
+    "section": "Mode"
+  },
+  {
+    "file": "03-mode",
+    "label": "Date and time",
+    "section": "Mode"
+  },
+  {
+    "file": "04-mode",
+    "label": "Date range",
+    "section": "Mode"
+  },
+  {
+    "file": "05-mode",
+    "label": "Calendar week",
+    "section": "Mode"
+  },
+  {
+    "file": "06-mode",
+    "label": "Time",
+    "section": "Mode"
+  },
+  {
+    "file": "07-min-max-dates",
+    "label": "Min & Max Dates",
+    "section": "Min & Max Dates"
+  }
+]

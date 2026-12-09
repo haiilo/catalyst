@@ -3,5 +3,10 @@
     "file": "01-example",
     "label": "",
     "section": ""
+  },
+  {
+    "file": "02-with-content",
+    "label": "With content",
+    "section": "With content"
   }
 ]

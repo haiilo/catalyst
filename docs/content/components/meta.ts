@@ -14,6 +14,7 @@ export default defineMeta({
     "checkbox",
     "datepicker",
     "timepicker",
+    "datepicker-old",
     "dialog",
     "divider",
     "dropdown",

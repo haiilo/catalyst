@@ -1,0 +1,72 @@
+---
+title: "Datepicker (old)"
+description: "The previous date picker. It is deprecated, use the Datepicker and Timepicker components for new work."
+---
+
+:::warning
+**Deprecated:** `cat-datepicker` and `cat-datepicker-inline` are deprecated. Use [`cat-date`](/components/datepicker) and [`cat-time`](/components/timepicker) for new work. This page is kept for existing implementations.
+:::
+
+## Usage
+
+<Component path="datepicker-old/01-example" />
+
+The date picker lets users pick a single date or a date range using a special calendar like date picker interface. Options to select time and week are also available.
+
+The date picker supports a variety of different use cases, including the selection of a date, time, calendar week or a range of dates. The current value must be passed in as an ISO datetime string (or another formatted string, depending on the current mode, see [Mode](#mode)).
+
+The date picker utilises a Catalyst input under the hood and builds additional functionality on top of it. Therefore, most of the attributes supported by inputs (e.g. icons, placeholder, form alignment, error handling, ...) are also supported by the date picker component.
+
+## Mode
+
+The date picker supports different selection modes that can be set using the `mode` attribute. This includes `date`, `daterange`, `datetime`, `time` and `week`. For consistency reasons, the date picker always returns a string formatted value:
+
+- `date` / `datetime`: ISO date string, e.g. `"2023-06-19T08:15:00.000Z"`
+- `daterange`: range as two ISO date strings, e.g. `"2023-06-19T00:00:00.000Z - 2023-06-21T00:00:00.000Z"`
+- `time`: two digit hours and minutes in 24h format, e.g. `"17:05"`
+- `week`: calendar week number, e.g. `"31"`
+
+<Component path="datepicker-old/02-mode" />
+
+<Component path="datepicker-old/03-mode" />
+
+<Component path="datepicker-old/04-mode" />
+
+<Component path="datepicker-old/05-mode" />
+
+<Component path="datepicker-old/06-mode" />
+
+## Min & Max Dates
+
+The minimum and maximum date that a user can pick can be adjusted using the `min` and `max` attributes. The limits (inclusive) are specified using ISO date strings, e.g. `"2023-06-07T00:00:00.000Z"`.
+
+<Component path="datepicker-old/07-min-max-dates" />
+
+## Step size
+
+The step size for the minute input (incl. scrolling) can be adjusted using the `step` attribute. The step size for the hour input cannot be adjusted.
+
+## Localisation
+
+The date picker is fully localised without using any additional localisation files. This is achieved by utilising the ECMAScript Internationalization API, which is supported by all major browsers.
+
+The only thing necessary is to set the correct locale via the `CatI18nRegistry`. The registry falls back to the browser language if no other locale has been set via `setLocale`.
+
+## API
+
+### cat-datepicker
+
+<include>/_api/cat-datepicker.md</include>
+
+### cat-datepicker-inline
+
+<include>/_api/cat-datepicker-inline.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- The date picker automatically detects a mobile browser and turns the date input into a native date, time or datetime input. Native datetime selection provides a UX that is familiar to the user.
+- Due to missing functionality in native datetime selection, using certain features (e.g. disabling only specific dates) prevents native datetime selection and falls back to the date picker UI.
+- The contrast ratios for the disabled buttons (previous and next month) do not pass WCAG 2.1 requirements. Catalyst offers alternative ways to reach the same functionality through the next and previous month menus.
+- The date picker offers basic keyboard support.
