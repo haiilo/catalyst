@@ -689,7 +689,7 @@
       "sources": [
         "01-don-t-option-1-option-2-option-3"
       ],
-      "markup": "<cat-segmented-control>\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>",
+      "markup": "<cat-segmented-control value=\"one\">\n    <cat-segment value=\"one\">Option 1</cat-segment>\n    <cat-segment value=\"two\">Option 2</cat-segment>\n    <cat-segment value=\"three\">Option 3</cat-segment>\n  </cat-segmented-control>",
       "stage": "white"
     }
   ],

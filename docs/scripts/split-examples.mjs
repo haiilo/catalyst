@@ -299,8 +299,18 @@ const dropHelperRules = (css) =>
   css.replace(/([^{}]+)\{[^{}]*\}/g, (rule, selectors) =>
     selectors.split(",").some((sel) => /^\s*\.(row|box)\b/.test(sel)) ? "" : rule);
 
+// A segmented control starts on its first enabled segment, the normal use case. The source
+// pages leave it unselected, so the docs preview would show no state.
+const preselectSegments = (html) => html.replace(/<cat-segmented-control\b([^>]*)>([\s\S]*?)<\/cat-segmented-control>/g, (block, attrs, inner) => {
+  if (/\bvalue=/.test(attrs)) return block;
+  const first = [...inner.matchAll(/<cat-segment\b([^>]*)>/g)].find((m) => !/\bdisabled\b/.test(m[1]));
+  const value = first && /\bvalue="([^"]*)"/.exec(first[1]);
+  if (!value) return block;
+  return `<cat-segmented-control value="${value[1]}"${attrs}>${inner}</cat-segmented-control>`;
+});
+
 const writeExample = (dir, key, index, label, rawHtml, rawCss) => {
-  const html = useUtilityClasses(rawHtml);
+  const html = key === "segmented-control" ? preselectSegments(useUtilityClasses(rawHtml)) : useUtilityClasses(rawHtml);
   const css = rawCss == null ? rawCss : dropHelperRules(rawCss);
   const name = `${String(index).padStart(2, "0")}-${slug(label) || "example"}`;
   const scope = `html[data-example="${key}/${name}"]`;
