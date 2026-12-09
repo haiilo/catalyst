@@ -655,5 +655,15 @@
       ],
       "layout": "column"
     }
+  ],
+  "navigation": [
+    {
+      "file": "01-example",
+      "label": "Example",
+      "section": "",
+      "sources": [
+        "01-danger"
+      ]
+    }
   ]
 }

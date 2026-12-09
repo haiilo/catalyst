@@ -62,15 +62,15 @@ import { CatDialogService } from "@haiilo/catalyst-angular";
 constructor(private dialog: CatDialogService) {}
 
 open() {
-  this.dialog.open<MyDialogComponent>(MyDialogComponent, {
-    size: "medium",
+  this.dialog.open(MyDialogComponent, {
+    width: "medium",
     data: { id: 42 },
   });
 }
 ```
 
-Dialog sizes come from `CAT_DIALOG_SIZE_TOKEN`, so you can override them
-application-wide:
+Pass a CSS width, or the name of a size, as `width`. Named sizes come from
+`CAT_DIALOG_SIZE_TOKEN`, so you can define them application-wide:
 
 ```ts
 providers: [
