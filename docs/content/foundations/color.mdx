@@ -41,182 +41,8 @@ UI colors are color definitions used for specific UI components throughout the s
 
 These colors are also referencing the base color definitions and should be used consistently when building out interfaces.
 
-## Brand
 
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Neutral
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Green
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Orange
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Red
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Others
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-
-## Primary
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Secondary
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Success
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Warning
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Danger
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Background
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Border
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-
-## Font
-
-| Variant | Example text |
-| --- | --- |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+## Token reference
 
 For most components, colors are baked into them already. If you want to use colors to customize your interface, you can do so by using either design tokens or utility classes to apply them.
 
@@ -225,6 +51,8 @@ Check out our page on using color as utilities to learn more.
 :::note
 **Important:** The tokens listed below are used internally and **should not be referenced in your project**.
 :::
+
+### Base palette
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -246,6 +74,13 @@ Check out our page on using color as utilities to learn more.
 | `color.base.brandInverted.600` | color | `#93b4f2` |
 | `color.base.brandInverted.500` | color | `#93b4f2` |
 | `color.base.brandInverted.400` | color | `#93b4f2` |
+| `color.base.blue.100` | color | `#b3d5f8` |
+| `color.base.blue.200` | color | `#80b9f3` |
+| `color.base.blue.300` | color | `#2688ea` |
+| `color.base.blue.400` | color | `#0073e6` |
+| `color.base.blue.500` | color | `#006be3` |
+| `color.base.blue.600` | color | `#0060df` |
+| `color.base.blue.700` | color | `#0043d5` |
 | `color.base.green.700` | color | `#005f40` |
 | `color.base.green.600` | color | `#006946` |
 | `color.base.green.500` | color | `#00754e` |
@@ -270,7 +105,7 @@ Check out our page on using color as utilities to learn more.
 | `color.base.black` | color | `#000000` |
 | `color.base.white` | color | `#ffffff` |
 
-## Background
+### UI background
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -285,7 +120,7 @@ Check out our page on using color as utilities to learn more.
 | `color.ui.background.surface` | color | `#ffffff` |
 | `color.ui.background.canvas` | color | `#f2f4f7` |
 
-## Border
+### UI border
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -293,13 +128,16 @@ Check out our page on using color as utilities to learn more.
 | `color.ui.border.focus` | color | `#0071ff` |
 | `color.ui.border.dark` | color | `#d7dbe0` |
 | `color.ui.border.default` | color | `#ebecf0` |
+| `color.ui.border.card` | color | `#00000000` |
 | `color.ui.border.light` | color | `#f2f4f7` |
 
-## Font
+### UI font
 
 | Token | Type | Value |
 | --- | --- | --- |
 | `color.ui.font.tooltip` | color | `#ffffff` |
+| `color.ui.font.base` | color | `#000000` |
+| `color.ui.font.baseInverted` | color | `#ffffff` |
 | `color.ui.font.quote` | color | `#515c6c` |
 | `color.ui.font.muted` | color | `#515c6c` |
 | `color.ui.font.monoInverted` | — | — |
@@ -309,7 +147,7 @@ Check out our page on using color as utilities to learn more.
 | `color.ui.font.headInverted` | — | — |
 | `color.ui.font.head` | — | — |
 
-## Primary
+### Primary theme
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -321,6 +159,7 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.primary.fill` | color | `#ffffff` |
 | `color.theme.primary.bgActive` | color | `#026371` |
 | `color.theme.primary.bgHover` | color | `#017384` |
+| `color.theme.primary.bgOutlined` | color | `#ffffff` |
 | `color.theme.primary.bg` | color | `#008194` |
 | `color.theme.primaryInverted.textActive` | color | `#93b4f2` |
 | `color.theme.primaryInverted.textHover` | color | `#93b4f2` |
@@ -332,7 +171,7 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.primaryInverted.bgHover` | color | `#93b4f2` |
 | `color.theme.primaryInverted.bg` | color | `#93b4f2` |
 
-## Secondary
+### Secondary theme
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -344,6 +183,7 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.secondary.fill` | color | `#ffffff` |
 | `color.theme.secondary.bgActive` | color | `#697687` |
 | `color.theme.secondary.bgHover` | color | `#697687` |
+| `color.theme.secondary.bgOutlined` | color | `#ffffff` |
 | `color.theme.secondary.bg` | color | `#697687` |
 | `color.theme.secondaryInverted.textActive` | color | `#ffffff` |
 | `color.theme.secondaryInverted.textHover` | color | `#ffffff` |
@@ -355,7 +195,7 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.secondaryInverted.bgHover` | color | `#697687` |
 | `color.theme.secondaryInverted.bg` | color | `#697687` |
 
-## Success
+### Success theme
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -367,9 +207,10 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.success.fill` | color | `#ffffff` |
 | `color.theme.success.bgActive` | color | `#006946` |
 | `color.theme.success.bgHover` | color | `#00754e` |
+| `color.theme.success.bgOutlined` | color | `#ffffff` |
 | `color.theme.success.bg` | color | `#008458` |
 
-## Warning
+### Warning theme
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -381,9 +222,10 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.warning.fill` | color | `#000000` |
 | `color.theme.warning.bgActive` | color | `#ffdea8` |
 | `color.theme.warning.bgHover` | color | `#ffd694` |
+| `color.theme.warning.bgOutlined` | color | `#ffffff` |
 | `color.theme.warning.bg` | color | `#ffce80` |
 
-## Danger
+### Danger theme
 
 | Token | Type | Value |
 | --- | --- | --- |
@@ -395,4 +237,5 @@ Check out our page on using color as utilities to learn more.
 | `color.theme.danger.fill` | color | `#ffffff` |
 | `color.theme.danger.bgActive` | color | `#ae2a0a` |
 | `color.theme.danger.bgHover` | color | `#c22e0b` |
+| `color.theme.danger.bgOutlined` | color | `#ffffff` |
 | `color.theme.danger.bg` | color | `#d9340d` |
