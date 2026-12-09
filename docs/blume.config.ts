@@ -19,7 +19,10 @@ const example: ComponentMarkdown = ({ props }) => {
 
 export default defineConfig({
   description: "A framework-agnostic design system and component library based on web components and SCSS.",
-  logo: "/logo.svg",
+  logo: {
+    image: "/logo.png",
+    text: "Catalyst",
+  },
   content: {
     root: "content",
   },
