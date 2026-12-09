@@ -15,7 +15,7 @@ Base colors are the very first definition of the color system and store hard-cod
 
 Theme colors are used to translate base colors into a semantic meaning. The most common case would be for example taking all "Greens" and building out a theme called "Success". This principles is followed for multiple themes.
 
-<Component path="colors/03-structure" />
+<Component path="colors/03-themes" />
 
 ## Structure
 
@@ -37,15 +37,9 @@ The third color definition `text` is used whenever you have text elements withou
 
 <Component path="colors/02-structure" />
 
-Whenever the button is interacted with, the color definitions just swap to the respective color token in the matrix. Example: When you hover over the primary filled button, the background is set to `primary.bgHover`.
+Whenever the button is interacted with, the color definitions just swap to the respective color token in the matrix. Example: When you hover over the primary filled button, the background is set to `primary.bgHover`. Hover or press any button on this page to see it.
 
 All themes follow this structure, making it super simple to apply them to newly build components or swapping themes on the fly. Catalyst supports six different themes: **Primary**, **Secondary**, **Info**, **Success**, **Warning** and **Danger**.
-
-<Component path="colors/04-themes" />
-
-Each color of the matrix can be previewed per state:
-
-<Component path="color-tokens/theme-states" />
 
 ## UI colors
 
@@ -53,8 +47,7 @@ UI colors are color definitions used for specific UI components throughout the s
 
 These colors are also referencing the base color definitions and should be used consistently when building out interfaces.
 
-<Component path="color-tokens/ui-colors" />
-
+<Component path="colors/04-ui" />
 
 ## Token reference
 

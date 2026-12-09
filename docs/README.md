@@ -51,7 +51,7 @@ Catalyst is and how to install it.
 | `scripts/migrate.mjs` | One-time import from the Zeroheight export. **Deletes `content/` and `examples/`**, so it has no package script |
 | `scripts/zeroheight/` | The crawled export the migrator reads |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
-| `content/_tokens/`, `examples/color-tokens/` | Color token tables and previews generated from `tokens/src` by `scripts/tokens.mjs` (gitignored) |
+| `content/_tokens/` | Color token tables generated from `tokens/src` by `scripts/tokens.mjs` (gitignored) |
 
 ## Examples
 

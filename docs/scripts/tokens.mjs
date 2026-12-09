@@ -5,9 +5,6 @@
  * and the theme tables add the WCAG contrast of each `fill` and `text` color
  * against the color it is meant to be used on.
  *
- * It also writes two previews to `examples/color-tokens/`, built from the same
- * values, so they show every theme state and the UI colors exactly as defined.
- *
  * Run by `pnpm run dev` and `pnpm run build` before Blume starts.
  */
 import fs from "node:fs";
@@ -18,7 +15,6 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.resolve(HERE, "..");
 const SOURCE = path.resolve(DOCS, "../tokens/src");
 const OUT = path.join(DOCS, "content/_tokens");
-const EXAMPLES = path.join(DOCS, "examples/color-tokens");
 
 const merge = (target, source) => {
   for (const [key, value] of Object.entries(source)) {
@@ -169,57 +165,3 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "color-base.md"), `${baseSections.join("\n\n")}\n`);
 fs.writeFileSync(path.join(OUT, "color-ui.md"), `${uiSections.join("\n\n")}\n`);
 fs.writeFileSync(path.join(OUT, "color-theme.md"), `${notes.theme}${themeSections.join("\n\n")}\n`);
-// Previews. Inline hex values keep them independent of which custom properties the library publishes.
-const chip = (style, title, detail) =>
-  `  <span class="cat-text-s" style="display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 5.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; ${style}"><strong>${title}</strong>${detail}</span>`;
-
-const themeNames = Object.keys(tree.color.theme).filter((key) => !key.endsWith("Inverted"));
-const states = [
-  ["", "Default"],
-  ["Hover", "Hover"],
-  ["Active", "Active"],
-];
-const themeStates = themeNames
-  .map((key) => {
-    const filled = states.map(([suffix, name]) =>
-      chip(
-        `background: ${valueOf(`color.theme.${key}.bg${suffix}`)}; color: ${valueOf(`color.theme.${key}.fill${suffix}`)};`,
-        label(key),
-        name,
-      ),
-    );
-    const text = states.map(([suffix, name]) =>
-      chip(
-        `background: ${surface}; color: ${valueOf(`color.theme.${key}.text${suffix}`)}; border: 1px solid ${valueOf("color.ui.border.default")};`,
-        label(key),
-        name,
-      ),
-    );
-    return `<div class="cat-flex cat-flex-wrap cat-items-center cat-gap-s">\n${[...filled, ...text].join("\n")}\n</div>`;
-  })
-  .join("\n");
-
-const ui = (name) => valueOf(`color.ui.${name}`);
-const uiColors = `<div style="padding: 1.5rem; border-radius: 0.5rem; background: ${ui("background.canvas")}; color: ${ui("font.base")};">
-  <p class="cat-text-s" style="margin: 0 0 0.5rem; color: ${ui("font.muted")};">background.canvas</p>
-  <div style="padding: 1rem; border: 1px solid ${ui("border.default")}; border-radius: 0.5rem; background: ${ui("background.surface")};">
-    <p class="cat-text-s" style="margin: 0 0 0.5rem; color: ${ui("font.muted")};">background.surface, border.default</p>
-    <p style="margin: 0 0 0.25rem; color: ${ui("font.base")};">font.base on a surface</p>
-    <p class="cat-text-s" style="margin: 0 0 0.75rem; color: ${ui("font.muted")};">font.muted for secondary text</p>
-    <div style="margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; border: 1px solid ${ui("border.dark")}; border-radius: 0.25rem; background: ${ui("background.input")};">
-      <span class="cat-text-s">background.input, border.dark</span>
-    </div>
-    <div style="padding: 0.5rem 0.75rem; border-radius: 0.25rem; background: ${ui("background.muted")};">
-      <span class="cat-text-s">background.muted</span>
-    </div>
-  </div>
-  <div style="margin-top: 1rem; padding: 1rem; border-radius: 0.5rem; background: ${ui("background.surfaceInverted")}; color: ${ui("font.baseInverted")};">
-    <span class="cat-text-s">background.surfaceInverted with font.baseInverted</span>
-  </div>
-</div>
-`;
-fs.mkdirSync(EXAMPLES, { recursive: true });
-fs.writeFileSync(path.join(EXAMPLES, "theme-states.astro"), `${themeStates}\n`);
-fs.writeFileSync(path.join(EXAMPLES, "ui-colors.astro"), uiColors);
-
-console.log(`[docs] Color token tables generated from ${path.relative(process.cwd(), SOURCE)}`);
