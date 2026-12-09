@@ -39,13 +39,21 @@ const restrictPreflight = `(() => {
       }
     }
   };
-  for (const sheet of document.styleSheets) {
-    try {
-      visit(sheet.cssRules);
-    } catch {
-      // Cross-origin sheets expose no rules; Blume's own sheets are same-origin.
+  const restrict = () => {
+    for (const sheet of document.styleSheets) {
+      // Cross-origin sheets (fonts) expose no rules, so only read the page's own.
+      if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
+      try {
+        visit(sheet.cssRules);
+      } catch (error) {
+        console.warn("Could not restrict the preflight reset in", sheet.href ?? "an inline sheet", error);
+      }
     }
-  }
+  };
+  // Run again once every stylesheet has loaded: the reset sheet may not be readable earlier.
+  // The rewrite is idempotent, as it only touches rules that still start with \`*\`.
+  restrict();
+  window.addEventListener("load", restrict, { once: true });
 })();`;
 
 export default function catalystPreviews() {

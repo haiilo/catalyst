@@ -9,9 +9,16 @@ description: "Notifications inform users about important news and optionally enc
 
 Notifications are triggered calling the `show` method on the `catNotificationService`. They can be configured using a configuration object, that is passed as an optional parameter. Notifications are composed of a `message` and an optional `icon`. They may also contain an optional `action` button.
 
-:::note
-**Note** that due to limitations of this documentation, we need to manually inject the required JavaScript code into the head section of the document. Of course, the actual usage allows for a direct call of the `catNotificationService`.
-:::
+```ts
+import { catNotificationService } from '@haiilo/catalyst';
+
+catNotificationService.show('Lorem ipsum dolor sit amet, consetetur sadipscing elitr.', {
+  icon: 'sparkle-filled',
+  closeButton: true,
+  placement: 'bottom-left',
+  mode: 'dark',
+});
+```
 
 ## Examples
 

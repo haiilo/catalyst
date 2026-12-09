@@ -40,7 +40,7 @@ const COUNTRIES = [
   ["33", "Burkina Faso", "Ouagadougou"],
   ["34", "Burundi", "Bujumbura"],
   ["35", "Cambodia", "Phnom Penh"],
-  ["36", "Cameroon", "Yaound"],
+  ["36", "Cameroon", "Yaound\u00e9"],
   ["37", "Canada", "Ottawa"],
   ["38", "Cape Verde", "Praia"],
   ["39", "Cayman Islands", "George Town"],
@@ -50,7 +50,7 @@ const COUNTRIES = [
   ["43", "China", "Peking"],
   ["44", "Christmas Island", "Flying Fish Cove"],
   ["45", "Cocos (Keeling) Islands", "West Island"],
-  ["46", "Colombia", "Santaf"],
+  ["46", "Colombia", "Santaf\u00e9 de Bogot\u00e1"],
   ["47", "Comoros", "Moroni"],
   ["48", "Congo", "Brazzaville"],
   ["49", "Cook Islands", "Avarua"],
@@ -90,14 +90,14 @@ const COUNTRIES = [
   ["83", "Greenland", "Nuuk"],
   ["84", "Grenada", null],
   ["85", "Guadeloupe", "Basse-Terre"],
-  ["86", "Guam", "Aga"],
+  ["86", "Guam", "Aga\u00f1a"],
   ["87", "Guatemala", "Ciudad de Guatemala"],
   ["88", "Guinea", "Conakry"],
   ["89", "Guinea-Bissau", "Bissau"],
   ["90", "Guyana", "Georgetown"],
   ["91", "Haiti", "Port-au-Prince"],
   ["92", "Heard Island and McDonald Islands", null],
-  ["93", "Holy See (Vatican City State)", "Citt"],
+  ["93", "Holy See (Vatican City State)", "Citt\u00e0 del Vaticano"],
   ["94", "Honduras", "Tegucigalpa"],
   ["95", "Hong Kong", "Victoria"],
   ["96", "Hungary", "Budapest"],
@@ -253,12 +253,21 @@ const COUNTRIES = [
 const initialsOf = (country, capital) =>
   `${country.charAt(0).toUpperCase()}${(capital ?? "D").charAt(0).toUpperCase()}`;
 
+// Inline avatar so the previews work offline and do not depend on a third-party image host.
+// cat-avatar writes the source into an unquoted `url(...)`, so parentheses must stay encoded.
+const AVATAR_COLORS = ["#006b7a", "#7a3b00", "#4b3b8a", "#2f6b2f", "#8a2f4b", "#3b5a8a"];
+const avatarImage = (id, country) => {
+  const fill = AVATAR_COLORS[Number(id) % AVATAR_COLORS.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${fill}"/><text x="100" y="130" font-size="90" font-family="sans-serif" fill="#fff" text-anchor="middle">${country.charAt(0)}</text></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg).replace(/\(/g, "%28").replace(/\)/g, "%29")}`;
+};
+
 // Each preview variant is selected by the id of its `cat-select` element.
 const renderFor = {
   "select-avatar": ([id, country, capital]) => ({
     label: country,
     description: capital ?? "No capital",
-    avatar: { src: `https://picsum.photos/id/${(Number(id) % 100) + 1}/200`, round: true }
+    avatar: { src: avatarImage(id, country), round: true }
   }),
   "select-initials": ([, country, capital]) => ({
     label: country,
@@ -284,7 +293,11 @@ export async function connectSelectPreviews() {
   await customElements.whenDefined("cat-select");
   for (const select of document.querySelectorAll("cat-select")) {
     const variant = select.id;
-    const data = items(variant);
-    await select.connect(objectArrayConnector(data));
+    try {
+      await select.connect(objectArrayConnector(items(variant)));
+    } catch (error) {
+      // One failing select must not leave the later ones without data.
+      console.error(`Could not connect the select preview "${variant}"`, error);
+    }
   }
 }
