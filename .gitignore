@@ -11,3 +11,6 @@ docs/.blume-verify
 docs/public/catalyst
 docs/content/_api
 docs/content/_tokens
+
+# Firebase CLI local deploy cache
+docs/.firebase/
