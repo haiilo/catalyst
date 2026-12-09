@@ -15,6 +15,10 @@ each image shows a visual state no other image shows.
 - Screenshot a prop or state when it changes rendering. Read the component's
   SCSS and render output first. Props that only change behaviour or ARIA (for
   example `cat-menu`'s `arrowNavigation`) belong in spec and e2e tests.
+- Combine two props in one cell where their styles **interact**: a selector
+  naming both (`cat-badge`'s `[data-icon-badge='xs']`), or one prop changing the
+  space the other draws in (badge `size` shrinking the padding inside a `round`
+  edge). Props styled by independent rules each appear once.
 - Name each test after the visual state it shows, and assert that state before
   `toMatchScreenshot()`: focus via `activeElement`, hover via `:hover`,
   placement via `dataset.placement`, an open dropdown via `isOpen`.
