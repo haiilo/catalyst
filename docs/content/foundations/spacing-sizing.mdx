@@ -1,6 +1,6 @@
 ---
 title: "Spacing & sizing"
-description: "Spacing, border, modal, screen and opacity tokens."
+description: "Spacing, border radius, modal and screen width, opacity and z-index tokens that Catalyst components are built from, with their values in one place."
 ---
 
 | Token | Type | Value |
@@ -87,3 +87,13 @@ description: "Spacing, border, modal, screen and opacity tokens."
 | `opacity.tooltip` | opacity | `1` |
 | `opacity.backdrop` | opacity | `0.4` |
 | `opacity.disabled` | opacity | `0.65` |
+
+## Z-index
+
+| Token | Type | Value |
+| --- | --- | --- |
+| `z-index.base` | number | `1000` |
+| `z-index.dropdown` | number | `100` |
+| `z-index.tooltip` | number | `200` |
+
+Use the `cat-z-index($key)` SCSS function instead of reading the tokens directly. It returns the base value plus the offset for the key, so `cat-z-index('dropdown')` gives `1100` and `cat-z-index('tooltip')` gives `1200`. Dropdowns and selects use the dropdown offset, and tooltips use the tooltip offset.

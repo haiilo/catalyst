@@ -1,6 +1,6 @@
 ---
 title: "Typography"
-description: "Type families, weights and the article styles that ship with Catalyst."
+description: "Type families, font weights and the text styles that ship with Catalyst, including the .cat-h1 to .cat-h6 headline classes."
 ---
 
 ## Headlines
@@ -62,10 +62,12 @@ Prevent long strings of text from breaking your components' layout by using `.c
 | Token | Type | Value |
 | --- | --- | --- |
 | `font.family.base` | fontFamily | `Lato` |
-| `font.family.emoji` | fontFamily | `''` |
-| `font.family.mono` | fontFamily | `''` |
-| `font.family.body` | — | — |
-| `font.family.head` | — | — |
+| `font.family.mono` | fontFamily | empty, set your own |
+| `font.family.emoji` | fontFamily | empty, set your own |
+
+The base family is Lato. Its web fonts are in the tokens package, as `woff` and `woff2` files for the regular, italic and weights from Thin to Black. Monospace and emoji families have no default. Until you set them, Catalyst uses its fallback stacks: a system monospace stack (SFMono-Regular, Menlo, Consolas, and so on) and a system emoji stack.
+
+The heading font is not a token. Set the `--cat-font-family-head` CSS custom property to change it. It has no default value.
 
 | Token | Type | Value |
 | --- | --- | --- |

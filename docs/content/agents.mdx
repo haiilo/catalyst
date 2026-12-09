@@ -1,35 +1,27 @@
 ---
 title: "Using with AI agents"
-description: "Install the Catalyst docs skill in your coding agent and get reliable component code from the docs instead of from memory."
+description: "Install the Catalyst docs skill for your coding agent, read the docs as Markdown and get reliable component code from the docs instead of from memory."
 ---
 
 Coding agents like Claude Code or Codex often know older versions of Catalyst, or none at all, and then guess attribute names. The docs are published so an agent can read the current page before it writes code. The skill below tells your agent where the docs are and how to read them.
 
-## Install the skill
+## Quick start
 
-The docs site publishes a skill file at [`/skill.md`](https://design.haiilo.com/skill.md). It is a map of every docs page, each linked as Markdown. Install it once and your agent knows where to look.
-
-Claude Code loads a skill from a folder that holds a `SKILL.md` file:
-
-1. Pick a location:
-   - **Personal** (all your projects): `~/.claude/skills/catalyst/`
-   - **Project** (only this repository): `.claude/skills/catalyst/`
-2. Download the file into it:
+The docs site publishes a skill at [`/skill.md`](https://design.haiilo.com/skill.md). It is a map of every docs page, each linked as Markdown. Run this in a terminal to install it:
 
 ```sh
-mkdir -p ~/.claude/skills/catalyst
-curl -fsSL https://design.haiilo.com/skill.md -o ~/.claude/skills/catalyst/SKILL.md
+npx skills add https://design.haiilo.com/skill.md
 ```
 
-For a project-level install, use `.claude/skills/catalyst/` instead, and keep the folder out of version control. Haiilo's policy keeps AI tooling configuration out of commits, so add `.claude/` to `.git/info/exclude` rather than to `.gitignore`.
+To check the install, start a new agent session and ask which skills it has. The `catalyst` skill should be listed.
 
-Other agents: put the file where that agent loads its skills, or paste its contents into the agent's instructions. The file is plain Markdown and works the same way everywhere.
+## Keep it up to date
 
-To check that the install worked, start a new agent session and ask it which skills it has. The `catalyst` skill should be listed.
+The skill is a snapshot taken when you install it. When the docs gain or rename pages, update it:
 
-### Keep it up to date
-
-The skill is a snapshot. It does not refresh itself. When the docs gain or rename pages, download the file again with the same `curl` command. The file also changes when the docs change, so an outdated copy can point to pages that have moved.
+```sh
+npx skills update catalyst
+```
 
 ## Read the docs as Markdown
 
