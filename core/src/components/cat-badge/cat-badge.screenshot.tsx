@@ -1,11 +1,26 @@
-import { describe, expect, it } from 'vitest';
-import { h, render } from '@stencil/vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { h, render, waitForStable } from '@stencil/vitest';
+import { page } from '@vitest/browser/context';
 
 const VARIANTS = ['filled', 'outlined'] as const;
 const COLORS = ['primary', 'secondary', 'info', 'success', 'warning', 'danger'] as const;
 const SIZES = ['xs', 's', 'm', 'l', 'xl'] as const;
 
+let defaultViewport: { width: number; height: number } | undefined;
+let shouldRestoreViewport = false;
+
 describe('cat-badge', () => {
+  beforeAll(() => {
+    defaultViewport = { width: window.innerWidth, height: window.innerHeight };
+  });
+
+  afterEach(async () => {
+    if (shouldRestoreViewport && defaultViewport) {
+      await page.viewport(defaultViewport.width, defaultViewport.height);
+      shouldRestoreViewport = false;
+    }
+  });
+
   it.each(VARIANTS)('%s colors and sizes', async variant => {
     const { root } = await render(
       <div
@@ -96,6 +111,39 @@ describe('cat-badge', () => {
       </div>
     );
 
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('iconOnly below a breakpoint', async () => {
+    // 600px lies above the xs breakpoint (540px) and below the s breakpoint (768px).
+    shouldRestoreViewport = true;
+    await page.viewport(600, 896);
+    const { root } = await render(
+      <div
+        style={{
+          padding: '10px',
+          display: 'inline-grid',
+          gridTemplateColumns: 'auto auto',
+          alignItems: 'center',
+          justifyItems: 'start',
+          gap: '8px 16px'
+        }}
+      >
+        <span>iconOnly="xs" at 600px</span>
+        <cat-badge icon="star-filled" iconOnly="xs">
+          Text shown
+        </cat-badge>
+        <span>iconOnly="s" at 600px</span>
+        <cat-badge icon="star-filled" iconOnly="s">
+          Text hidden
+        </cat-badge>
+      </div>
+    );
+    const badges = root.querySelectorAll('cat-badge');
+
+    await waitForStable(badges[1]);
+    expect(badges[0].dataset.iconBadge).toBeUndefined();
+    expect(badges[1].dataset.iconBadge).toBe('m');
     await expect(root).toMatchScreenshot();
   });
 });

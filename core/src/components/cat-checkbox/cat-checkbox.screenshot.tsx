@@ -50,6 +50,8 @@ describe('cat-checkbox', () => {
         <cat-checkbox class="cat-error" label="Error unchecked" />
         <cat-checkbox class="cat-error" label="Error checked" checked />
         <cat-checkbox class="cat-error" label="Error indeterminate" indeterminate />
+        <cat-checkbox class="cat-error" label="Error disabled" disabled />
+        <cat-checkbox class="cat-error" label="Error disabled checked" checked disabled />
       </div>
     );
 
