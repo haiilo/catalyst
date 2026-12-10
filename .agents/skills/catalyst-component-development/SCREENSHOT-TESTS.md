@@ -15,9 +15,14 @@ each image shows a visual state no other image shows.
 - Screenshot a prop or state when it changes rendering. Read the component's
   SCSS and render output first. Props that only change behaviour or ARIA (for
   example `cat-menu`'s `arrowNavigation`) belong in spec and e2e tests.
+- Combine two props in one cell where their styles **interact**: a selector
+  naming both (`cat-badge`'s `[data-icon-badge='xs']`), or one prop changing the
+  space the other draws in (badge `size` shrinking the padding inside a `round`
+  edge). Props styled by independent rules each appear once.
 - Name each test after the visual state it shows, and assert that state before
   `toMatchScreenshot()`: focus via `activeElement`, hover via `:hover`,
-  placement via `dataset.placement`, an open dropdown via `isOpen`.
+  placement via `dataset.placement`, an open dropdown via `isOpen`, spacing via
+  computed style.
 
 ## Static states share a grid
 
@@ -60,7 +65,20 @@ other open one.
 - Reset in `afterEach` whatever a test changed: mouse position
   (`page.elementLocator(document.body).hover()`), open overlays, viewport.
 - Freeze anything animated or random before the screenshot, as the skeleton
-  test in `cat-select.screenshot.tsx` does.
+  test in `cat-select.screenshot.tsx` does. Screenshots run with animations
+  disabled, so a running CSS animation is captured at its first frame. Show a
+  mid-animation look by setting it statically, as the sheen test in
+  `cat-skeleton.screenshot.tsx` does. A look that exists only in motion (the
+  `cat-badge` pulse ring) stays without a screenshot.
+- Write a prop as an HTML attribute when host styles select on it. JSX sets the
+  property only, and `:host([variant='head'])` matches only when the prop
+  reflects. `setVariantAttributes` in `cat-skeleton.screenshot.tsx` mirrors the
+  property after render.
+- Give every fixture a contrast the comparison can see. Differences below the
+  `threshold` in `core/vitest.config.mts` pass: the page grey against white, the
+  skeleton grey against the page grey. Place a faint element on a surface it
+  clearly differs from, as `SURFACE` in `cat-skeleton.screenshot.tsx` does, and
+  mark fixture content with shape (italic, an icon) over weight or tint.
 
 ## Reference images
 
@@ -68,13 +86,16 @@ Generate macOS references with `pnpm run test:screenshot:update` (see
 `AGENTS.md`). Linux references come from the "Update Screenshots" GitHub
 workflow, run on the pushed branch.
 
+- Updating rewrites a reference only when its comparison fails. After a change
+  that stays within the threshold, delete the image first.
 - Updating also rewrites references of unchanged tests with byte-level noise.
   Restore those with `git checkout` so the diff holds only intended images.
 - Vitest never deletes references. When a test is removed or renamed, delete its
   `-darwin` and `-linux` images.
 
 **Completion criterion:** every new or changed reference image has been opened
-and shows its intended visual state: complete, not cut off, captions matching
-what is rendered, real text in place of message keys such as
-`(input.optional)`. Every reference belongs to a test, and the suite passes
-twice in a row without `-u`.
+and everything its test name claims is visible in the picture itself: complete,
+not cut off, captions matching what is rendered, real text in place of message
+keys such as `(input.optional)`. Every reference belongs to a test, and the
+full screenshot suite (`pnpm run test:screenshot`, no path) passes twice in a
+row without `-u`.
