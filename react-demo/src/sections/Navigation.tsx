@@ -37,11 +37,11 @@ export function TabsDemo() {
 }
 
 export function SegmentedControlDemo() {
-  const [segment, setSegment] = useState<unknown>('day');
+  const [segment, setSegment] = useState('day');
 
   return (
     <>
-      <CatSegmentedControl value={segment as string} onCatChange={e => setSegment(e.detail)}>
+      <CatSegmentedControl value={segment} onCatChange={e => setSegment(e.detail)}>
         <CatSegment value="day">Day</CatSegment>
         <CatSegment value="week">Week</CatSegment>
         <CatSegment value="month">Month</CatSegment>

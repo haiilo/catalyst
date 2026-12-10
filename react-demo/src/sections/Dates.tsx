@@ -3,14 +3,14 @@ import React, { useState } from 'react';
 import { Value } from '../Section';
 
 export function DateTimeDemo() {
-  const [date, setDate] = useState<unknown>('2024-06-21');
-  const [time, setTime] = useState<unknown>('12:00');
+  const [date, setDate] = useState('2024-06-21');
+  const [time, setTime] = useState('12:00');
 
   return (
     <>
       <div className="demo-stack">
-        <CatDate label="Date" value={date as string} clearable onCatChange={e => setDate(e.detail)} />
-        <CatTime label="Time" value={time as string} clearable onCatChange={e => setTime(e.detail)} />
+        <CatDate label="Date" value={date} clearable onCatChange={e => setDate(e.detail)} />
+        <CatTime label="Time" value={time} clearable onCatChange={e => setTime(e.detail)} />
         <CatDate label="Disabled date" disabled />
       </div>
       <Value value={{ date, time }} />
@@ -19,8 +19,8 @@ export function DateTimeDemo() {
 }
 
 export function DatepickerDemo() {
-  const [picked, setPicked] = useState<unknown>(null);
-  const [range, setRange] = useState<unknown>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [range, setRange] = useState<string | null>(null);
 
   return (
     <>
@@ -37,26 +37,22 @@ export function DatepickerDemo() {
 }
 
 export function DateInlineDemo() {
-  const [inlineDate, setInlineDate] = useState<unknown>('2024-06-21');
+  const [inlineDate, setInlineDate] = useState('2024-06-21');
 
   return (
     <>
-      <CatDateInline label="Pick a date" value={inlineDate as string} onCatChange={e => setInlineDate(e.detail)} />
+      <CatDateInline label="Pick a date" value={inlineDate} onCatChange={e => setInlineDate(e.detail)} />
       <Value value={{ inlineDate }} />
     </>
   );
 }
 
 export function DatepickerInlineDemo() {
-  const [inlineDatetime, setInlineDatetime] = useState<unknown>('2024-06-21T10:00:00.000Z');
+  const [inlineDatetime, setInlineDatetime] = useState('2024-06-21T10:00:00.000Z');
 
   return (
     <>
-      <CatDatepickerInline
-        mode="datetime"
-        value={inlineDatetime as string}
-        onCatChange={e => setInlineDatetime(e.detail)}
-      />
+      <CatDatepickerInline mode="datetime" value={inlineDatetime} onCatChange={e => setInlineDatetime(e.detail)} />
       <Value value={{ inlineDatetime }} />
     </>
   );
