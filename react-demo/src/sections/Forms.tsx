@@ -204,6 +204,12 @@ export function RadioDemo() {
 }
 
 export function FormGroupDemo() {
+  const select = useRef<HTMLCatSelectElement>(null);
+
+  useEffect(() => {
+    select.current?.connect(countryConnector);
+  }, []);
+
   return (
     <>
       <CatFormGroup>
@@ -214,7 +220,7 @@ export function FormGroupDemo() {
       <CatFormGroup horizontal labelSize="30%" requiredMarker="optional">
         <CatInput label="Email" type="email" required />
         <CatTextarea label="Bio" />
-        <CatSelect label="Choose" />
+        <CatSelect ref={select} label="Country" placeholder="Choose a country" />
       </CatFormGroup>
     </>
   );
