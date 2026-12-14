@@ -29,8 +29,6 @@ export default defineConfig({
   content: {
     sources: [
       filesystem({ root: "content" }),
-      // Release notes come straight from the GitHub releases (one per package), so there is
-      // nothing to copy or keep in sync. Set GITHUB_TOKEN in CI to avoid the API rate limit.
       githubReleases({ prefix: "changelog", owner: "haiilo", repo: "catalyst", limit: 50 }),
     ],
   },
@@ -38,9 +36,6 @@ export default defineConfig({
     source: "examples",
     css: "styles/example-frame.css",
   },
-  // Three header tabs, but the docs sidebar stays on every page. A tab scopes the sidebar to the
-  // routes under its path, so Icons and Changelog use a section path no route lives under and link
-  // to their real pages with `href`.
   navigation: {
     tabs: [
       { label: "Docs", path: "/" },
@@ -78,6 +73,6 @@ export default defineConfig({
     },
   },
   deployment: {
-    site: "https://design.haiilo.com",
+    site: "https://catalyst-docs.web.app",
   },
 });

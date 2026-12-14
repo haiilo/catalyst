@@ -10,7 +10,7 @@ Coding agents like Claude Code or Codex often know older versions of Catalyst, o
 The docs site publishes a skill at [`/skill.md`](/skill.md). It is a map of every docs page, each linked as Markdown. Run this in a terminal to install it:
 
 ```sh
-npx skills add https://design.haiilo.com
+npx skills add https://catalyst-docs.web.app
 ```
 
 To check the install, start a new agent session and ask which skills it has. The `catalyst` skill should be listed.
@@ -29,9 +29,9 @@ Every docs page is also available as Markdown. Add `.md` to its URL:
 
 | Resource | URL |
 | --- | --- |
-| A component page | `https://design.haiilo.com/components/button.md` |
-| Every page, with a one-line summary | `https://design.haiilo.com/llms.txt` |
-| Every page in one file | `https://design.haiilo.com/llms-full.txt` |
+| A component page | `https://catalyst-docs.web.app/components/button.md` |
+| Every page, with a one-line summary | `https://catalyst-docs.web.app/llms.txt` |
+| Every page in one file | `https://catalyst-docs.web.app/llms-full.txt` |
 
 Give your agent one of these URLs when you want it to work from a specific page. Markdown is smaller than the HTML page, and it keeps the attribute tables and code examples intact.
 
