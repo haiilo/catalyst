@@ -108,11 +108,27 @@ describe('cat-checkbox', () => {
           <span slot="label">
             Slotted <strong>label</strong>
           </span>
-          <span slot="hint">Slotted hint</span>
+          <span slot="hint">
+            Slotted <em>hint</em>
+          </span>
         </cat-checkbox>
       </div>
     );
 
+    await expect(root).toMatchScreenshot();
+  });
+
+  // No hover style exists yet. The screenshot pins today's look so a new hover style shows up as a change.
+  it('hovered', async () => {
+    const { root } = await render(
+      <div style={{ padding: '10px', display: 'inline-block' }}>
+        <cat-checkbox label="Hovered" />
+      </div>
+    );
+    const checkbox = root.querySelector('cat-checkbox')!;
+
+    await page.elementLocator(checkbox).hover();
+    expect(checkbox.matches(':hover')).toBe(true);
     await expect(root).toMatchScreenshot();
   });
 

@@ -54,7 +54,9 @@ describe('cat-input', () => {
           <span slot="label">
             Slotted <strong>label</strong>
           </span>
-          <span slot="hint">Slotted hint</span>
+          <span slot="hint">
+            Slotted <em>hint</em>
+          </span>
           <span slot="counter">Slotted counter</span>
         </cat-input>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
