@@ -15,10 +15,12 @@ each image shows a visual state no other image shows.
 - Screenshot a prop or state when it changes rendering. Read the component's
   SCSS and render output first. Props that only change behaviour or ARIA (for
   example `cat-menu`'s `arrowNavigation`) belong in spec and e2e tests.
-- Combine two props in one cell where their styles **interact**: a selector
-  naming both (`cat-badge`'s `[data-icon-badge='xs']`), or one prop changing the
-  space the other draws in (badge `size` shrinking the padding inside a `round`
-  edge). Props styled by independent rules each appear once.
+- When adding cells or tests beyond a component's main grid, combine two props
+  only where their styles **interact**: a selector naming both (`cat-badge`'s
+  `[data-icon-badge='xs']`), or one prop changing the space the other draws in
+  (badge `size` shrinking the padding inside a `round` edge). Props styled by
+  independent rules each appear once. A complete small matrix that fits one
+  image, such as the badge's colors by sizes, is fine.
 - Name each test after the visual state it shows, and assert that state before
   `toMatchScreenshot()`: focus via `activeElement`, hover via `:hover`,
   placement via `dataset.placement`, an open dropdown via `isOpen`, spacing via
@@ -66,7 +68,8 @@ other open one.
   (`page.elementLocator(document.body).hover()`), open overlays, viewport.
 - Freeze anything animated or random before the screenshot, as the skeleton
   test in `cat-select.screenshot.tsx` does. Screenshots run with animations
-  disabled, so a running CSS animation is captured at its first frame. Show a
+  disabled: an infinite CSS animation is cancelled, so the element shows its
+  static style, and a finite one is skipped to its end state. Show a
   mid-animation look by setting it statically, as the sheen test in
   `cat-skeleton.screenshot.tsx` does. A look that exists only in motion (the
   `cat-badge` pulse ring) stays without a screenshot.
@@ -88,8 +91,9 @@ workflow, run on the pushed branch.
 
 - Updating rewrites a reference only when its comparison fails. After a change
   that stays within the threshold, delete the image first.
-- Updating also rewrites references of unchanged tests with byte-level noise.
-  Restore those with `git checkout` so the diff holds only intended images.
+- A test that renders differently for reasons outside your change, such as
+  text antialiasing, fails too and gets rewritten. Restore those references with
+  `git checkout` so the diff holds only intended images.
 - Vitest never deletes references. When a test is removed or renamed, delete its
   `-darwin` and `-linux` images.
 
@@ -97,5 +101,5 @@ workflow, run on the pushed branch.
 and everything its test name claims is visible in the picture itself: complete,
 not cut off, captions matching what is rendered, real text in place of message
 keys such as `(input.optional)`. Every reference belongs to a test, and the
-full screenshot suite (`pnpm run test:screenshot`, no path) passes twice in a
-row without `-u`.
+full screenshot suite (`pnpm --filter @haiilo/catalyst run test:screenshot`, no
+path) passes twice in a row without `-u`.

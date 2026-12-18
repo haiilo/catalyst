@@ -228,8 +228,11 @@ describe('cat-input', () => {
 
     await userEvent.click(toggle);
     await waitForStable(catInput);
+    // A click inside the input wrapper also focuses the input. Blur it so the image shows only the toggled state.
+    nativeInput(root).blur();
     await page.elementLocator(document.body).hover();
     expect(nativeInput(root).type).toBe('text');
+    expect(catInput.shadowRoot!.activeElement).toBeNull();
     await expect(root).toMatchScreenshot();
   });
 });
