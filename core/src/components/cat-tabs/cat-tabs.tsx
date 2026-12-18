@@ -34,7 +34,7 @@ export class CatTabs {
   /**
    * The alignment of the tabs.
    */
-  @Prop() tabsAlign: 'left' | 'center' | 'right' | 'justify' = 'left';
+  @Prop({ reflect: true }) tabsAlign: 'left' | 'center' | 'right' | 'justify' = 'left';
 
   /**
    * Whether the visible items change according to the available space. A 'More' button is used to reveal hidden items.

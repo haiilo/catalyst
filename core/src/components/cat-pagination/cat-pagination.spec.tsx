@@ -14,7 +14,12 @@ describe('cat-pagination', () => {
   it('renders', async () => {
     const { root } = await render(<cat-pagination />);
     await expect(root).toEqualLightHtml(`
-      <cat-pagination tabindex="0" class="hydrated"></cat-pagination>
+      <cat-pagination tabindex="0" variant="text" class="hydrated"></cat-pagination>
     `);
+  });
+
+  it('reflects the variant for the host styles', async () => {
+    const { root } = await render(<cat-pagination variant="outlined" />);
+    expect(root.getAttribute('variant')).toBe('outlined');
   });
 });

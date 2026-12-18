@@ -73,6 +73,10 @@ other open one.
   mid-animation look by setting it statically, as the sheen test in
   `cat-skeleton.screenshot.tsx` does. A look that exists only in motion (the
   `cat-badge` pulse ring) stays without a screenshot.
+- Set props in JSX as properties, the way Angular `[prop]` bindings do. A host
+  style such as `:host([variant='head'])` matches only a reflected prop, so a
+  look that appears only when written as an HTML attribute is a component bug:
+  add `reflect: true` to the prop instead of working around it in the test.
 - Give every fixture a contrast the comparison can see. Differences below the
   `threshold` in `core/vitest.config.mts` pass: the page grey against white, the
   skeleton grey against the page grey. Place a faint element on a surface it

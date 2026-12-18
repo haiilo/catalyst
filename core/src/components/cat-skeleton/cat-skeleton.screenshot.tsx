@@ -25,12 +25,6 @@ function pinLineWidths(root: Element) {
     );
 }
 
-// Templates write the variant as an HTML attribute, and the host styles select on that attribute. JSX sets
-// the property only, so mirror it to render what a template renders.
-function setVariantAttributes(root: Element) {
-  root.querySelectorAll('cat-skeleton').forEach(skeleton => skeleton.setAttribute('variant', skeleton.variant));
-}
-
 describe('cat-skeleton', () => {
   it('rectangle, square and circle sizes', async () => {
     const { root } = await render(
@@ -48,7 +42,6 @@ describe('cat-skeleton', () => {
       </div>
     );
 
-    setVariantAttributes(root);
     await expect(root).toMatchScreenshot();
   });
 
@@ -70,7 +63,6 @@ describe('cat-skeleton', () => {
       </div>
     );
 
-    setVariantAttributes(root);
     pinLineWidths(root);
     await expect(root).toMatchScreenshot();
   });
@@ -84,7 +76,6 @@ describe('cat-skeleton', () => {
       </div>
     );
 
-    setVariantAttributes(root);
     pinLineWidths(root);
     const margins = Array.from(root.querySelectorAll('cat-skeleton')).map(el => getComputedStyle(el).marginBottom);
     expect(margins).toEqual(['16px', '32px', '0px']);

@@ -41,7 +41,7 @@ export namespace Components {
           * The color palette of the alert.
           * @default 'primary'
          */
-        "color": 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'none';
+        "color": 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger' | 'none';
         /**
           * The name of an icon to be displayed in the alert.
          */
@@ -3064,7 +3064,7 @@ declare namespace LocalJSX {
           * The color palette of the alert.
           * @default 'primary'
          */
-        "color"?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'none';
+        "color"?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger' | 'none';
         /**
           * The name of an icon to be displayed in the alert.
          */
@@ -5376,7 +5376,7 @@ declare namespace LocalJSX {
     }
 
     interface CatAlertAttributes {
-        "color": 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'none';
+        "color": 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger' | 'none';
         "icon": string;
         "noIcon": boolean;
     }
