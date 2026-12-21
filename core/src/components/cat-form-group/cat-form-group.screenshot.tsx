@@ -4,12 +4,17 @@ import { page } from '@vitest/browser/context';
 
 // Captions sit above each group and are styled apart from the fields' labels.
 const CAPTION = { fontFamily: 'monospace', fontSize: '12px', color: 'rgb(110, 110, 110)' };
-const COLUMN = { padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '16px', width: '360px' };
+const COLUMN = { padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '40px', width: '360px' };
 const CASE = { display: 'flex', flexDirection: 'column', gap: '4px' };
 
 // The group draws nothing itself: it passes requiredMarker, horizontal and labelSize to its fields.
+// The global cat-form class spaces the fields as in an app's forms.
 async function renderGroups(content: unknown) {
-  const { root } = await render(<div style={COLUMN}>{content}</div>);
+  const { root } = await render(
+    <div class="cat-form" style={COLUMN}>
+      {content}
+    </div>
+  );
   for (const field of Array.from(root.querySelectorAll('cat-input, cat-textarea, cat-select'))) {
     await waitForStable(field);
   }
