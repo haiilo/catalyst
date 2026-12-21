@@ -31,6 +31,11 @@ describe('cat-radio-group', () => {
           <cat-radio label="Option A" value="a" />
           <cat-radio label="Option B" value="b" />
         </cat-radio-group>
+        <span style={CAPTION}>one radio disabled</span>
+        <cat-radio-group name="one-disabled" value="a">
+          <cat-radio label="Option A" value="a" />
+          <cat-radio label="Option B" value="b" disabled />
+        </cat-radio-group>
         <span style={CAPTION}>labelLeft</span>
         <cat-radio-group name="label-left" value="a" labelLeft>
           <cat-radio label="Option A" value="a" />
@@ -38,10 +43,11 @@ describe('cat-radio-group', () => {
         </cat-radio-group>
       </div>
     );
-    const [byValue, disabled, labelLeft] = Array.from(root.querySelectorAll('cat-radio-group'));
+    const [byValue, disabled, oneDisabled, labelLeft] = Array.from(root.querySelectorAll('cat-radio-group'));
 
     await expect.poll(() => radios(byValue).map(radio => radio.checked)).toEqual([false, true, false]);
     await expect.poll(() => radios(disabled).every(radio => radio.disabled)).toBe(true);
+    await expect.poll(() => radios(oneDisabled).map(radio => radio.disabled)).toEqual([false, true]);
     await expect.poll(() => radios(labelLeft).every(radio => radio.labelLeft)).toBe(true);
     await expect(root).toMatchScreenshot();
   });

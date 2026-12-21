@@ -66,6 +66,9 @@ other open one.
   reset hovers the centre of `<body>`, which lands on any panel covering it.
 - Reset in `afterEach` whatever a test changed: mouse position
   (`page.elementLocator(document.body).hover()`), open overlays, viewport.
+- Keep each screenshot within the viewport (414×896 by default). A taller root
+  scrolls the page to be captured, and the scroll stays: later test files render
+  shifted and fail, not the test that grew. Split a test that outgrows it.
 - Freeze anything animated or random before the screenshot, as the skeleton
   test in `cat-select.screenshot.tsx` does. Screenshots run with animations
   disabled: an infinite CSS animation is cancelled, so the element shows its

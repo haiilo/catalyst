@@ -36,7 +36,8 @@ const DEFAULT_I18N: { [key: string]: string } = {
   'select.close': 'Close',
   'select.deselect': 'Deselect',
   'select.empty': 'No items',
-  'select.open': 'Open'
+  'select.open': 'Open',
+  'tabs.more': 'More'
 };
 
 let registries: typeof import('./src/index') | undefined;
