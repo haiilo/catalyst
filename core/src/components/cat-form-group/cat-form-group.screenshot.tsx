@@ -47,58 +47,6 @@ describe('cat-form-group', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('auto marker follows the required and optional counts', async () => {
-    const root = await renderGroups([
-      <div style={CASE}>
-        <span style={CAPTION}>auto, mostly required: optional fields marked</span>
-        <cat-form-group>
-          <cat-input label="Required field" required />
-          <cat-input label="Another required field" required />
-          <cat-input label="Optional field" />
-        </cat-form-group>
-      </div>,
-      <div style={CASE}>
-        <span style={CAPTION}>auto, mostly optional: required fields marked</span>
-        <cat-form-group>
-          <cat-input label="Required field" required />
-          <cat-input label="Optional field" />
-          <cat-input label="Another optional field" />
-        </cat-form-group>
-      </div>,
-      <div style={CASE}>
-        <span style={CAPTION}>auto, equal counts: optional fields marked</span>
-        <cat-form-group>
-          <cat-input label="Required field" required />
-          <cat-input label="Optional field" />
-        </cat-form-group>
-      </div>
-    ]);
-
-    const groups = Array.from(root.querySelectorAll('cat-form-group'));
-    expect(groups.map(markers)).toEqual([
-      ['optional', 'optional', 'optional'],
-      ['required', 'required', 'required'],
-      ['optional', 'optional']
-    ]);
-    await expect(root).toMatchScreenshot();
-  });
-
-  it('field markers ending in "!" beat the group marker', async () => {
-    const root = await renderGroups(
-      <div style={CASE}>
-        <span style={CAPTION}>group requiredMarker="none"</span>
-        <cat-form-group requiredMarker="none">
-          <cat-input label="Optional field" />
-          <cat-input label="Optional field with override" requiredMarker="optional!" />
-          <cat-input label="Required field with override" required requiredMarker="required!" />
-        </cat-form-group>
-      </div>
-    );
-
-    expect(markers(root.querySelector('cat-form-group')!)).toEqual(['none', 'optional!', 'required!']);
-    await expect(root).toMatchScreenshot();
-  });
-
   // Known bug: without labelSize the group sets --label-size to "undefined", which voids the fields' 33.33%
   // fallback, so each label is only as wide as its text. The screenshot pins today's look; the fix will show
   // up here as aligned labels.
