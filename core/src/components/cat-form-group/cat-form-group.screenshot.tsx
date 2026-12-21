@@ -47,7 +47,7 @@ describe('cat-form-group', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('auto marker and field override', async () => {
+  it('auto marker follows the required and optional counts', async () => {
     const root = await renderGroups([
       <div style={CASE}>
         <span style={CAPTION}>auto, mostly required: optional fields marked</span>
@@ -66,10 +66,10 @@ describe('cat-form-group', () => {
         </cat-form-group>
       </div>,
       <div style={CASE}>
-        <span style={CAPTION}>field "optional!" beats group "none"</span>
-        <cat-form-group requiredMarker="none">
+        <span style={CAPTION}>auto, equal counts: optional fields marked</span>
+        <cat-form-group>
+          <cat-input label="Required field" required />
           <cat-input label="Optional field" />
-          <cat-input label="Optional field with override" requiredMarker="optional!" />
         </cat-form-group>
       </div>
     ]);
@@ -78,8 +78,24 @@ describe('cat-form-group', () => {
     expect(groups.map(markers)).toEqual([
       ['optional', 'optional', 'optional'],
       ['required', 'required', 'required'],
-      ['none', 'optional!']
+      ['optional', 'optional']
     ]);
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('field markers ending in "!" beat the group marker', async () => {
+    const root = await renderGroups(
+      <div style={CASE}>
+        <span style={CAPTION}>group requiredMarker="none"</span>
+        <cat-form-group requiredMarker="none">
+          <cat-input label="Optional field" />
+          <cat-input label="Optional field with override" requiredMarker="optional!" />
+          <cat-input label="Required field with override" required requiredMarker="required!" />
+        </cat-form-group>
+      </div>
+    );
+
+    expect(markers(root.querySelector('cat-form-group')!)).toEqual(['none', 'optional!', 'required!']);
     await expect(root).toMatchScreenshot();
   });
 

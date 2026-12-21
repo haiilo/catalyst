@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { h, render } from '@stencil/vitest';
 import { page, userEvent } from '@vitest/browser/context';
-import { catI18nRegistry } from '../cat-i18n/cat-i18n-registry';
 
 // Captions are styled apart from the tab labels.
 const CAPTION = { fontFamily: 'monospace', fontSize: '12px', color: 'rgb(110, 110, 110)' };
@@ -9,8 +8,6 @@ const CAPTION = { fontFamily: 'monospace', fontSize: '12px', color: 'rgb(110, 11
 const NEXT_CAPTION = { ...CAPTION, marginTop: '46px' };
 const COLUMN = { padding: '10px 16px', display: 'inline-flex', flexDirection: 'column', gap: '8px', width: '390px' };
 const ADAPTIVE_LABELS = ['Overview', 'Members', 'Documents', 'Settings', 'Activity', 'Archive'];
-// The default messages of the test setup do not include the label of the "More" button.
-const MORE_MESSAGE = { 'tabs.more': 'More' };
 
 function tabButtons(root: Element) {
   return Array.from(root.querySelector('cat-tabs')!.shadowRoot!.querySelectorAll<HTMLCatButtonElement>('.cat-tab'));
@@ -159,7 +156,6 @@ describe('cat-tabs', () => {
   });
 
   it('adaptive moves tabs that do not fit behind the more button', async () => {
-    catI18nRegistry.set(MORE_MESSAGE);
     const { root } = await render(
       <div style={COLUMN}>
         <cat-tabs adaptive activeTab="tab-overview">
@@ -176,7 +172,6 @@ describe('cat-tabs', () => {
   });
 
   it('adaptive keeps the sticky tab visible', async () => {
-    catI18nRegistry.set(MORE_MESSAGE);
     const { root } = await render(
       <div style={COLUMN}>
         <cat-tabs adaptive activeTab="tab-overview">
@@ -198,7 +193,6 @@ describe('cat-tabs', () => {
   });
 
   it('adaptive more dropdown open with a hidden tab active', async () => {
-    catI18nRegistry.set(MORE_MESSAGE);
     const { root } = await render(
       <div style={{ ...COLUMN, position: 'relative', paddingBottom: '150px' }}>
         <cat-tabs adaptive activeTab="tab-archive">
@@ -225,7 +219,6 @@ describe('cat-tabs', () => {
   });
 
   it('adaptive activeTabAlwaysVisible keeps a hidden active tab in view', async () => {
-    catI18nRegistry.set(MORE_MESSAGE);
     const { root } = await render(
       <div style={COLUMN}>
         <cat-tabs adaptive activeTabAlwaysVisible activeTab="tab-archive">
@@ -243,7 +236,6 @@ describe('cat-tabs', () => {
   });
 
   it('adaptive sticky tab wins over activeTabAlwaysVisible when only one fits', async () => {
-    catI18nRegistry.set(MORE_MESSAGE);
     const { root } = await render(
       <div style={{ ...COLUMN, width: '260px' }}>
         <cat-tabs adaptive activeTabAlwaysVisible activeTab="tab-archived">
@@ -258,6 +250,41 @@ describe('cat-tabs', () => {
     expect(visibleLabels(root)).toContain('Overview');
     expect(visibleLabels(root)).not.toContain('Archived documents');
     expect(moreButton(root).classList.contains('cat-tab-active')).toBe(true);
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('adaptive hides the more button when all tabs fit', async () => {
+    const { root } = await render(
+      <div style={COLUMN}>
+        <cat-tabs adaptive activeTab="tab-overview">
+          {ADAPTIVE_LABELS.slice(0, 3).map(label => (
+            <cat-tab key={label} id={`tab-${label.toLowerCase()}`} label={label} />
+          ))}
+        </cat-tabs>
+      </div>
+    );
+
+    await expect.poll(() => moreButton(root).style.display).toBe('none');
+    expect(visibleLabels(root)).toEqual(['Overview', 'Members', 'Documents']);
+    await expect(root).toMatchScreenshot();
+  });
+
+  // justify stretches the visible tabs and the "More" button (its dropdown is display: contents) to fill the row.
+  it('adaptive with justify alignment', async () => {
+    const { root } = await render(
+      <div style={COLUMN}>
+        <cat-tabs adaptive tabsAlign="justify" activeTab="tab-overview">
+          {ADAPTIVE_LABELS.map(label => (
+            <cat-tab key={label} id={`tab-${label.toLowerCase()}`} label={label} />
+          ))}
+        </cat-tabs>
+      </div>
+    );
+
+    await waitForAdaptiveLayout(root);
+    expect(moreButton(root).style.display).toBe('inline-flex');
+    const row = root.querySelector('cat-tabs')!.getBoundingClientRect();
+    expect(Math.abs(moreButton(root).getBoundingClientRect().right - row.right)).toBeLessThan(1);
     await expect(root).toMatchScreenshot();
   });
 });
