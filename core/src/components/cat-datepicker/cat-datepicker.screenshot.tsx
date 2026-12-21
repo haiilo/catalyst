@@ -25,13 +25,14 @@ describe('cat-datepicker', () => {
   });
 
   afterEach(async () => {
+    // Restore the clock and the locale first, so that a failed cleanup below does not leak them into later tests.
+    vi.useRealTimers();
+    catI18nRegistry.setLocale(navigator.language);
     if (openCalendarElement()) {
       // A click outside the picker closes it.
       await userEvent.click(document.body, { position: { x: 1, y: 1 } });
       await expect.poll(() => openCalendarElement()).toBeNull();
     }
-    vi.useRealTimers();
-    catI18nRegistry.setLocale(navigator.language);
     await page.elementLocator(document.body).hover();
   });
 
@@ -68,7 +69,7 @@ describe('cat-datepicker', () => {
 
   it('open datetime picker with time inputs', async () => {
     const { root } = await render(
-      <div style={OPEN}>
+      <div style={{ ...OPEN, minHeight: '540px' }}>
         <span style={CAPTION}>mode datetime, 20 January 14:30</span>
         <cat-datepicker label="Date and time" mode="datetime" value="2026-01-20T14:30:00" />
       </div>

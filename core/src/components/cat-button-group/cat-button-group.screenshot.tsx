@@ -67,9 +67,11 @@ describe('cat-button-group', () => {
       </div>
     );
 
-    // The group assigns each button its position once the slot has been filled.
-    const lastButton = root.querySelector('cat-button-group')!.lastElementChild as HTMLCatButtonElement;
-    await expect.poll(() => lastButton.dataset.buttonGroup).toBe('last');
+    // Each group assigns its buttons their position once its slot has been filled.
+    for (const group of root.querySelectorAll('cat-button-group')) {
+      const lastButton = group.lastElementChild as HTMLCatButtonElement;
+      await expect.poll(() => lastButton.dataset.buttonGroup).toBe('last');
+    }
     // The cursor may rest on a button after an earlier test. Park it on a caption, so that no button is hovered.
     await page.elementLocator(root.querySelector('span')!).hover();
     await expect(root).toMatchScreenshot();

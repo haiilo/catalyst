@@ -23,11 +23,12 @@ describe('cat-date', () => {
   });
 
   afterEach(async () => {
+    // Restore the clock and the locale first, so that a failed cleanup below does not leak them into later tests.
+    vi.useRealTimers();
+    catI18nRegistry.setLocale(navigator.language);
     for (const dropdown of openedDropdowns.splice(0)) {
       await dropdown.close();
     }
-    vi.useRealTimers();
-    catI18nRegistry.setLocale(navigator.language);
     await page.elementLocator(document.body).hover();
   });
 

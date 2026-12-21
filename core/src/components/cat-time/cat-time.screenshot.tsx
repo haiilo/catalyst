@@ -18,10 +18,11 @@ describe('cat-time', () => {
   });
 
   afterEach(async () => {
+    // Restore the locale first, so that a failed cleanup below does not leak it into later tests.
+    catI18nRegistry.setLocale(navigator.language);
     for (const menu of openedMenus.splice(0)) {
       await menu.close();
     }
-    catI18nRegistry.setLocale(navigator.language);
     await page.elementLocator(document.body).hover();
   });
 
