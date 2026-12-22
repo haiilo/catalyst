@@ -13,7 +13,6 @@ export default defineMeta({
     "style-reset",
     "internationalization",
     "debugging",
-    "icons",
-    "icon-names"
+    "icons"
   ],
 });

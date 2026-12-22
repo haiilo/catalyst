@@ -1,7 +1,8 @@
 /**
- * Generates the icon name list (`content/_icons/names.md`) that the "Icon names"
- * page pulls in with `<include>`. The source of truth is `@haiilo/catalyst-icons`,
- * so the list always matches the installed icon set. The icon browser (`/icons`)
+ * Generates the icon name list (`content/_icons/names.md`) that the Icons page
+ * (`content/foundations/icons.mdx`) pulls in with `<include>`. The source of
+ * truth is `@haiilo/catalyst-icons`, so the list always matches the installed
+ * icon set. The icon browser (`/icons`)
  * is a custom page without a Markdown version, so this list is how agents and
  * `llms.txt` get the names.
  *
