@@ -35,6 +35,10 @@ pages, `llms-full.txt` and the MCP server get each example's markup as an HTML
 code block instead of an empty tag. `agents.llmsTxt.details` tells agents what
 Catalyst is and how to install it.
 
+The MCP server needs a server runtime. The site is currently deployed as static
+files (Firebase Hosting), so the MCP endpoint is not available there; agents use
+the skill, `llms.txt` and the `.md` pages instead.
+
 ## Layout
 
 | Path | What it is |
@@ -86,6 +90,14 @@ releases of `haiilo/catalyst` (`githubReleases()`, one entry per package and
 release) and shows it under the "Changelog" header tab. Set `GITHUB_TOKEN` in CI
 to avoid the unauthenticated API rate limit. A build without network access
 falls back to the cached copy under `.blume/cache`.
+
+Locally, pass the token of the GitHub CLI instead of writing it to a file:
+
+```bash
+GITHUB_TOKEN=$(gh auth token) pnpm run build:docs
+```
+
+If you do use `docs/.env.local`, it is gitignored.
 
 `content/_api/` is generated on every `pnpm run dev` and `pnpm run build` by
 `scripts/api.mjs`, which reads `core/.stencil/docs.json` (written by
