@@ -121,7 +121,7 @@ Do not hand-edit generated output under `dist/`, `core/loader/`, `core/www/`, `.
 - Work on feature branches, not `main` or `beta`.
 - Keep unrelated working-tree changes untouched. Never force-push or rewrite shared history.
 - Use Conventional Commits with scopes `angular`, `angular-formly`, `core`, `react`, `tokens`, or `release`.
-- Before a PR, run relevant builds, tests, formatter, and linters. Run CodeRabbit (`cr --base <target-branch>`) when available; resolve critical and major findings.
+- Before a PR, run relevant builds, tests, formatter, and linters.
 - CI is path-sensitive. Core checks tokens/core build, lint, unit, screenshot, and e2e. Angular checks builds and ChromiumHeadless tests. React checks tokens/core/React builds. Tokens CI builds generated token output.
 - Releases use release-please on `main` and `beta`, followed by automated npm publishing. Do not publish or change release configuration unless explicitly requested.
 

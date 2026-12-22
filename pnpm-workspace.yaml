@@ -6,6 +6,7 @@ packages:
   - "core"
   - "docs"
   - "react"
+  - "react-demo"
   - "tokens"
 allowBuilds:
   '@parcel/watcher': true

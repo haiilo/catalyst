@@ -7,7 +7,7 @@ describe('cat-tabs', () => {
   it('renders', async () => {
     const { root } = await render(<cat-tabs />);
     await expect(root).toEqualLightHtml(`
-      <cat-tabs tabindex="0" class="hydrated"></cat-tabs>
+      <cat-tabs tabindex="0" tabs-align="left" class="hydrated"></cat-tabs>
     `);
   });
 });

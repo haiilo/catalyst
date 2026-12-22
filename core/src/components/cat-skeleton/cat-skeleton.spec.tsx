@@ -7,7 +7,7 @@ describe('cat-skeleton', () => {
   it('renders', async () => {
     const { root } = await render(<cat-skeleton />);
     await expect(root).toEqualLightHtml(`
-      <cat-skeleton class="hydrated"></cat-skeleton>
+      <cat-skeleton variant="rectangle" class="hydrated"></cat-skeleton>
     `);
   });
 });

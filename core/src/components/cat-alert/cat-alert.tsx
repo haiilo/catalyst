@@ -33,7 +33,8 @@ export class CatAlert {
   /**
    * The color palette of the alert.
    */
-  @Prop({ reflect: true }) color: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'none' = 'primary';
+  @Prop({ reflect: true }) color: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger' | 'none' =
+    'primary';
 
   /**
    * The name of an icon to be displayed in the alert.

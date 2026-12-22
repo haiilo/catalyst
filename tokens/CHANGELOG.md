@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.0.1](https://github.com/haiilo/catalyst/compare/catalyst-tokens-v15.0.0...catalyst-tokens-v15.0.1) (2026-12-22)
+
+
+### Miscellaneous Chores
+
+* **catalyst-tokens:** Synchronize catalyst versions
+
 ## [15.0.0](https://github.com/haiilo/catalyst/compare/catalyst-tokens-v14.16.0...catalyst-tokens-v15.0.0) (2026-11-25)
 
 
