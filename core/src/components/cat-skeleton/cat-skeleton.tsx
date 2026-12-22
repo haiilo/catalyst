@@ -17,7 +17,7 @@ export class CatSkeleton {
   /**
    * The rendering style of the skeleton.
    */
-  @Prop() variant: 'rectangle' | 'square' | 'circle' | 'head' | 'body' = 'rectangle';
+  @Prop({ reflect: true }) variant: 'rectangle' | 'square' | 'circle' | 'head' | 'body' = 'rectangle';
 
   /**
    * The size of the skeleton. If the variant is set to "head", the size values

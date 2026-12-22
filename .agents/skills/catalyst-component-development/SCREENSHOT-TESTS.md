@@ -66,6 +66,9 @@ other open one.
   reset hovers the centre of `<body>`, which lands on any panel covering it.
 - Reset in `afterEach` whatever a test changed: mouse position
   (`page.elementLocator(document.body).hover()`), open overlays, viewport.
+- Keep each screenshot within the viewport (414×896 by default). A taller root
+  scrolls the page to be captured, and the scroll stays: later test files render
+  shifted and fail, not the test that grew. Split a test that outgrows it.
 - Freeze anything animated or random before the screenshot, as the skeleton
   test in `cat-select.screenshot.tsx` does. Screenshots run with animations
   disabled: an infinite CSS animation is cancelled, so the element shows its
@@ -73,6 +76,10 @@ other open one.
   mid-animation look by setting it statically, as the sheen test in
   `cat-skeleton.screenshot.tsx` does. A look that exists only in motion (the
   `cat-badge` pulse ring) stays without a screenshot.
+- Set props in JSX as properties, the way Angular `[prop]` bindings do. A host
+  style such as `:host([variant='head'])` matches only a reflected prop, so a
+  look that appears only when written as an HTML attribute is a component bug:
+  add `reflect: true` to the prop instead of working around it in the test.
 - Give every fixture a contrast the comparison can see. Differences below the
   `threshold` in `core/vitest.config.mts` pass: the page grey against white, the
   skeleton grey against the page grey. Place a faint element on a surface it
