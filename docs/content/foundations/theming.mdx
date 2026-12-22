@@ -155,7 +155,15 @@ We are thus generating SCSS variables from our token set, but only generate corr
 
 ## Setup
 
-Design tokens are provided in a lot of different forms by Catalyst. This includes CSS custom properties, SCSS variables, JS & TS constants as well as a JSON map. The most common way to interact with the tokens during development probably is via SCSS variables. To have access to catalyst's design tokens, include the module `variables` at the start of your stylesheet via the `@use` rule.
+Design tokens are provided in a lot of different forms by Catalyst. This includes CSS custom properties, SCSS variables, JS & TS constants as well as a JSON map. The most common way to interact with the tokens during development probably is via SCSS variables. To have access to catalyst's design tokens, include the module `variables` at the start of your stylesheet via the `@use` rule:
+
+```scss
+@use "@haiilo/catalyst/dist/catalyst/scss/variables" as *;
+```
+
+The module only defines variables and functions and outputs no CSS, so you can use it in every stylesheet. The global stylesheet `scss/index` from the [installation](/installation) does not make `cat-token` available.
+
+Without SCSS, use the [utility classes](/utilities): they are built on the same tokens and follow theme changes.
 
 :::note
 **Note:** If you are using `@import` to access any styles, you should consider switching to `@use`, as advised by the official spec here.
@@ -164,6 +172,24 @@ Design tokens are provided in a lot of different forms by Catalyst. This include
 ## Usage
 
 To use catalyst design tokens, the system provides a dedicated function called `cat-token`. It is strongly advised to use this function to access token values (in contrast to directly using the SCSS variables). The reason for this is that due to various reasons, catalyst's color tokens are not provided as HEX colors but as a triple of RGB values. The `cat-token` function recognises the access of a color token and automatically wraps its value in a `rgb()` tag. It also takes care of correctly handling `calc` expressions and much more.
+
+```scss
+.highlight {
+  color: cat-token("color.theme.primary.bg");
+  background: cat-token("color.theme.primary.bg", 0.2);
+}
+```
+
+compiles to
+
+```css
+.highlight {
+  color: rgb(var(--cat-primary-bg, 0, 129, 148));
+  background: rgba(var(--cat-primary-bg, 0, 129, 148), 0.2);
+}
+```
+
+The result still reads the CSS variable, with the token value as fallback, so it follows a theme set on `:root`. Reading `var(--cat-primary-bg)` by hand misses both the fallback and the `rgb()` wrapper.
 
 :::note
 **Note:** The `cat-token($key, $alpha: 1, $wrap: true)` function accepts additional parameters.  You can provide  an `$alpha` value to adjust the transparency of any color or pass `$wrap: false` to prevent the automatic wrapping inside a `rgb()` tag (and receive the plain list values).
