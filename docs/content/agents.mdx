@@ -47,7 +47,7 @@ Give your agent one of these URLs when you want it to work from a specific page.
 
 **Use tokens, not hard-coded values.** Ask for colors, spacing, radii and font sizes from the design tokens instead of literal values, and have the agent read them in SCSS with `cat-token()`. Color tokens are R,G,B triplets, and `cat-token()` wraps them in `rgb()` for you. Tell the agent not to read `--cat-*` custom properties in app CSS: most of them are theming override slots that are empty unless your app sets them on `:root`. If your app has no SCSS, the utility classes are the way to use tokens. The [Color](/foundations/color), [Spacing & sizing](/foundations/spacing-sizing) and [Theming](/foundations/theming) pages list the token names, and the Theming page explains which tokens are internal and should not be used.
 
-**Find icons in the icon browser.** Icon names are not guessable. Point the agent at the [Icons](/icons) page or the [icon set](/foundations/icons) page, and ask it to use names from there.
+**Find icons in the icon browser.** Icon names are not guessable. Point the agent at the [Icon names](/foundations/icon-names) page, which lists every name as text, and ask it to use names from there. The [icon browser](/icons) shows what each icon looks like.
 
 **Enforce the accessibility rules.** Icon-only buttons and badges need an `a11y-label`. Ask the agent to add one. The component pages list the other requirements.
 

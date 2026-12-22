@@ -123,7 +123,7 @@ Core tests live beside components: `*.spec.tsx` unit, `*.e2e.tsx` browser, and `
 - Add or update tests for behavior changes. Do not skip tests.
 - Do not add `as any`, TypeScript ignore directives, empty catches, placeholder code, or unrelated refactors.
 
-Do not hand-edit generated output under `dist/`, `core/loader/`, `core/www/`, `.stencil/`, `docs/.blume/`, `docs/content/_api/`, `docs/content/_tokens/`, `docs/public/catalyst/`, or generated Angular/React bindings. Rebuild and review generated changes instead. Token changes require rebuilding tokens and affected consumers.
+Do not hand-edit generated output under `dist/`, `core/loader/`, `core/www/`, `.stencil/`, `docs/.blume/`, `docs/content/_api/`, `docs/content/_tokens/`, `docs/content/_icons/`, `docs/public/catalyst/`, or generated Angular/React bindings. Rebuild and review generated changes instead. Token changes require rebuilding tokens and affected consumers.
 
 ## Git, CI, and releases
 

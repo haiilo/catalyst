@@ -39,9 +39,9 @@ react/src/components/stencil-generated/index.ts
 
 Both are regenerated on every `pnpm run build:core`. Edits will be overwritten.
 
-The docs build generates `docs/content/_api/`, `docs/content/_tokens/` and
-`docs/public/catalyst/` (all gitignored). Change the component JSDoc or the
-tokens instead.
+The docs build generates `docs/content/_api/`, `docs/content/_tokens/`,
+`docs/content/_icons/` and `docs/public/catalyst/` (all gitignored). Change the
+component JSDoc, the tokens or the icon package instead.
 
 Every `@Prop()`, `@Event()`, and `@Method()` in a Stencil component
 automatically becomes an Angular `@Input()` / `@Output()` and a React prop —

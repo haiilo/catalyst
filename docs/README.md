@@ -51,6 +51,7 @@ the skill, `llms.txt` and the `.md` pages instead.
 | `styles/example-frame.css` | Layout and per-example CSS for the preview frames |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
 | `content/_tokens/` | Color token tables generated from `tokens/src` by `scripts/tokens.mjs` (gitignored) |
+| `content/_icons/` | Icon name list generated from `@haiilo/catalyst-icons` by `scripts/icons.mjs` (gitignored) |
 
 ## Examples
 
