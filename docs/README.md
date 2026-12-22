@@ -47,7 +47,7 @@ the skill, `llms.txt` and the `.md` pages instead.
 | `examples/` | One `.astro` per component example, used by `<Component path>` |
 | `integrations/` | Loads the Catalyst bundle inside Blume's example frames only |
 | `public/uploads/` | Images migrated from the old site |
-| `scripts/` | Build steps that run before every dev run and build (`assets`, `api`, `tokens`) |
+| `scripts/` | Build steps that run before every dev run and build (`assets`, `api`, `tokens`, `icons`) |
 | `styles/example-frame.css` | Layout and per-example CSS for the preview frames |
 | `content/_api/` | API snippets generated from the Stencil `docs-json` output by `scripts/api.mjs` (gitignored) |
 | `content/_tokens/` | Color token tables generated from `tokens/src` by `scripts/tokens.mjs` (gitignored) |
