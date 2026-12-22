@@ -16,7 +16,9 @@ pnpm --filter @haiilo/catalyst-docs run dev
 
 `pnpm run dev:docs` only starts the site, so the two builds above must have run
 first. `pnpm run build:docs` runs both itself (plus the Angular prettier step, since
-`build:core` rewrites the Angular proxies), and so should CI.
+`build:core` rewrites the Angular proxies). The `Docs` workflow runs it, followed
+by the link check, on every pull request that touches `docs/`, `core/` or
+`tokens/`.
 
 `scripts/assets.mjs` copies `core/dist/catalyst` plus the icon set into
 `public/catalyst` before every dev run and build, and writes the bootstrap
@@ -117,3 +119,25 @@ the token, never the generated files.
 pnpm --filter @haiilo/catalyst-docs run doctor     # config + content diagnostics
 pnpm --filter @haiilo/catalyst-docs run validate   # links and anchors
 ```
+
+## Deploying
+
+The site is hosted on Firebase Hosting, in the project named in `.firebaserc`,
+and served at <https://catalyst-docs.web.app>. Deployment is manual for now.
+Build first: `firebase.json` has no predeploy step, so the deploy uploads
+`docs/dist` as it is.
+
+From the repository root:
+
+```bash
+GITHUB_TOKEN=$(gh auth token) pnpm run build:docs
+cd docs
+pnpm dlx firebase-tools deploy --only hosting
+```
+
+The Firebase CLI asks you to log in (`pnpm dlx firebase-tools login`) with an
+account that has access to the project.
+
+Firebase Hosting ignores the `dist/_headers` file that Blume writes, so the
+response headers listed there are not sent. The pages, the `.md` files,
+`llms.txt` and the skill work without them.
