@@ -43,7 +43,9 @@ Give your agent one of these URLs when you want it to work from a specific page.
 
 **Use the current component.** Some components are deprecated, for example `cat-datepicker`. Ask for the replacement, such as `cat-date`, and check the component's page when in doubt. The [Datepicker](/components/datepicker) page links to the legacy docs if you need them.
 
-**Use tokens, not hard-coded values.** Ask for colors, spacing, radii and font sizes from the design tokens instead of literal values. In plain CSS, use the `--cat-*` custom properties. In SCSS, use `cat-token()`. The [Color](/foundations/color), [Spacing & sizing](/foundations/spacing-sizing) and [Theming](/foundations/theming) pages list the names and explain how to use them.
+**Use utility classes before writing custom CSS.** Catalyst ships [utility classes](/utilities) for layout, spacing, display, typography, color and more, built on the same tokens as the components. Ask the agent to check them first and to write custom CSS only for what they don't cover. Utilities follow theme changes, while hand-written CSS easily drifts from the tokens.
+
+**Use tokens, not hard-coded values.** Ask for colors, spacing, radii and font sizes from the design tokens instead of literal values, and have the agent read them in SCSS with `cat-token()`. Color tokens are R,G,B triplets, and `cat-token()` wraps them in `rgb()` for you. Tell the agent not to read `--cat-*` custom properties in app CSS: most of them are theming override slots that are empty unless your app sets them on `:root`. The [Color](/foundations/color), [Spacing & sizing](/foundations/spacing-sizing) and [Theming](/foundations/theming) pages list the token names, and the Theming page explains which tokens are internal and should not be used.
 
 **Find icons in the icon browser.** Icon names are not guessable. Point the agent at the [Icons](/icons) page or the [icon set](/foundations/icons) page, and ask it to use names from there.
 
