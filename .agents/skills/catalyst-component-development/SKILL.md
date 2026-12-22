@@ -206,8 +206,7 @@ Before considering the work complete, verify every item:
 - [ ] Every public prop and event has a JSDoc comment
 - [ ] `@part` declarations in the component JSDoc match every `part="..."` in the render output
 - [ ] Every `<slot>` in the render output has an `@slot` tag, including the default slot. Stencil documents declared slots only, never the markup, and the JSDoc is the public API reference on the docs site
-- [ ] Docs page `docs/content/components/<name>.mdx` and examples in `docs/examples/<name>/` are added, updated or removed to match the change (not needed for internal components)
-- [ ] Docs build passes (`pnpm run build:docs`) when docs or public API changed
+- [ ] Docs updated with the `catalyst-docs` skill (page, examples, `meta.ts`, docs build) for every public component the change touches
 - [ ] No hardcoded color, radius, or transition value in SCSS — all via tokens
 - [ ] `:host([hidden]) { display: none; }` present in SCSS
 - [ ] Three test files pass (`pnpm --filter @haiilo/catalyst test`)

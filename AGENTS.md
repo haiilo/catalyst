@@ -17,12 +17,12 @@ Before working:
 | Task                                                                | Skill                                                                |
 |---------------------------------------------------------------------|----------------------------------------------------------------------|
 | Repository orientation or unfamiliar work                           | `catalyst-onboarding`                                                |
-| New or changed `cat-*` component, props, events, or component SCSS  | `catalyst-component-development` + `stenciljs-component-development` |
+| New or changed `cat-*` component, props, events, or component SCSS  | `catalyst-component-development` + `stenciljs-component-development`, then `catalyst-docs` |
 | Screenshot (visual regression) tests for `cat-*` components         | `catalyst-component-development`                                     |
 | Stencil decorators, lifecycle, JSX, or web-component implementation | `stenciljs-component-development`                                    |
 | PR or branch review                                                 | `catalyst-pr-review`                                                 |
 | Tokens, Angular, React, bug fixes, refactoring, or other work       | `catalyst-onboarding`, then relevant package README and nearby code  |
-| Docs site pages, examples, or docs build (`docs/`)                  | `catalyst-onboarding`, then `docs/README.md`                         |
+| Docs site pages, examples, or docs build (`docs/`)                  | `catalyst-docs`                                                      |
 
 If no skill exactly matches, use the closest skill and state the adaptation. Never claim to have loaded a skill without reading it. Do not treat “load skills” or a concrete task description as permission to edit before plan approval.
 
@@ -117,7 +117,7 @@ Core tests live beside components: `*.spec.tsx` unit, `*.e2e.tsx` browser, and `
 - Use `cat-*` tags and `Cat<Name>` classes.
 - Keep implementation, SCSS, documentation, and tests together.
 - Document public Stencil props, events, and methods with JSDoc, and every rendered `<slot>` (including the default slot) with `@slot`. The JSDoc is the API reference on the docs site.
-- When you add, change, or remove a public `cat-*` component, update `docs/content/components/<name>.mdx` and `docs/examples/<name>/` in the same PR. The API section is generated from JSDoc (`core/.stencil/docs.json` -> `docs/scripts/api.mjs`), so change the JSDoc, not `docs/content/_api/`.
+- When you add, change, or remove a public `cat-*` component, update its docs page and examples in the same PR with the `catalyst-docs` skill.
 - Use explicit `false` defaults for boolean props, camelCase multi-word props, and typed `EventEmitter<T>` events prefixed with `cat`.
 - Use token/mixin helpers in SCSS; avoid hardcoded design values.
 - Add or update tests for behavior changes. Do not skip tests.
