@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.0.1](https://github.com/haiilo/catalyst/compare/catalyst-core-v15.0.0...catalyst-core-v15.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **core:** reflect host-style props, allow info as alert color, add visual tests ([#1057](https://github.com/haiilo/catalyst/issues/1057)) ([bb1068f](https://github.com/haiilo/catalyst/commit/bb1068f6b72bc6954721c7ca6b7a167f413e8555))
+
 ## [15.0.0](https://github.com/haiilo/catalyst/compare/catalyst-core-v14.16.0...catalyst-core-v15.0.0) (2026-11-25)
 
 
