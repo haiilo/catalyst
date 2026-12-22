@@ -14,3 +14,7 @@ docs/content/_tokens
 
 # Firebase CLI local deploy cache
 docs/.firebase/
+
+# local env files for the docs build (e.g. GITHUB_TOKEN for the changelog)
+docs/.env
+docs/.env*.local
