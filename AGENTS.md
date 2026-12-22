@@ -117,7 +117,7 @@ Core tests live beside components: `*.spec.tsx` unit, `*.e2e.tsx` browser, and `
 - Use `cat-*` tags and `Cat<Name>` classes.
 - Keep implementation, SCSS, documentation, and tests together.
 - Document public Stencil props, events, and methods with JSDoc, and every rendered `<slot>` (including the default slot) with `@slot`. The JSDoc is the API reference on the docs site.
-- When you add, change, or remove a public `cat-*` component, update its docs page and examples in the same PR with the `catalyst-docs` skill.
+- When a change affects what the docs describe (a public `cat-*` component, tokens, utility classes, or the Angular or React bindings), update the docs in the same PR with the `catalyst-docs` skill.
 - Use explicit `false` defaults for boolean props, camelCase multi-word props, and typed `EventEmitter<T>` events prefixed with `cat`.
 - Use token/mixin helpers in SCSS; avoid hardcoded design values.
 - Add or update tests for behavior changes. Do not skip tests.
