@@ -22,6 +22,7 @@ Before working:
 | Stencil decorators, lifecycle, JSX, or web-component implementation | `stenciljs-component-development`                                    |
 | PR or branch review                                                 | `catalyst-pr-review`                                                 |
 | Tokens, Angular, React, bug fixes, refactoring, or other work       | `catalyst-onboarding`, then relevant package README and nearby code  |
+| Docs site pages, examples, or docs build (`docs/`)                  | `catalyst-onboarding`, then `docs/README.md`                         |
 
 If no skill exactly matches, use the closest skill and state the adaptation. Never claim to have loaded a skill without reading it. Do not treat “load skills” or a concrete task description as permission to edit before plan approval.
 
@@ -35,6 +36,10 @@ Catalyst is a pnpm monorepo publishing:
 - `angular/projects/catalyst-formly/` — Angular Formly package
 - `react/` — `@haiilo/catalyst-react`; React bindings
 
+Plus the unpublished docs site:
+
+- `docs/` — `@haiilo/catalyst-docs`; Blume (Astro) documentation site
+
 Technologies: TypeScript, Stencil, Angular, React, SCSS, Style Dictionary, Vitest, Playwright, pnpm, GitHub Actions.
 
 Build order:
@@ -42,11 +47,12 @@ Build order:
 ```text
 tokens -> core -> angular -> angular-formly
 tokens -> core -> react
+tokens -> core -> docs
 ```
 
-Key locations: `tokens/src/`, `core/src/components/cat-*/`, `core/src/utils/`, `angular/projects/`, `react/src/`, `.github/workflows/`.
+Key locations: `tokens/src/`, `core/src/components/cat-*/`, `core/src/utils/`, `angular/projects/`, `react/src/`, `docs/content/`, `docs/examples/`, `.github/workflows/`.
 
-Read package guidance in `tokens/README.md`, `core/README.md`, `angular/README.md`, and `react/README.md`. Design documentation: <https://design.haiilo.com>.
+Read package guidance in `tokens/README.md`, `core/README.md`, `angular/README.md`, `react/README.md`, and `docs/README.md`. Design documentation: <https://design.haiilo.com>.
 
 ## Setup
 
@@ -69,10 +75,12 @@ pnpm run build:core
 pnpm run build:angular
 pnpm run build:angular-formly
 pnpm run build:react
+pnpm run build:docs
 
 # Development
 pnpm --filter @haiilo/catalyst run start
 pnpm --filter @haiilo/catalyst run build:watch
+pnpm run dev:docs
 pnpm --filter @haiilo/catalyst-angular-workspace run start
 pnpm --filter @haiilo/catalyst-angular-workspace run watch
 
@@ -108,13 +116,14 @@ Core tests live beside components: `*.spec.tsx` unit, `*.e2e.tsx` browser, and `
 - Follow existing patterns; inspect a nearby implementation before introducing one.
 - Use `cat-*` tags and `Cat<Name>` classes.
 - Keep implementation, SCSS, documentation, and tests together.
-- Document public Stencil props, events, and methods with JSDoc.
+- Document public Stencil props, events, and methods with JSDoc, and every rendered `<slot>` (including the default slot) with `@slot`. The JSDoc is the API reference on the docs site.
+- When you add, change, or remove a public `cat-*` component, update `docs/content/components/<name>.mdx` and `docs/examples/<name>/` in the same PR. The API section is generated from JSDoc (`core/.stencil/docs.json` -> `docs/scripts/api.mjs`), so change the JSDoc, not `docs/content/_api/`.
 - Use explicit `false` defaults for boolean props, camelCase multi-word props, and typed `EventEmitter<T>` events prefixed with `cat`.
 - Use token/mixin helpers in SCSS; avoid hardcoded design values.
 - Add or update tests for behavior changes. Do not skip tests.
 - Do not add `as any`, TypeScript ignore directives, empty catches, placeholder code, or unrelated refactors.
 
-Do not hand-edit generated output under `dist/`, `core/loader/`, `core/www/`, `.stencil/`, or generated Angular/React bindings. Rebuild and review generated changes instead. Token changes require rebuilding tokens and affected consumers.
+Do not hand-edit generated output under `dist/`, `core/loader/`, `core/www/`, `.stencil/`, `docs/.blume/`, `docs/content/_api/`, `docs/content/_tokens/`, `docs/public/catalyst/`, or generated Angular/React bindings. Rebuild and review generated changes instead. Token changes require rebuilding tokens and affected consumers.
 
 ## Git, CI, and releases
 
