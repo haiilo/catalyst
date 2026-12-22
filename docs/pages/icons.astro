@@ -8,21 +8,13 @@ import { ci } from "@haiilo/catalyst-icons/dist/js/icons.object.js";
 const { config } = data;
 const collator = new Intl.Collator("en", { numeric: true });
 
-// Some monochrome icons hard-code a black fill, which vanishes on a dark theme. Let them follow
-// the text color, but leave icons with real colors (brands, flags, reactions) alone.
-const BLACK = /fill="(?:#000|#000000|black)"/g;
-const COLOR = /(?:fill|stroke)="([^"]+)"/g;
-const themed = (svg: string) => {
-  const colors = [...svg.matchAll(COLOR)].map((match) => match[1].toLowerCase());
-  const mono = colors.every((color) => ["none", "#000", "#000000", "black", "currentcolor"].includes(color));
-  return mono ? svg.replace(BLACK, 'fill="currentColor"') : svg;
-};
-
+// Icons are shown exactly as `cat-icon` renders them in apps, so an icon that breaks on a dark
+// theme looks broken here too. Fix such icons in the icon package, not in this page.
 const icons = Object.entries(ci as Record<string, string>)
   .sort(([a], [b]) => collator.compare(a, b))
   .map(([name, svg]) => ({
     name,
-    svg: themed(svg),
+    svg,
     kinds: [
       name.endsWith("-outlined") ? "outlined" : "",
       name.endsWith("-filled") ? "filled" : "",
