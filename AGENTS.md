@@ -21,7 +21,7 @@ Before working:
 | Screenshot (visual regression) tests for `cat-*` components         | `catalyst-component-development`                                     |
 | Stencil decorators, lifecycle, JSX, or web-component implementation | `stenciljs-component-development`                                    |
 | PR or branch review                                                 | `catalyst-pr-review`                                                 |
-| Tokens, Angular, React, bug fixes, refactoring, or other work       | `catalyst-onboarding`, then relevant package README and nearby code  |
+| Tokens, Angular, React, bug fixes, refactoring, or other work       | `catalyst-onboarding`, then relevant package README and nearby code; `catalyst-docs` when tokens, utility classes or bindings change |
 | Docs site pages, examples, or docs build (`docs/`)                  | `catalyst-docs`                                                      |
 
 If no skill exactly matches, use the closest skill and state the adaptation. Never claim to have loaded a skill without reading it. Do not treat “load skills” or a concrete task description as permission to edit before plan approval.
