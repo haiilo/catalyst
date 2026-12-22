@@ -66,7 +66,8 @@ import { Component, Element, Event, EventEmitter, h, Host, Prop, State } from '@
  * One-sentence description of what this component is for.
  *
  * @part <part-name> - Description of each exposed CSS part.
- * @slot <slot-name> - Description of each named slot (omit if default slot only).
+ * @slot - Description of the default slot (if the component renders one).
+ * @slot <slot-name> - Description of each named slot.
  */
 @Component({
   tag: 'cat-<name>',
@@ -204,6 +205,9 @@ Before considering the work complete, verify every item:
 - [ ] Member order matches the skeleton (props before events, lifecycle before methods, render last)
 - [ ] Every public prop and event has a JSDoc comment
 - [ ] `@part` declarations in the component JSDoc match every `part="..."` in the render output
+- [ ] Every `<slot>` in the render output has an `@slot` tag, including the default slot. Stencil documents declared slots only, never the markup, and the JSDoc is the public API reference on the docs site
+- [ ] Docs page `docs/content/components/<name>.mdx` and examples in `docs/examples/<name>/` are added, updated or removed to match the change (not needed for internal components)
+- [ ] Docs build passes (`pnpm run build:docs`) when docs or public API changed
 - [ ] No hardcoded color, radius, or transition value in SCSS — all via tokens
 - [ ] `:host([hidden]) { display: none; }` present in SCSS
 - [ ] Three test files pass (`pnpm --filter @haiilo/catalyst test`)
