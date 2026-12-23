@@ -130,12 +130,13 @@ The `deploy` job of `.github/workflows/docs.yml`:
 
 1. uploads the built site to the Hosting preview channel `main`,
 2. runs `scripts/smoke-check.mjs` against that channel: it requests `/`,
-   `/skill.md`, `/llms.txt` and every page whose `.mdx` changed in the push, as
-   HTML and as Markdown, and fails on anything but HTTP 200,
+   `/skill.md`, `/llms.txt` and every page of the built site, as HTML and as
+   Markdown, and fails on anything but HTTP 200,
 3. copies the checked version to live, and checks live the same way.
 
 A failed check stops the job before step 3, so the live site keeps its previous
-version. Pull requests only build the site and check its links; they do not
+version. Only the newest run for `main` deploys: a run that a later push has
+overtaken, or an old run started again, skips the deploy. Pull requests only build the site and check its links; they do not
 deploy.
 
 The job logs in to Google Cloud without a stored key (Workload Identity
@@ -147,11 +148,14 @@ accepts logins from jobs in that environment.
 To undo a deploy, roll back to an earlier release in the Firebase console
 (Hosting, release history), then revert the change on `main`.
 
-To check a deployed site by hand:
+To check a deployed site by hand, against the pages of a local build:
 
 ```bash
-node docs/scripts/smoke-check.mjs https://catalyst-docs.web.app
+node docs/scripts/smoke-check.mjs https://catalyst-docs.web.app docs/dist
 ```
+
+The Firebase CLI is a dev dependency of this package, so its version comes from
+the lockfile: `pnpm --filter @haiilo/catalyst-docs exec firebase <command>`.
 
 Response headers are set in `firebase.json` under `hosting.headers`. Firebase
 Hosting ignores the `dist/_headers` file that Blume writes, so a header rule

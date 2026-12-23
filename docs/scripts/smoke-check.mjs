@@ -1,76 +1,101 @@
 // Requests pages of a deployed docs site and fails on anything but HTTP 200.
 //
-//   node scripts/smoke-check.mjs <site-url> [<base-commit> <head-commit>]
+//   node scripts/smoke-check.mjs <site-url> [<built-site-directory>]
 //
-// Always checks the entry points for people and agents. With two commits it
-// also checks every page whose source changed between them, as HTML and as
-// Markdown.
-import { execFileSync } from "node:child_process";
-import { dirname, resolve } from "node:path";
+// Always checks the entry points for people and agents. With the directory of
+// the built site (`dist`) it also checks every page in it, as HTML and as
+// Markdown, so the check does not depend on what changed since the last deploy.
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const CONTENT_DIR = "docs/content/";
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const PARALLEL_REQUESTS = 16;
+// Attempts per path when the request fails without a response.
+const ATTEMPTS = 3;
 
 export const ALWAYS_CHECKED = ["/", "/skill.md", "/llms.txt"];
 
 /**
- * Maps a changed source file to the paths it is served at. Returns an empty
- * list for files that are not pages: other file types, and the generated
- * folders, whose names start with an underscore.
+ * Maps a file of the built site to the path it is served at. Returns null for
+ * files that are not pages, and for the error page, which is served with 404.
  */
-export function pagePaths(file) {
-  if (!file.startsWith(CONTENT_DIR) || !file.endsWith(".mdx")) {
-    return [];
+export function sitePath(file) {
+  const segments = file.split("/");
+  const name = segments.pop();
+  if (name === "404.html" || name === "404.md") {
+    return null;
   }
-  const segments = file.slice(CONTENT_DIR.length, -".mdx".length).split("/");
-  if (segments.some((segment) => segment.startsWith("_"))) {
-    return [];
+  if (name.endsWith(".md")) {
+    return `/${file}`;
   }
-  if (segments.at(-1) === "index") {
-    segments.pop();
+  if (!name.endsWith(".html")) {
+    return null;
   }
-  const route = segments.join("/");
-  return route ? [`/${route}`, `/${route}.md`] : ["/", "/index.md"];
+  // The site is served with clean URLs: a page has no `.html`, and the index
+  // of a folder is the folder itself.
+  if (name !== "index.html") {
+    segments.push(name.slice(0, -".html".length));
+  }
+  return `/${segments.join("/")}`;
 }
 
-export function pathsToCheck(changedFiles) {
-  return [...new Set([...ALWAYS_CHECKED, ...changedFiles.flatMap(pagePaths)])];
+export function pathsToCheck(files) {
+  const pages = files.map(sitePath).filter((path) => path !== null);
+  return [...new Set([...ALWAYS_CHECKED, ...pages.sort()])];
 }
 
-function changedFiles(base, head) {
-  // Deleted pages are left out: they are expected to be gone.
-  const output = execFileSync(
-    "git",
-    ["diff", "--name-only", "--diff-filter=d", base, head, "--", CONTENT_DIR],
-    {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-    },
-  );
-  return output.split("\n").filter(Boolean);
+function builtFiles(directory) {
+  return readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) =>
+      `${entry.parentPath}/${entry.name}`
+        .slice(directory.length)
+        .replaceAll("\\", "/")
+        .replace(/^\/+/, ""),
+    );
 }
 
-async function main([siteUrl, base, head]) {
+/** Returns the HTTP status, or the error message if no response arrived. */
+async function requestStatus(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      // A redirect counts as a failure: the page must be served at this path.
+      const response = await fetch(url, { redirect: "manual" });
+      await response.body?.cancel();
+      return response.status;
+    } catch (error) {
+      if (attempt === ATTEMPTS) {
+        return error.cause?.code ?? error.message;
+      }
+    }
+  }
+}
+
+async function requestAll(origin, paths) {
+  const results = [];
+  const queue = [...paths];
+  const worker = async () => {
+    for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+      results.push({ path, status: await requestStatus(origin + path) });
+    }
+  };
+  await Promise.all(Array.from({ length: PARALLEL_REQUESTS }, worker));
+  return results;
+}
+
+async function main([siteUrl, directory]) {
   if (!siteUrl) {
     console.error(
-      "Usage: node scripts/smoke-check.mjs <site-url> [<base-commit> <head-commit>]",
+      "Usage: node scripts/smoke-check.mjs <site-url> [<built-site-directory>]",
     );
     return 2;
   }
   const origin = siteUrl.replace(/\/+$/, "");
-  const paths = pathsToCheck(base && head ? changedFiles(base, head) : []);
-  const results = await Promise.all(
-    paths.map(async (path) => {
-      // A redirect counts as a failure: the page must be served at this path.
-      const response = await fetch(origin + path, { redirect: "manual" });
-      return { path, status: response.status };
-    }),
-  );
-  for (const { path, status } of results) {
-    console.log(`${status === 200 ? "ok  " : "FAIL"} ${status} ${path}`);
-  }
+  const paths = pathsToCheck(directory ? builtFiles(directory) : []);
+  const results = await requestAll(origin, paths);
   const failed = results.filter(({ status }) => status !== 200);
+  for (const { path, status } of failed) {
+    console.error(`FAIL ${status} ${path}`);
+  }
   if (failed.length > 0) {
     console.error(
       `${failed.length} of ${results.length} paths did not return 200 on ${origin}`,

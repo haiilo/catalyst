@@ -96,39 +96,69 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      FIREBASE_TOOLS_VERSION: 16.0.1
+      # To see whether a newer run exists.
+      actions: read
     defaults:
       run:
         working-directory: docs
     steps:
+      # Runs do not always finish in the order of their pushes, and an old run
+      # can be started again by hand. Only the newest run for main may deploy,
+      # so that an older build never replaces a newer one.
+      - name: Check that this is the newest run
+        id: newest
+        # The repository is not checked out yet.
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/docs.yml/runs?branch=main&event=push&per_page=1" --jq '.workflow_runs[0].id')
+          if [ "$newest" = "$GITHUB_RUN_ID" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Not deployed: run $newest is newer and deploys main."
+          fi
       - name: Checkout
+        if: steps.newest.outputs.deploy == 'true'
         uses: actions/checkout@v4
-        with:
-          # The smoke check compares the pushed commits.
-          fetch-depth: 0
       - name: Setup node
+        if: steps.newest.outputs.deploy == 'true'
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
       - name: Setup pnpm
+        if: steps.newest.outputs.deploy == 'true'
         uses: pnpm/action-setup@v3
         with:
           run_install: false
+      # Installs the Firebase CLI in the version the lockfile pins, before the
+      # job has a login to Google Cloud.
+      - name: Install
+        if: steps.newest.outputs.deploy == 'true'
+        run: pnpm install --frozen-lockfile --filter @haiilo/catalyst-docs
       - name: Download site
+        if: steps.newest.outputs.deploy == 'true'
         uses: actions/download-artifact@v4
         with:
           name: docs-site
           path: docs/dist
       - name: Log in to Google Cloud
+        if: steps.newest.outputs.deploy == 'true'
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
       - name: Deploy to the staging channel
+        if: steps.newest.outputs.deploy == 'true'
         id: staging
         run: |
-          pnpm --silent dlx "firebase-tools@$FIREBASE_TOOLS_VERSION" hosting:channel:deploy main --expires 30d --json > "$RUNNER_TEMP/staging.json"
+          # With --json the CLI reports errors on stdout too, so print the file
+          # when the deploy fails or returns no URL.
+          pnpm exec firebase hosting:channel:deploy main --expires 30d --json > "$RUNNER_TEMP/staging.json" || {
+            cat "$RUNNER_TEMP/staging.json" >&2
+            exit 1
+          }
           url=$(jq -r '.result | to_entries[0].value.url // empty' "$RUNNER_TEMP/staging.json")
           if [ -z "$url" ]; then
             echo "The deploy did not return a URL:" >&2
@@ -137,17 +167,15 @@ jobs:
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Smoke check staging
+        if: steps.newest.outputs.deploy == 'true'
         env:
           SITE_URL: ${{ steps.staging.outputs.url }}
-          BASE: ${{ github.event.before }}
-          HEAD: ${{ github.sha }}
-        run: node scripts/smoke-check.mjs "$SITE_URL" "$BASE" "$HEAD"
+        run: node scripts/smoke-check.mjs "$SITE_URL" dist
       - name: Promote staging to live
+        if: steps.newest.outputs.deploy == 'true'
         run: |
           site=$(jq -r '.projects.default' .firebaserc)
-          pnpm --silent dlx "firebase-tools@$FIREBASE_TOOLS_VERSION" hosting:clone "$site:main" "$site:live"
+          pnpm exec firebase hosting:clone "$site:main" "$site:live"
       - name: Smoke check live
-        env:
-          BASE: ${{ github.event.before }}
-          HEAD: ${{ github.sha }}
-        run: node scripts/smoke-check.mjs https://catalyst-docs.web.app "$BASE" "$HEAD"
+        if: steps.newest.outputs.deploy == 'true'
+        run: node scripts/smoke-check.mjs https://catalyst-docs.web.app dist

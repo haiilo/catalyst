@@ -1,36 +1,33 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ALWAYS_CHECKED, pagePaths, pathsToCheck } from "./smoke-check.mjs";
+import { ALWAYS_CHECKED, pathsToCheck, sitePath } from "./smoke-check.mjs";
 
-test("maps a page to its HTML and Markdown path", () => {
-  assert.deepEqual(pagePaths("docs/content/components/alert.mdx"), [
-    "/components/alert",
-    "/components/alert.md",
-  ]);
+test("maps the index of a folder to the folder", () => {
+  assert.equal(sitePath("components/alert/index.html"), "/components/alert");
+  assert.equal(sitePath("index.html"), "/");
 });
 
-test("maps a section index to the section path", () => {
-  assert.deepEqual(pagePaths("docs/content/components/index.mdx"), [
-    "/components",
-    "/components.md",
-  ]);
+test("maps a page without a folder to its clean URL", () => {
+  assert.equal(sitePath("icons.html"), "/icons");
 });
 
-test("maps the home page to the root", () => {
-  assert.deepEqual(pagePaths("docs/content/index.mdx"), ["/", "/index.md"]);
+test("maps a Markdown file to itself", () => {
+  assert.equal(sitePath("components/alert.md"), "/components/alert.md");
+  assert.equal(sitePath("index.md"), "/index.md");
 });
 
-test("ignores files that are not pages", () => {
-  assert.deepEqual(pagePaths("docs/content/components/meta.ts"), []);
-  assert.deepEqual(pagePaths("docs/content/_api/cat-alert.mdx"), []);
-  assert.deepEqual(pagePaths("docs/examples/alert/01-example.astro"), []);
-  assert.deepEqual(pagePaths("core/src/components/cat-alert/readme.mdx"), []);
+test("ignores the error page and files that are not pages", () => {
+  assert.equal(sitePath("404.html"), null);
+  assert.equal(sitePath("404.md"), null);
+  assert.equal(sitePath("components/alert.mdx"), null);
+  assert.equal(sitePath("_astro/app.js"), null);
+  assert.equal(sitePath("llms.txt"), null);
 });
 
 test("always checks the entry points, without duplicates", () => {
   assert.deepEqual(pathsToCheck([]), ALWAYS_CHECKED);
   assert.deepEqual(
-    pathsToCheck(["docs/content/index.mdx", "docs/content/agents.mdx"]),
-    [...ALWAYS_CHECKED, "/index.md", "/agents", "/agents.md"],
+    pathsToCheck(["skill.md", "index.html", "agents/index.html", "logo.svg"]),
+    [...ALWAYS_CHECKED, "/agents"],
   );
 });
