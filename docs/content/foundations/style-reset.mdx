@@ -1,0 +1,34 @@
+---
+title: "Style reset"
+description: "The small CSS reset Catalyst applies before your own styles. It is based on sanitize.css and gives consistent defaults across browsers."
+---
+
+## Sanitize.css
+
+Catalyst uses sanitize.css  to provide the baseline of CSS and provide consistent, cross-browser default styling of HTML elements alongside useful defaults. It is developed alongside normalize.css, which means every normalization is included, and every normalization and opinion are clearly marked and documented.
+
+:::note
+**sanitize.css** wraps styles in zero-specificity selectors using `:where()`.
+:::
+
+## What does it do?
+
+- Normalizes styles for a wide range of elements.
+- Corrects bugs and common browser inconsistencies.
+- Provides common, useful defaults.
+- Explains what code does using detailed comments.
+
+## Browser support
+
+- Chrome (last 2)
+- Edge (last 2)
+- Firefox (last 2)
+- Firefox ESR
+- Opera (last 2)
+- Safari (last 2)
+- iOS Safari (last 2)
+- Internet Explorer 9+
+
+## Differences
+
+normalize.css and sanitize.css correct browser bugs while carefully testing and documenting changes. normalize.css styles adhere to css specifications. sanitize.css styles adhere to common developer expectations and preferences. reset.css unstyles all elements. Both sanitize.css and normalize.css are maintained in sync.

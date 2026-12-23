@@ -13,6 +13,10 @@ export type DropdownPlacement = Placement;
 /**
  * A dropdown component to display a list of actions in a dropdown menu or to
  * show additional content on demand.
+ *
+ * @slot anchor - The element the dropdown is positioned against. Defaults to the trigger element.
+ * @slot trigger - The element that opens and closes the dropdown. Mark an element with `data-trigger` to choose a specific focusable trigger.
+ * @slot content - The content displayed inside the dropdown.
  */
 @Component({
   tag: 'cat-dropdown',

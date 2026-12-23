@@ -4,6 +4,7 @@ packages:
   - "angular/projects/catalyst-formly"
   - "angular/dist/*"
   - "core"
+  - "docs"
   - "react"
   - "react-demo"
   - "tokens"

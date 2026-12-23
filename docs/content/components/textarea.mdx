@@ -1,0 +1,40 @@
+---
+title: "Textarea"
+description: "Textarea specifies a control that allows user to write text over multiple rows. Used when the expected user input is long."
+---
+
+## Usage
+
+<Component path="textarea/01-example" />
+
+A simple textarea can be rendered using this component. The component is a block element by default and will automatically adjust it's height when the user adds input. You can adjust the `rows` to take control over the initial height of the textarea.
+
+## Examples
+
+### Labels & Hints
+
+Use the `label` and `hint` properties, to add a form label or to add additional information underneath the textarea. The label will automatically append an *Optional* indicator if the textarea is not marked as `required`.
+
+To place rich content in these sections, use the *slotted* variant  as seen in the example below.
+
+<Component path="textarea/02-labels-hints" />
+
+### Counter
+
+Textarea can have a symbols counter on the top right side. Pass `max-length` property or add `counter` slot in order to display it.
+
+<Component path="textarea/03-counter" />
+
+<Component path="textarea/04-counter-custom-counter" />
+
+## API
+
+<include>/_api/cat-textarea.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Textarea components uses a basic HTML `<textarea>` element behind the scenes and offers similar functionality and API for its users.
+- `label` property is always required for an accessible textarea control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.

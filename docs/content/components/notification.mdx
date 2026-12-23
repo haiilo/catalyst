@@ -1,0 +1,73 @@
+---
+title: "Notification"
+description: "Notifications inform users about important news and optionally encourage them to take an action related to a recent update or an opportunity."
+---
+
+## Usage
+
+<Component path="notification/01-show-notifications" />
+
+Notifications are triggered calling the `show` method on the `catNotificationService`. They can be configured using a configuration object, that is passed as an optional parameter. Notifications are composed of a `message` and an optional `icon`. They may also contain an optional `action` button.
+
+```ts
+import { catNotificationService } from '@haiilo/catalyst';
+
+catNotificationService.show('Lorem ipsum dolor sit amet, consetetur sadipscing elitr.', {
+  icon: 'sparkle-filled',
+  closeButton: true,
+  placement: 'bottom-left',
+  mode: 'dark',
+});
+```
+
+## Examples
+
+### Placement
+
+Use the placement config option to adjust the placement of the notification. Available options are `top` and `bottom` in combination with one of the suffixes `-left` , `-center` or `-right` .
+
+<Component path="notification/02-placement-show-notifications" />
+
+### Light mode
+
+In 99.9% of all cases you should use the default dark themed notification component to ensure a high contrast against the background.
+
+Notifications support a light mode (default is `dark`) that can be enabled by setting `mode: 'light'`. The light mode was implemented to complement the dark mode but is rarely used.
+
+<Component path="notification/03-light-mode-show-notifications" />
+
+## API
+
+### show
+
+`catNotificationService.show(content, options?)` shows a notification. `content` is a string or a DOM node. Strings are escaped unless `escapeMarkup` is `false`. The method returns a function that closes the notification and accepts an optional result, which is passed to `onDismiss`.
+
+### Options
+
+<TypeTable
+  type={{
+    mode: { type: "'dark' | 'light'", default: "'dark'", description: "The appearance of the notification." },
+    icon: { type: "string", description: "The name of an icon to show in the notification." },
+    placement: {
+      type: "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      default: "'bottom-left'",
+      description: "Where the notification appears on screen.",
+    },
+    autoClose: { type: "boolean", default: "true", description: "Closes the notification automatically after the duration." },
+    closeButton: { type: "boolean", default: "false", description: "Shows a button to close the notification." },
+    duration: {
+      type: "number",
+      default: "3000",
+      description: "The time in milliseconds the notification stays on screen. Hovering the notification or moving focus into it pauses the timer.",
+    },
+    action: { type: "string", description: "The label of an optional action button." },
+    escapeMarkup: { type: "boolean", default: "true", description: "Escapes and sanitises HTML in string content." },
+    onAction: { type: "(toast) => void", description: "Called when the action button is clicked. Receives a reference to the notification." },
+    onClick: { type: "(toast) => void", description: "Called when the notification is clicked. Receives a reference to the notification." },
+    onDismiss: { type: "(toast, result?) => void", description: "Called when the notification is dismissed. Receives a reference to the notification and the optional result." },
+  }}
+/>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines.

@@ -1,0 +1,196 @@
+---
+title: "Dialog"
+description: "Dialogs show content that temporarily blocks the main view. Use them sparingly and only when necessary. In Catalyst they open through the Angular service."
+---
+
+:::note
+Dialogs are not part of **Catalyst Core**. They are provided by **Catalyst Angular** (`@haiilo/catalyst-angular`) as the `CatDialogService` and the `cat-dialog` building blocks. Because they need an Angular application, the examples on this page are code only and have no live preview.
+:::
+
+## Usage
+
+A dialog is a regular Angular component that is opened through the `CatDialogService`. Build its content from `cat-dialog`, an optional `cat-dialog-header` and optional `cat-dialog-actions`. These components are declared in the `CatalystModule`, so import it into your dialog component. `CatalystModule.forRoot()` still has to be imported once in your application, as described in [Angular](/frameworks/angular).
+
+```ts
+import { Component, inject } from "@angular/core";
+import { DialogRef } from "@angular/cdk/dialog";
+import { CatalystModule } from "@haiilo/catalyst-angular";
+
+@Component({
+  selector: "app-confirm-dialog",
+  imports: [CatalystModule],
+  template: `
+    <cat-dialog>
+      <cat-dialog-header headline="Delete article" subline="This cannot be undone."></cat-dialog-header>
+      <p>Are you sure you want to delete this article?</p>
+      <cat-dialog-actions>
+        <cat-button (catClick)="dialogRef.close(false)">Cancel</cat-button>
+        <cat-button variant="filled" color="danger" (catClick)="dialogRef.close(true)">Delete</cat-button>
+      </cat-dialog-actions>
+    </cat-dialog>
+  `,
+})
+export class ConfirmDialogComponent {
+  protected readonly dialogRef = inject(DialogRef<boolean>);
+}
+```
+
+Open the dialog with `open()`. It returns an observable that emits the value the dialog was closed with, or `undefined` if it was dismissed.
+
+```ts
+import { CatDialogService } from "@haiilo/catalyst-angular";
+
+export class ArticleComponent {
+  private readonly dialog = inject(CatDialogService);
+
+  remove() {
+    this.dialog.open<boolean>(ConfirmDialogComponent).subscribe((confirmed) => {
+      if (confirmed) {
+        // delete the article
+      }
+    });
+  }
+}
+```
+
+Use `openWithRef()` instead if you need the `DialogRef` itself, for example to close the dialog from outside. `closeAll()` closes every open dialog.
+
+## Examples
+
+### Passing data
+
+Pass input with the `data` option and read it in the dialog component through the `DIALOG_DATA` token of the Angular CDK.
+
+```ts
+this.dialog.open<boolean, { title: string }>(ConfirmDialogComponent, {
+  data: { title: "Release notes" },
+});
+```
+
+```ts
+import { DIALOG_DATA } from "@angular/cdk/dialog";
+
+export class ConfirmDialogComponent {
+  protected readonly data = inject<{ title: string }>(DIALOG_DATA);
+}
+```
+
+### Header
+
+`cat-dialog-header` renders a `headline` and an optional `subline` and a close button. Set `closable` to `false` to remove the close button, for example when the user has to make a choice. The `close` event fires when the button is clicked, and the `cat-dialog` closes the dialog for you.
+
+### Actions
+
+Place buttons in `cat-dialog-actions`. They are aligned to the end by default. Use the `align` attribute with `start`, `center`, `end` or `space-between` to change that.
+
+### Sizes
+
+The width of a dialog is `600px` by default. Pass a CSS width, or the name of a size, with the `width` option.
+
+```ts
+this.dialog.open(ConfirmDialogComponent, { width: "480px" });
+```
+
+To use named sizes across your application, provide `CAT_DIALOG_SIZE_TOKEN`. The key `default` is used when no width is given.
+
+```ts
+providers: [
+  {
+    provide: CAT_DIALOG_SIZE_TOKEN,
+    useValue: { small: "400px", large: "800px", default: "500px" },
+  },
+],
+```
+
+```ts
+this.dialog.open(ConfirmDialogComponent, { width: "large" });
+```
+
+### Scrolling
+
+The content of a `cat-dialog` scrolls when it is taller than the viewport. Set `noScroll` if your component handles overflow itself. Listen to `scrolledBottom` to react when the user has reached the end of the content, for example to enable a button after reading the terms.
+
+## API
+
+### CatDialogService
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `open(component, config?)` | `Observable<R \| undefined>` | Opens a modal dialog with the given component and emits the result when it closes. |
+| `openWithRef(component, config?)` | `DialogRef<R>` | Opens a modal dialog and returns a reference to it. |
+| `closeAll()` | `void` | Closes all open dialogs. |
+
+### CatDialogConfig
+
+<TypeTable
+  type={{
+    data: { type: "D", description: "Data made available to the dialog component through the DIALOG_DATA token." },
+    width: {
+      type: "string",
+      description: "A CSS width, or a key of CAT_DIALOG_SIZE_TOKEN.",
+      default: "'600px'",
+    },
+    height: { type: "string", description: "A CSS height." },
+    disableClose: { type: "boolean", description: "Prevents the dialog from closing through the escape key or a click on the backdrop." },
+    role: { type: "'dialog' | 'alertdialog'", description: "The ARIA role of the dialog." },
+    panelClass: { type: "string | string[]", description: "Additional CSS classes for the dialog panel." },
+    restoreFocus: { type: "boolean | string | HTMLElement", description: "Where focus returns to after the dialog is closed." },
+  }}
+/>
+
+### cat-dialog
+
+<TypeTable
+  type={{
+    noScroll: { type: "boolean", default: "false", description: "Disables the scrolling of the dialog content. The component is then responsible for not overflowing the viewport." },
+    noOverscroll: { type: "boolean", description: "Disables the overscroll behavior." },
+    noScrolledInit: { type: "boolean", description: "Does not fire an initial scroll event after the content is initialized." },
+    scrolledBuffer: { type: "number", default: "0", description: "A buffer used to calculate the scroll distance of the content." },
+  }}
+/>
+
+| Event | Description |
+| --- | --- |
+| `scrolledBottom` | Emitted when the content is scrolled to the bottom. |
+
+### cat-dialog-header
+
+<TypeTable
+  type={{
+    headline: { type: "string", description: "The title of the dialog." },
+    subline: { type: "string", description: "The subtitle of the dialog." },
+    closable: { type: "boolean", default: "true", description: "Whether the dialog can be closed with a close button." },
+  }}
+/>
+
+| Event | Description |
+| --- | --- |
+| `close` | Emitted when the close button is clicked. |
+
+### cat-dialog-actions
+
+<TypeTable
+  type={{
+    align: {
+      type: "'start' | 'center' | 'end' | 'space-between'",
+      default: "'end'",
+      description: "The horizontal alignment of the action buttons.",
+    },
+  }}
+/>
+
+## Accessibility
+
+Dialogs are built on the Angular CDK dialog. Check the Angular CDK documentation for the details of its focus handling.
+
+- The close button of `cat-dialog-header` has an accessible label that comes from the `dialog.close` translation.
+- Set `role` to `alertdialog` for dialogs that interrupt the user with an urgent message.
+- Use `restoreFocus` to make sure focus returns to a sensible element after the dialog closes.
+- Do not set `disableClose` unless the dialog offers another way to leave it.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` / `Shift` + `Tab` | Moves focus inside the dialog. Focus stays in the dialog while it is open. |
+| `Escape` | Closes the dialog, unless `disableClose` is set. |

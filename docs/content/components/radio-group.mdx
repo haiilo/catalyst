@@ -1,0 +1,39 @@
+---
+title: "Radio Group"
+description: "Radio groups bring related radio buttons together, so only one option can be selected at a time. Use a radio group to control a set of radios as one unit."
+---
+
+## Usage
+
+<Component path="radio-group/01-selected-value-none" />
+
+By placing related radio buttons within a radio group, you can ensure that only one option can be selected at a time within the group
+
+Radio buttons within a radio group inherit certain properties from the group itself: `disabled`, `name` and `label-left`
+
+## Examples
+
+### Placement
+
+Use the `label-left` property to place the label on the other side of the radio button
+
+<Component path="radio-group/04-placement" />
+
+## API
+
+<include>/_api/cat-radio-group.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Each radio group will have `role` property set to "radiogroup"
+- `a11y-label` property adds an accessible label for the radio group that it is only shown in assistive technologies, like screen readers
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Moves focus into the group on the selected radio button, or on the first one if none is selected, and out of the group again. |
+| `ArrowDown` / `ArrowRight` | Selects the next enabled radio button and moves focus to it, and wraps around. |
+| `ArrowUp` / `ArrowLeft` | Selects the previous enabled radio button and moves focus to it, and wraps around. |

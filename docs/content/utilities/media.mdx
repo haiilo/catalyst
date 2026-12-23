@@ -1,0 +1,64 @@
+---
+title: "Media"
+description: "SCSS mixins that wrap styles in media queries for breakpoints, print, and hover or pointer input. They are mixins, not CSS classes."
+---
+
+These are SCSS mixins, not CSS classes. Load the `mixins` module with `@use`,
+next to the `variables` module described under [Theming](/foundations/theming).
+
+## Breakpoints
+
+`from` and `until` wrap content in a media query for a breakpoint. Both accept
+an optional media type, which defaults to `screen`. The breakpoints are `xs`
+(540px), `s` (768px), `m` (992px), `l` (1200px) and `xl` (1400px).
+
+```scss
+.sidebar {
+  display: none;
+
+  @include from(m) {
+    display: block;
+  }
+}
+
+.menu-button {
+  @include until(m) {
+    display: none;
+  }
+}
+```
+
+`from(m)` matches screens of 992px and wider. `until(m)` matches screens
+narrower than 992px.
+
+## Print
+
+`print` creates styles for printed pages and for print preview.
+
+```scss
+.toolbar {
+  @include print {
+    display: none;
+  }
+}
+```
+
+## Interaction
+
+`hover` tests whether the primary input can hover over elements, and `pointer`
+tests whether a pointing device is present and how accurate it is. Both take an
+optional value, `hover` for `hover` and `fine` for `pointer`.
+
+```scss
+.row-actions {
+  @include hover {
+    opacity: 0;
+  }
+}
+
+.target {
+  @include pointer(coarse) {
+    min-height: 3rem;
+  }
+}
+```

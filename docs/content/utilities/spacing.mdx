@@ -1,0 +1,34 @@
+---
+title: "Spacing"
+description: "Shorthand margin and padding classes built from the spacing scale, for all sides of an element or only some of them."
+---
+
+Assign `margin` or `padding` to all sides of an element or to a subset of them.
+Every class sets its property with `!important`.
+
+## Notation
+
+Classes are named `.cat-{property}{side}-{size}`. Leave out *side* to set all
+four sides, as in `.cat-p-m`.
+
+| Part | Values |
+| --- | --- |
+| *property* | `m` for `margin`, `p` for `padding` |
+| *side* | `t` top, `b` bottom, `l` left, `r` right, `h` left and right, `v` top and bottom |
+| *size* | `0`, `xs`, `s`, `m`, `l`, `xl`, plus `auto` for margins |
+
+| Size | Value |
+| --- | --- |
+| `xs` | `0.25rem` |
+| `s` | `0.5rem` |
+| `m` | `1rem` |
+| `l` | `1.5rem` |
+| `xl` | `2rem` |
+
+## Margins
+
+<Component path="spacing/01-margins" />
+
+## Paddings
+
+<Component path="spacing/06-paddings" />
