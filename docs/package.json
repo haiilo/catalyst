@@ -13,7 +13,7 @@
     "preview": "blume preview",
     "doctor": "blume doctor",
     "validate": "blume validate",
-    "test": "node --test scripts/"
+    "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
     "@haiilo/catalyst": "workspace:*",
