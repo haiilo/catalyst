@@ -102,5 +102,9 @@ describe('cat-notification', () => {
 // Toasts slide in. Wait until all of them are attached and laid out.
 async function expectToasts(count: number): Promise<void> {
   await expect.poll(() => toasts().filter(toast => toast.classList.contains('on')).length).toBe(count);
+  // A toast has the `on` class from the start. It then fades in, and earlier toasts slide to make room for it.
+  // These transitions start with the next frame.
   await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+  await Promise.allSettled(toasts().flatMap(toast => toast.getAnimations().map(animation => animation.finished)));
+  expect(toasts().flatMap(toast => toast.getAnimations())).toHaveLength(0);
 }
