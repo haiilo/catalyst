@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - beta
+      - feature/COYOFOUR-27022
     paths:
       - "docs/**"
       - "core/**"
@@ -67,7 +68,7 @@ jobs:
       - name: Test scripts
         run: pnpm --filter @haiilo/catalyst-docs run test
       - name: Upload site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/COYOFOUR-27022')
         uses: actions/upload-artifact@v4
         with:
           name: docs-site
@@ -83,7 +84,7 @@ jobs:
   newest:
     name: Check that this is the newest run
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/COYOFOUR-27022')
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -96,7 +97,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/docs.yml/runs?branch=main&event=push&per_page=1" --jq '.workflow_runs[0].id')
-          if [ "$newest" = "$GITHUB_RUN_ID" ]; then
+          if [ "$newest" = "$GITHUB_RUN_ID" ] || [ "$GITHUB_REF_NAME" != main ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=false" >> "$GITHUB_OUTPUT"
