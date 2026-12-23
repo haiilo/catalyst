@@ -11,6 +11,7 @@ let nextUniqueId = 0;
 /**
  * An inline date picker component to select a date.
  *
+ * @slot label - The slotted label. If both the label property and the label slot are present, only the label slot will be displayed.
  * @part label - The native label element.
  */
 @Component({

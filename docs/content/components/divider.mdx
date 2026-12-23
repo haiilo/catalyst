@@ -1,0 +1,35 @@
+---
+title: "Divider"
+description: "Dividers mark thematic breaks between paragraph-level elements. They use the native hr element and can hold content in the middle with utility classes."
+---
+
+## Usage
+
+<Component path="divider/01-example" />
+
+Visually, dividers look like horizontal rules or lines. They are based on the native `hr` HTML element with additional styles applied. The same visual style can be applied to other elements using the `.cat-hr` helper class.
+
+## Variants
+
+### With content
+
+Add content in the middle of a divider by placing it between two dividers. Use `.cat-hr` with `.cat-flex-1` on both sides so they fill the remaining space, and align the content with `.cat-flex` and `.cat-items-center`.
+
+<Component path="divider/02-with-content" />
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Divider represents a thematic break and has a semantic meaning for assistive technology.
+- Divider should never be used for presentational purposes because of the above reason.
+
+### When to use
+
+- To represent thematic breaks between paragraph-level elements.
+- When you need to divide sections of content from each other.
+
+### When not to use
+
+- For presentational purposes.
+- Between card components.

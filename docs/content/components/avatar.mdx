@@ -1,0 +1,55 @@
+---
+title: "Avatar"
+description: "Avatar is used for showing a thumbnail representation of a user or entity. User name initials are displayed when no image is available."
+---
+
+## Usage
+
+<Component path="avatar/01-example" />
+
+A simple user avatar comes as a square image. But there are multiple customisation options available (see below).
+
+## Examples
+
+### Sizing
+
+Avatar size is controlled by the `size`  attribute with valid values ranging from `xs`  to `xl` and `m` being the default value. The size will not only affect the dimensions of the button, but also the size of its content such as text or icons.
+
+<Component path="avatar/03-sizing" />
+
+### Variations
+
+Avatars come in various different variations. Make sure to always set a `label` to not run into accessibility issues. If you want to customise the auto-generated initials, just use the `initials` property.
+
+If you provide an `icon`, initials will not be shown. Both icons and initials show if no image `src` is provided or if the image fails to load.
+
+Turn the avatar into a round one by using the `round` property.
+
+<Component path="avatar/08-variations" />
+
+### Linking
+
+You can easily turn an avatar into a link by providing a URL via the `url` property. Additionally, set the `urlTarget` property to `_blank` in order to open the link in a new tab.
+
+<Component path="avatar/12-linking" />
+
+### Customisation
+
+To allow a more fine grained customisation, the avatar component exposes a set of CSS properties to further adjust the look:
+
+- `--cat-avatar-bg`: The background color of the avatar.
+- `--cat-avatar-fill`: The text color of the avatar.
+- `--cat-avatar-size`: The size of the avatar.
+- `--cat-avatar-font-size`: The font size of the avatar.
+
+<Component path="avatar/14-customisation" />
+
+## API
+
+<include>/_api/cat-avatar.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- `label` property is always required for accessible avatar.

@@ -3,3 +3,19 @@ node_modules
 
 # e2e screenshots are for error reporting only and not part of the source code
 **/__screenshots__/**/*.e2e.tsx/**
+
+# documentation site build output and generated assets
+docs/dist
+docs/.blume
+docs/.blume-verify
+docs/public/catalyst
+docs/content/_api
+docs/content/_tokens
+docs/content/_icons
+
+# Firebase CLI local deploy cache
+docs/.firebase/
+
+# local env files for the docs build (e.g. GITHUB_TOKEN for the changelog)
+docs/.env
+docs/.env*.local

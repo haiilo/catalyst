@@ -1,0 +1,24 @@
+---
+title: "Visibility"
+description: "Visually hide elements while keeping them available to assistive technologies, for example skip links that show when they receive keyboard focus."
+---
+
+| Class | Behavior |
+| --- | --- |
+| `.cat-visually-hidden` | Hidden visually, still read by screen readers |
+| `.cat-visually-hidden-focusable` | Hidden until the element, or a focusable child of it, receives focus |
+| `.cat-visually-hidden-hoverable` | Hidden until the element's direct parent is hovered |
+
+Use `.cat-visually-hidden-focusable` for skip links so keyboard users can jump
+past repeated navigation. On a container it reveals the whole container as soon
+as any child is focused, thanks to `:focus-within`.
+
+<Component path="visibility/01-example" />
+
+## Mixins
+
+All three utilities are also available as SCSS mixins: `cat-visually-hidden`,
+`cat-visually-hidden-focusable` and `cat-visually-hidden-hoverable`. Use the
+hoverable mixin to target a parent other than the direct one, or combine it
+with the `hover` media mixin so content is only hidden on devices that can
+hover.

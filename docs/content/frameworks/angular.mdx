@@ -1,0 +1,99 @@
+---
+title: Angular
+description: "Use Catalyst in Angular with the @haiilo/catalyst-angular package: CatalystModule, ngModel and reactive form support, and the dialog service."
+---
+
+Catalyst ships an Angular library, `@haiilo/catalyst-angular`, that wraps the
+web components as Angular components with `ngModel`/reactive-form support.
+
+## Install
+
+```bash
+npm install @haiilo/catalyst-angular @haiilo/catalyst @haiilo/catalyst-tokens @haiilo/catalyst-icons
+```
+
+## Register the module
+
+Import `CatalystModule.forRoot()` once, in your application module. It registers
+the custom elements, wires the value accessors and provides the dialog service.
+
+```ts
+import { NgModule } from "@angular/core";
+import { CatalystModule } from "@haiilo/catalyst-angular";
+
+@NgModule({
+  imports: [CatalystModule.forRoot()],
+})
+export class AppModule {}
+```
+
+## Add the global styles
+
+Add the design tokens, fonts and reset to your global stylesheet. Point
+`$cat-font-path` at the fonts inside the installed package:
+
+```scss
+// styles.scss
+$cat-font-path: "~@haiilo/catalyst/dist/catalyst/assets/fonts";
+@import "@haiilo/catalyst/dist/catalyst/scss/index";
+```
+
+## Use a component
+
+Once the module is imported the components are available in every template.
+
+```html
+<cat-button color="primary" (catClick)="save()">Save</cat-button>
+
+<cat-input label="Name" [(ngModel)]="name" />
+```
+
+Form components implement `ControlValueAccessor`, so `[(ngModel)]` and
+`formControlName` work as they do with native inputs.
+
+## Dialogs
+
+The core package does not ship a dialog element; the Angular package does the
+work instead. Inject `CatDialogService` and open a component:
+
+```ts
+import { CatDialogService } from "@haiilo/catalyst-angular";
+
+constructor(private dialog: CatDialogService) {}
+
+open() {
+  this.dialog.open(MyDialogComponent, {
+    width: "medium",
+    data: { id: 42 },
+  });
+}
+```
+
+Pass a CSS width, or the name of a size, as `width`. Named sizes come from
+`CAT_DIALOG_SIZE_TOKEN`, so you can define them application-wide:
+
+```ts
+providers: [
+  {
+    provide: CAT_DIALOG_SIZE_TOKEN,
+    useValue: { small: "400px", medium: "600px", large: "800px", default: "500px" },
+  },
+],
+```
+
+See the [Dialog component page](/components/dialog) for the full picture.
+
+## Formly
+
+If your forms are built with [Formly](https://formly.dev), add
+`@haiilo/catalyst-formly`. It ships field types for every Catalyst form
+component:
+
+```ts
+import { CatalystFormlyModule } from "@haiilo/catalyst-formly";
+
+@NgModule({
+  imports: [FormlyModule.forRoot(), CatalystFormlyModule],
+})
+export class AppModule {}
+```
