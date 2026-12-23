@@ -7,11 +7,15 @@
 // Markdown, so the check does not depend on what changed since the last deploy.
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const PARALLEL_REQUESTS = 16;
 // Attempts per path when the request fails without a response.
 const ATTEMPTS = 3;
+// How often and how long to wait for paths that did not return 200.
+const RETRY_ROUNDS = 9;
+const RETRY_DELAY_SECONDS = 10;
 
 export const ALWAYS_CHECKED = ["/", "/skill.md", "/llms.txt"];
 
@@ -83,6 +87,11 @@ async function requestAll(origin, paths) {
   return results;
 }
 
+async function failedPaths(origin, paths) {
+  const results = await requestAll(origin, paths);
+  return results.filter(({ status }) => status !== 200);
+}
+
 async function main([siteUrl, directory]) {
   if (!siteUrl) {
     console.error(
@@ -92,18 +101,29 @@ async function main([siteUrl, directory]) {
   }
   const origin = siteUrl.replace(/\/+$/, "");
   const paths = pathsToCheck(directory ? builtFiles(directory) : []);
-  const results = await requestAll(origin, paths);
-  const failed = results.filter(({ status }) => status !== 200);
+  // A fresh deploy takes a moment to reach every server: right after it, some
+  // paths still answer 404. Paths that fail are requested again for a while.
+  let failed = await failedPaths(origin, paths);
+  for (let round = 1; failed.length > 0 && round <= RETRY_ROUNDS; round++) {
+    console.log(
+      `${failed.length} of ${paths.length} paths did not return 200, trying them again in ${RETRY_DELAY_SECONDS} s (${round}/${RETRY_ROUNDS})`,
+    );
+    await setTimeout(RETRY_DELAY_SECONDS * 1000);
+    failed = await failedPaths(
+      origin,
+      failed.map(({ path }) => path),
+    );
+  }
   for (const { path, status } of failed) {
     console.error(`FAIL ${status} ${path}`);
   }
   if (failed.length > 0) {
     console.error(
-      `${failed.length} of ${results.length} paths did not return 200 on ${origin}`,
+      `${failed.length} of ${paths.length} paths did not return 200 on ${origin}`,
     );
     return 1;
   }
-  console.log(`All ${results.length} paths returned 200 on ${origin}`);
+  console.log(`All ${paths.length} paths returned 200 on ${origin}`);
   return 0;
 }
 
