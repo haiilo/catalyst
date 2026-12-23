@@ -6,6 +6,7 @@
 // the built site (`dist`) it also checks every page in it, as HTML and as
 // Markdown, so the check does not depend on what changed since the last deploy.
 import { readdirSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PARALLEL_REQUESTS = 16;
@@ -43,14 +44,14 @@ export function pathsToCheck(files) {
   return [...new Set([...ALWAYS_CHECKED, ...pages.sort()])];
 }
 
-function builtFiles(directory) {
+/** Lists the files of a directory, relative to it and with forward slashes. */
+export function builtFiles(directory) {
   return readdirSync(directory, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) =>
-      `${entry.parentPath}/${entry.name}`
-        .slice(directory.length)
-        .replaceAll("\\", "/")
-        .replace(/^\/+/, ""),
+      relative(directory, join(entry.parentPath, entry.name))
+        .split(sep)
+        .join("/"),
     );
 }
 
