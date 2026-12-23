@@ -287,6 +287,36 @@ describe('cat-select screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
+  it('renders several checked options in multiple select', async () => {
+    const { root, select } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha', 'gamma'] });
+    await openSelect(select);
+
+    const checkboxes = [...select.shadowRoot!.querySelectorAll<HTMLCatCheckboxElement>('.select-option cat-checkbox')];
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, false, true]);
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('renders keyboard-active option in multiple select', async () => {
+    const { root, select } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha'] });
+    await openSelect(select);
+    await select.doFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await waitForStable(select);
+
+    expect(select.shadowRoot!.querySelector('.select-option-active')).not.toBeNull();
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('renders hover state in multiple select', async () => {
+    const { root, select } = await renderSelect({ label: 'Teams', multiple: true, placeholder: 'Choose teams' });
+    await openSelect(select);
+    const option = select.shadowRoot!.querySelector('li.select-option')!;
+    await userEvent.hover(option);
+
+    expect(option.matches(':hover')).toBe(true);
+    await expect(root).toMatchScreenshot();
+  });
+
   it('renders option descriptions and avatars', async () => {
     const { root, select } = await renderSelect({ label: 'Team' }, [
       { id: 'design', label: 'Design', description: 'Creates product experiences', avatar: { initials: 'DS' } },
@@ -297,46 +327,23 @@ describe('cat-select screenshot', () => {
     await expect(root).toMatchScreenshot();
   });
 
-  it('renders initial option skeletons while retrieval is pending', async () => {
-    const pendingRetrieve = new Subject<{
-      content: { id: string; label: string }[];
-      last: boolean;
-      totalElements: number;
-    }>();
-    const { root } = await render(
-      <div style={{ padding: '10px', display: 'inline-block', width: '280px', minHeight: '380px' }}>
-        <cat-select label="Team" style={{ width: '100%' }}></cat-select>
-      </div>
-    );
-    const select = root.querySelector<HTMLCatSelectElement>('cat-select')!;
-    await select.connect({
-      ...objectArrayConnector(OPTIONS),
-      retrieve: () => pendingRetrieve.asObservable()
-    });
-    await openSelect(select);
-    const skeletons = select.shadowRoot!.querySelectorAll('cat-skeleton');
-    expect(skeletons).toHaveLength(8);
-    for (const skeleton of skeletons) {
-      await waitForStable(skeleton);
-      const line = skeleton.shadowRoot?.querySelector<HTMLElement>('.skeleton');
-      if (!line) throw new Error('Expected skeleton line');
-      // Freeze random line widths and sheen animation for repeatable snapshots.
-      line.style.animation = 'none';
-      line.style.backgroundPosition = '50% 50%';
-      line.style.setProperty('--line-width', '75%');
-    }
-
-    try {
-      await expect(root).toMatchScreenshot();
-    } finally {
-      pendingRetrieve.complete();
-    }
-  });
+  [
+    { name: 'renders initial option skeletons while retrieval is pending', multiple: false },
+    { name: 'renders initial option skeletons in multiple select', multiple: true }
+  ].forEach(({ name, multiple }) => it(name, () => expectPendingSkeletons(multiple)));
 
   it('renders custom empty state', async () => {
     const { root, select } = await renderSelect({ label: 'Team', noItems: 'No teams match your search' }, []);
     await openSelect(select);
 
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('renders empty state in multiple select', async () => {
+    const { root, select } = await renderSelect({ label: 'Teams', multiple: true }, []);
+    await openSelect(select);
+
+    expect(select.shadowRoot!.querySelector('.select-option-empty')).not.toBeNull();
     await expect(root).toMatchScreenshot();
   });
 
@@ -346,6 +353,19 @@ describe('cat-select screenshot', () => {
     await userEvent.type(select.shadowRoot!.querySelector('input')!, 'Newteam');
     await expect.element(page.getByText('Newteam (new team)')).toBeVisible();
 
+    await expect(root).toMatchScreenshot();
+  });
+
+  it('renders tag suggestion with checkbox in multiple select', async () => {
+    const { root, select } = await renderSelect(
+      { label: 'Teams', multiple: true, tags: true, tagHint: 'new team', debounce: 0 },
+      []
+    );
+    await openSelect(select);
+    await userEvent.type(select.shadowRoot!.querySelector('input')!, 'Newteam');
+    await expect.element(page.getByText('Newteam (new team)')).toBeVisible();
+
+    expect(select.shadowRoot!.querySelector('.select-option cat-checkbox')).not.toBeNull();
     await expect(root).toMatchScreenshot();
   });
 
@@ -486,6 +506,42 @@ async function renderSelects(propsList: SelectProps[]) {
     await waitForStable(select);
   }
   return { root };
+}
+
+async function expectPendingSkeletons(multiple: boolean): Promise<void> {
+  const pendingRetrieve = new Subject<{
+    content: { id: string; label: string }[];
+    last: boolean;
+    totalElements: number;
+  }>();
+  const { root } = await render(
+    <div style={{ padding: '10px', display: 'inline-block', width: '280px', minHeight: '380px' }}>
+      <cat-select label="Team" multiple={multiple} style={{ width: '100%' }}></cat-select>
+    </div>
+  );
+  const select = root.querySelector<HTMLCatSelectElement>('cat-select')!;
+  await select.connect({
+    ...objectArrayConnector(OPTIONS),
+    retrieve: () => pendingRetrieve.asObservable()
+  });
+  await openSelect(select);
+  const skeletons = select.shadowRoot!.querySelectorAll('cat-skeleton');
+  expect(skeletons).toHaveLength(8);
+  for (const skeleton of skeletons) {
+    await waitForStable(skeleton);
+    const line = skeleton.shadowRoot?.querySelector<HTMLElement>('.skeleton');
+    if (!line) throw new Error('Expected skeleton line');
+    // Freeze random line widths and sheen animation for repeatable snapshots.
+    line.style.animation = 'none';
+    line.style.backgroundPosition = '50% 50%';
+    line.style.setProperty('--line-width', '75%');
+  }
+
+  try {
+    await expect(root).toMatchScreenshot();
+  } finally {
+    pendingRetrieve.complete();
+  }
 }
 
 async function openSelect(select: HTMLCatSelectElement): Promise<void> {
