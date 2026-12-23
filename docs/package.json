@@ -12,7 +12,8 @@
     "build": "pnpm run assets && pnpm run api && pnpm run tokens && pnpm run icons && blume build",
     "preview": "blume preview",
     "doctor": "blume doctor",
-    "validate": "blume validate"
+    "validate": "blume validate",
+    "test": "node --test scripts/"
   },
   "dependencies": {
     "@haiilo/catalyst": "workspace:*",

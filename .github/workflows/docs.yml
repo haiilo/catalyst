@@ -64,3 +64,90 @@ jobs:
         run: pnpm run build:docs
       - name: Check links
         run: pnpm --filter @haiilo/catalyst-docs run validate
+      - name: Test scripts
+        run: pnpm --filter @haiilo/catalyst-docs run test
+      - name: Upload site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-site
+          path: docs/dist
+          # The site serves files from .well-known.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  # Publishes the site that the build job produced. Only code on main gets here:
+  # the docs-production environment is limited to that branch, and Google Cloud
+  # only accepts logins from jobs that run in this environment.
+  deploy:
+    name: Deploy
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: docs-production
+      url: https://catalyst-docs.web.app
+    # One deploy at a time, so that the version promoted to live is the one
+    # that was just checked.
+    concurrency:
+      group: docs-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FIREBASE_TOOLS_VERSION: 16.0.1
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The smoke check compares the pushed commits.
+          fetch-depth: 0
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          run_install: false
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: docs-site
+          path: docs/dist
+      - name: Log in to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Deploy to the staging channel
+        id: staging
+        run: |
+          pnpm --silent dlx "firebase-tools@$FIREBASE_TOOLS_VERSION" hosting:channel:deploy main --expires 30d --json > "$RUNNER_TEMP/staging.json"
+          url=$(jq -r '.result | to_entries[0].value.url // empty' "$RUNNER_TEMP/staging.json")
+          if [ -z "$url" ]; then
+            echo "The deploy did not return a URL:" >&2
+            cat "$RUNNER_TEMP/staging.json" >&2
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Smoke check staging
+        env:
+          SITE_URL: ${{ steps.staging.outputs.url }}
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: node scripts/smoke-check.mjs "$SITE_URL" "$BASE" "$HEAD"
+      - name: Promote staging to live
+        run: |
+          site=$(jq -r '.projects.default' .firebaserc)
+          pnpm --silent dlx "firebase-tools@$FIREBASE_TOOLS_VERSION" hosting:clone "$site:main" "$site:live"
+      - name: Smoke check live
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: node scripts/smoke-check.mjs https://catalyst-docs.web.app "$BASE" "$HEAD"
