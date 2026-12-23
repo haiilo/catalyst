@@ -123,21 +123,40 @@ pnpm --filter @haiilo/catalyst-docs run validate   # links and anchors
 ## Deploying
 
 The site is hosted on Firebase Hosting, in the project named in `.firebaserc`,
-and served at <https://catalyst-docs.web.app>. Deployment is manual for now.
-Build first: `firebase.json` has no predeploy step, so the deploy uploads
-`docs/dist` as it is.
+and served at <https://catalyst-docs.web.app>.
 
-From the repository root:
+Every push to `main` that touches the docs, `core/` or `tokens/` deploys it.
+The `deploy` job of `.github/workflows/docs.yml`:
+
+1. uploads the built site to the Hosting preview channel `main`,
+2. runs `scripts/smoke-check.mjs` against that channel: it requests `/`,
+   `/skill.md`, `/llms.txt` and every page of the built site, as HTML and as
+   Markdown, and fails on anything but HTTP 200,
+3. copies the checked version to live, and checks live the same way.
+
+A failed check stops the job before step 3, so the live site keeps its previous
+version. Only the newest run for `main` deploys: a run that a later push has
+overtaken, or an old run started again, skips the deploy. Pull requests only build the site and check its links; they do not
+deploy.
+
+The job logs in to Google Cloud without a stored key (Workload Identity
+Federation). It runs in the GitHub environment `docs-production`, which is
+limited to `main` and holds the two variables the login needs:
+`GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`. Google Cloud only
+accepts logins from jobs in that environment.
+
+To undo a deploy, roll back to an earlier release in the Firebase console
+(Hosting, release history), then revert the change on `main`.
+
+To check a deployed site by hand, against the pages of a local build:
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) pnpm run build:docs
-cd docs
-pnpm dlx firebase-tools deploy --only hosting
+node docs/scripts/smoke-check.mjs https://catalyst-docs.web.app docs/dist
 ```
 
-The Firebase CLI asks you to log in (`pnpm dlx firebase-tools login`) with an
-account that has access to the project.
+The Firebase CLI is a dev dependency of this package, so its version comes from
+the lockfile: `pnpm --filter @haiilo/catalyst-docs exec firebase <command>`.
 
-Firebase Hosting ignores the `dist/_headers` file that Blume writes, so the
-response headers listed there are not sent. The pages, the `.md` files,
-`llms.txt` and the skill work without them.
+Response headers are set in `firebase.json` under `hosting.headers`. Firebase
+Hosting ignores the `dist/_headers` file that Blume writes, so a header rule
+that Blume adds there has to be copied over.

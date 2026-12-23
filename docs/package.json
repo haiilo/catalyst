@@ -12,11 +12,15 @@
     "build": "pnpm run assets && pnpm run api && pnpm run tokens && pnpm run icons && blume build",
     "preview": "blume preview",
     "doctor": "blume doctor",
-    "validate": "blume validate"
+    "validate": "blume validate",
+    "test": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
     "@haiilo/catalyst": "workspace:*",
     "@haiilo/catalyst-icons": "^2.6.1",
     "blume": "2.2.7"
+  },
+  "devDependencies": {
+    "firebase-tools": "16.0.1"
   }
 }
