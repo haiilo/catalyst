@@ -288,11 +288,11 @@ describe('cat-select screenshot', () => {
   });
 
   it('renders several checked options in multiple select', async () => {
-    const { root, select } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha', 'gamma'] });
+    const { root, select } = await renderSelect({ label: 'Teams', multiple: true, value: ['alpha', 'beta'] });
     await openSelect(select);
 
     const checkboxes = [...select.shadowRoot!.querySelectorAll<HTMLCatCheckboxElement>('.select-option cat-checkbox')];
-    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, false, true]);
+    expect(checkboxes.map(checkbox => checkbox.checked)).toEqual([true, true, false]);
     await expect(root).toMatchScreenshot();
   });
 
