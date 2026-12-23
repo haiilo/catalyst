@@ -6,6 +6,8 @@ import { catNotificationService as notifications } from './cat-notification';
 
 const SIDES = ['left', 'center', 'right'] as const;
 // Toasts are attached to the body and float above the page. The frame marks the area they are captured in.
+// The default viewport is narrower than the `xs` breakpoint, so tests using this frame show the narrow layout:
+// toasts fill the width and the top toast touches the viewport edge. The references pin that look as it is today.
 const FRAME = { width: '100%', height: '400px' };
 
 let defaultViewport: { width: number; height: number };
