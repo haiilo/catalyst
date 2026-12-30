@@ -1,5 +1,5 @@
 {
-  "$description": "Interim legacy dark values, to be finalized by UX. Ported from the coyo dark mode proof of concept ($dark-catalyst-overrides in coyo-frontend/ngx/src/styles/_color-scheme.scss, MR coyoapp/csi/coyo!16491). They are computed ad hoc, not taken from a systematic colour ramp: replace them once UX delivers dark ramps. Primary (the customer brand) has no dark value on purpose, as in coyo: the brand colour in dark mode is an open UX question. Entries with a $description hold a computed colour; all others reference an existing token.",
+  "$description": "Interim legacy dark values, to be finalized by UX. Ported from the coyo dark mode proof of concept. They are computed ad hoc, not taken from a systematic colour ramp: replace them once UX delivers dark ramps. Primary (the customer brand) has no dark value on purpose, as in coyo: the brand colour in dark mode is an open UX question. Entries with a $description hold a computed colour; all others reference an existing token.",
   "color.ui.font.muted": "{color.base.neutral.300}",
   "color.ui.font.base": "{color.base.neutral.100}",
   "color.ui.border.light": "{color.base.neutral.600}",
