@@ -2,8 +2,20 @@ import { afterEach, beforeAll } from 'vitest';
 import { ci } from '@haiilo/catalyst-icons';
 import './dist/catalyst/catalyst.css';
 
-// Default English messages, matching the CDN bootstrap in src/index.cdn.js.
+// Default English messages, matching the CDN bootstrap in src/index.cdn.js. The first block holds the date and
+// time picker messages that only the demo page in src/index.html registers.
 const DEFAULT_I18N: { [key: string]: string } = {
+  'datepicker.prevYear': 'Previous year',
+  'datepicker.nextYear': 'Next year',
+  'datepicker.prevMonth': 'Previous month',
+  'datepicker.nextMonth': 'Next month',
+  'datepicker.arrowKeys': 'Arrow keys can navigate dates.',
+  'datepicker.today': 'Today',
+  'datepicker.change': 'Change date',
+  'datepicker.choose': 'Choose date',
+  'datepicker.clear': 'Clear',
+  'timepicker.change': 'Change time',
+  'timepicker.choose': 'Choose time',
   'datepicker.year': 'Year',
   'datepicker.month': 'Month',
   'datepicker.hour': 'Hour',
