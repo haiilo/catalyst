@@ -112,6 +112,7 @@ export type CatSelectValue = string | string[] | CatSelectTaggingValue | CatSele
  * only the label slot will be displayed.
  * @part label - The native label element.
  * @part input - The native input element.
+ * @part option - The text of an option, made up of its label and description. Only rendered if multiple is set.
  */
 @Component({
   tag: 'cat-select',

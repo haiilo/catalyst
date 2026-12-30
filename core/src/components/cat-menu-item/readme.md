@@ -67,9 +67,9 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part          | Description |
-| ------------- | ----------- |
-| `"menu-item"` |             |
+| Part          | Description                  |
+| ------------- | ---------------------------- |
+| `"menu-item"` | The button of the menu item. |
 
 
 ## Dependencies

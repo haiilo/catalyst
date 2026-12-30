@@ -5,6 +5,8 @@ let nextUniqueId = 0;
 
 /**
  * A menu item component that renders as a button with proper ARIA semantics.
+ *
+ * @part menu-item - The button of the menu item.
  */
 @Component({
   tag: 'cat-menu-item',

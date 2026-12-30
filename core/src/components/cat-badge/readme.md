@@ -26,9 +26,9 @@ that’s been taken.
 
 ## Shadow Parts
 
-| Part       | Description |
-| ---------- | ----------- |
-| `"prefix"` |             |
+| Part       | Description                                           |
+| ---------- | ----------------------------------------------------- |
+| `"prefix"` | The icon of the badge, on either side of the content. |
 
 
 ## Dependencies

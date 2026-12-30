@@ -13,6 +13,7 @@ import { findClosest } from '../../utils/find-closest';
  *
  * @slot - The menu items, typically cat-menu-item elements.
  * @slot trigger-label - Custom content for the label of the trigger button. Replaces the text of the triggerLabel property.
+ * @part trigger - The trigger button that opens the menu.
  */
 @Component({
   tag: 'cat-menu',

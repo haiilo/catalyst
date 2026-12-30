@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { userEvent } from '@vitest/browser/context';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-toggle', () => {
   it('renders', async () => {
@@ -60,5 +61,13 @@ describe('cat-toggle', () => {
     root.focus();
     await userEvent.keyboard(' ');
     expect(catChange).toHaveReceivedEvent();
+  });
+
+  describe('shadow parts', () => {
+    it('exposes label and input', async () => {
+      const { root } = await render(<cat-toggle label="Label" />);
+      expectStyleablePart(root, 'label', 'span.label');
+      expectStyleablePart(root, 'input', 'input[type="checkbox"]');
+    });
   });
 });

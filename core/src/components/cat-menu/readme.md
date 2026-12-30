@@ -90,9 +90,9 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part        | Description |
-| ----------- | ----------- |
-| `"trigger"` |             |
+| Part        | Description                             |
+| ----------- | --------------------------------------- |
+| `"trigger"` | The trigger button that opens the menu. |
 
 
 ## Dependencies

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, waitForStable, h } from '@stencil/vitest';
 import { userEvent } from '@vitest/browser/context';
 import { of } from 'rxjs';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-select', () => {
   it('renders', async () => {
@@ -57,5 +58,26 @@ describe('cat-select', () => {
 
     expect(changeSpy).not.toHaveReceivedEvent();
     expect((root as HTMLCatSelectElement).value).toBeFalsy();
+  });
+
+  describe('shadow parts', () => {
+    it('exposes label and input', async () => {
+      const { root } = await render(<cat-select label="Label" />);
+      expectStyleablePart(root, 'label', 'label');
+      expectStyleablePart(root, 'input', 'input');
+    });
+
+    it('exposes option when multiple is set', async () => {
+      const { root } = await render(<cat-select label="Label" multiple />);
+      (root as HTMLCatSelectElement).connect({
+        resolve: () => of([]),
+        retrieve: () => of({ content: [{ id: 'option1', label: 'Option 1' }], last: true }),
+        render: (item: { label: string }) => ({ label: item.label })
+      });
+      await waitForStable(root);
+      await userEvent.click(root.shadowRoot!.querySelector('.select-wrapper')!);
+      await waitForStable(root);
+      expectStyleablePart(root, 'option', 'span.select-option-text');
+    });
   });
 });

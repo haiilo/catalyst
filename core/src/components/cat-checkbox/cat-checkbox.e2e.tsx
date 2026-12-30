@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { userEvent } from '@vitest/browser/context';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-checkbox', () => {
   it('renders', async () => {
@@ -52,5 +53,13 @@ describe('cat-checkbox', () => {
   it('should have hint text', async () => {
     const { root } = await render(<cat-checkbox label="Checkbox" hint="Helper text" />);
     expect((root as HTMLCatCheckboxElement).hint).toBe('Helper text');
+  });
+
+  describe('shadow parts', () => {
+    it('exposes label and input', async () => {
+      const { root } = await render(<cat-checkbox label="Label" />);
+      expectStyleablePart(root, 'label', 'span.label');
+      expectStyleablePart(root, 'input', 'input[type="checkbox"]');
+    });
   });
 });

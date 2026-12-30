@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { userEvent } from '@vitest/browser/context';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-input', () => {
   it('renders', async () => {
@@ -71,5 +72,15 @@ describe('cat-input', () => {
     const { root } = await render(<cat-input type="email" />);
     const input = root.shadowRoot!.querySelector('input') as HTMLInputElement;
     expect(input.getAttribute('type')).toBe('email');
+  });
+
+  describe('shadow parts', () => {
+    it('exposes label, input, prefix and suffix', async () => {
+      const { root } = await render(<cat-input label="Label" textPrefix="$" textSuffix="€" />);
+      expectStyleablePart(root, 'label', 'label');
+      expectStyleablePart(root, 'input', 'input');
+      expectStyleablePart(root, 'prefix', 'span.text-prefix');
+      expectStyleablePart(root, 'suffix', 'span.text-suffix');
+    });
   });
 });

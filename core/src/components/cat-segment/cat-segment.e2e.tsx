@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-segment', () => {
   it('renders hydrated', async () => {
@@ -49,5 +50,12 @@ describe('cat-segment', () => {
     root.addEventListener('catSegmentClick', e => events.push(e));
     root.shadowRoot?.querySelector<HTMLButtonElement>('button')?.click();
     expect(events).toHaveLength(0);
+  });
+
+  describe('shadow parts', () => {
+    it('exposes button', async () => {
+      const { root } = await render(<cat-segment value="day">Day</cat-segment>);
+      expectStyleablePart(root, 'button', 'button.cat-segment');
+    });
   });
 });

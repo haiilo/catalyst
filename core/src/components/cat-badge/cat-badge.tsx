@@ -5,6 +5,8 @@ import { MediaMatcher } from '../../utils/media-matcher';
 /**
  * Badges are used to inform users of the status of an object or of an action
  * that’s been taken.
+ *
+ * @part prefix - The icon of the badge, on either side of the content.
  */
 @Component({
   tag: 'cat-badge',

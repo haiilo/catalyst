@@ -116,11 +116,11 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part       | Description               |
-| ---------- | ------------------------- |
-| `"input"`  | The native input element. |
-| `"label"`  | The native label element. |
-| `"option"` |                           |
+| Part       | Description                                                                                    |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| `"input"`  | The native input element.                                                                      |
+| `"label"`  | The native label element.                                                                      |
+| `"option"` | The text of an option, made up of its label and description. Only rendered if multiple is set. |
 
 
 ## Dependencies
