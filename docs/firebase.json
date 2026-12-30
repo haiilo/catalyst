@@ -2,6 +2,47 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "cleanUrls": true
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "**/*.@(md|mdx)",
+        "headers": [
+          { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Link",
+            "value": "</.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json; profile=\\\"https://www.rfc-editor.org/info/rfc9727\\\"\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </openapi.json>; rel=\"service-desc\"; type=\"application/json\", </agent-readability.json>; rel=\"describedby\"; type=\"application/json\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/**",
+        "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      },
+      {
+        "source": "/.well-known/api-catalog",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/agent-skills/**/*.tar.gz",
+        "headers": [{ "key": "Content-Type", "value": "application/gzip" }]
+      },
+      {
+        "source": "/blume-assets/**/*.svg",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "sandbox" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" }
+        ]
+      }
+    ]
   }
 }
