@@ -77,6 +77,7 @@ export default defineConfig([
     '**/coverage',
     '**/node_modules',
     '**/www',
+    '**/.stencil',
     '**/.eslintrc.js',
     '**/eslint.config.js',
     '**/replace.js',
