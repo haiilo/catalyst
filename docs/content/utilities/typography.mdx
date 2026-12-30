@@ -1,0 +1,100 @@
+---
+title: "Typography"
+seo:
+  title: "Typography utilities"
+description: "Helper classes for text size, weight and alignment, and inline styles, including the .cat-h1 to .cat-h6 headline classes."
+---
+
+## Headlines
+
+`.cat-h{n}` applies a headline style, with *n* from 1 to 6. It sets
+`font-family`, `font-size`, `line-height` and `color`.
+
+<Component path="typography/01-headlines" />
+
+## Body text
+
+`.cat-text-{size}` sets `font-size` and `line-height`, with *size* from `xs` to
+`xl`. It assumes that `color` and `font-family` are inherited.
+
+<Component path="typography/07-body-text" />
+
+## Monospace
+
+`.cat-mono-{size}` sets `font-family`, `font-size`, `line-height` and `color`,
+with *size* from `xs` to `xl`.
+
+<Component path="typography/12-monospace" />
+
+## Lead
+
+`.cat-lead` makes a paragraph stand out.
+
+<Component path="typography/17-lead" />
+
+## Inline text elements
+
+Common HTML5 inline elements carry semantic meaning without extra classes.
+
+<Component path="typography/18-inline-text-elements" />
+
+## Lists
+
+`.cat-plain` removes the list style and the left margin of the **direct** child
+items of a list. Add it to nested lists as well.
+
+<Component path="typography/26-lists" />
+
+## Blockquotes
+
+Wrap quoted content in `<blockquote>`.
+
+<Component path="typography/27-blockquotes" />
+
+## Code
+
+Wrap inline code in `<code>` and multiple lines in `<pre>`. Escape angle
+brackets in both. Use `<kbd>` for keyboard input.
+
+<Component path="typography/30-inline-code" />
+
+<Component path="typography/31-code-blocks" />
+
+<Component path="typography/32-user-input" />
+
+## Text alignment
+
+| Class | Effect |
+| --- | --- |
+| `.cat-text-left` | Left-aligned text |
+| `.cat-text-center` | Centered text |
+| `.cat-text-right` | Right-aligned text |
+
+<Component path="typography/33-text-alignment" />
+
+## User selection
+
+`.cat-select` allows the text to be selected, `.cat-no-select` prevents it.
+
+<Component path="typography/36-user-selection" />
+
+## Text ellipsis
+
+`.cat-ellipsis` truncates text to one line with an ellipsis. `.cat-ellipsis-{n}`
+truncates after *n* lines, with *n* from 1 to 5. `.cat-ellipsis-1` is an alias
+of `.cat-ellipsis`.
+
+<Component path="typography/38-text-ellipsis" />
+
+## Word break
+
+`.cat-break-word` stops long strings from breaking a layout. It sets
+`word-wrap: break-word` and `word-break: break-word`. `word-wrap` is used
+instead of `overflow-wrap` for wider browser support, and `word-break` avoids
+problems in flex containers.
+
+<Component path="typography/41-word-break" />
+
+## Line height
+
+`.cat-line-height-1` sets `line-height: 1`.

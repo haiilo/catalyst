@@ -79,6 +79,15 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot        | Description                                                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `"anchor"`  | The element the dropdown is positioned against. Defaults to the trigger element.                                            |
+| `"content"` | The content displayed inside the dropdown.                                                                                  |
+| `"trigger"` | The element that opens and closes the dropdown. Mark an element with `data-trigger` to choose a specific focusable trigger. |
+
+
 ## Dependencies
 
 ### Used by

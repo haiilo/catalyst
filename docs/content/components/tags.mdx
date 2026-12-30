@@ -1,0 +1,22 @@
+---
+title: "Tags"
+description: "Tags let users enter several text values in one input. Each entry becomes a tag on Enter, and pasted text is split at tagCreationChars, a space by default."
+---
+
+## Usage
+
+<Component path="tags/01-example" />
+
+Tags component allows user to enter data using input element. Entered data can be easily separated to single tags either pressing Enter (default) or by pasting text entry with `tagCreationChars` (space by default) in it. E.g.  entered text "email_1 email_2" will be split into 2 tags "email_1" and "email_2".<br /><br />The behavior of this component is very similar to `cat-select` with `tags` property, but only without the list of suggested options.
+
+## API
+
+<include>/_api/cat-tag.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- `label` property is always required for an accessible input control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- When you need to disable the tag, use `disabled` property as it conveys this information correctly to assistive technologies as well.

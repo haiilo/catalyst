@@ -1,0 +1,39 @@
+---
+title: Introduction
+description: Catalyst is Haiilo's design system — framework-agnostic web components, design tokens and utility classes that ship as five npm packages.
+---
+
+Catalyst is the design system Haiilo builds its products with. It is
+framework-agnostic: the components are [web components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components),
+so the same `cat-button` works in plain HTML, Angular and React without a
+second implementation.
+
+```html
+<cat-button color="primary">Save changes</cat-button>
+```
+
+## Packages
+
+Everything versions together, so the packages below are always released as a
+matching set.
+
+| Package | What it is |
+| --- | --- |
+| `@haiilo/catalyst` | The Stencil web components — the components on this site |
+| `@haiilo/catalyst-tokens` | Design tokens: color, typography, spacing, elevation, motion |
+| `@haiilo/catalyst-angular` | Angular bindings: `CatalystModule`, form value accessors, the dialog service |
+| `@haiilo/catalyst-react` | React bindings generated from the components |
+| `@haiilo/catalyst-icons` | The icon set the components render |
+
+## Where to go next
+
+- **[Installation](/installation)** — add the packages to a project and register the components.
+- **[Angular](/frameworks/angular)** and **[React](/frameworks/react)** — framework-specific setup.
+- **[Foundations](/foundations/color)** — the tokens behind every component.
+- **[Components](/components/button)** — one page per component, each with a live preview.
+
+## Working in this repository
+
+Catalyst is a pnpm monorepo: tokens build first, then the components, then the
+Angular and React bindings. Contributions and the release process are described
+under [Contributing](/contributing/project).

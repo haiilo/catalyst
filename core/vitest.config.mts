@@ -39,7 +39,12 @@ export default defineVitestConfig({
           setupFiles: ['./vitest-setup-browser.ts'],
           browser: {
             enabled: true,
-            provider: playwright(),
+            // Render text in grayscale at whole-pixel glyph positions, so text pixels do not shift between runs
+            provider: playwright({
+              launchOptions: {
+                args: ['--disable-lcd-text', '--font-render-hinting=none', '--disable-font-subpixel-positioning']
+              }
+            }),
             headless: true,
             instances: [{ browser: 'chromium' }],
             expect: {

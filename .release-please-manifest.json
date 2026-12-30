@@ -1,7 +1,7 @@
 {
-  "tokens": "15.0.0",
-  "core": "15.0.0",
-  "angular/projects/catalyst": "15.0.0",
-  "angular/projects/catalyst-formly": "15.0.0",
-  "react": "15.0.0"
+  "tokens": "15.0.1",
+  "core": "15.0.1",
+  "angular/projects/catalyst": "15.0.1",
+  "angular/projects/catalyst-formly": "15.0.1",
+  "react": "15.0.1"
 }

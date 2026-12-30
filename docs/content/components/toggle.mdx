@@ -1,0 +1,48 @@
+---
+title: "Toggle"
+description: "Toggles are graphical interface switches that give user control over a feature or option that can be turned on or off."
+---
+
+## Usage
+
+<Component path="toggle/01-example" />
+
+Toggles consist of the toggle itself and a label. The state of the toggle is set via the `checked` property. Additionally, a `disabled` state can be set.
+
+To place rich content in the toggle label, use the *slotted* variant as seen in the example below.
+
+## Examples
+
+### Standalone
+
+If you want to use the toggle without a label, just add the `label-hidden` property. **Do not just drop the label itself**, as this will cause accessibility issues.
+
+<Component path="toggle/05-standalone" />
+
+### Hints
+
+Toggles can have one or multiple hints, to add additional information. Add a `hint` via the corresponding property.
+
+To place rich content in the toggle hint, use the *slotted* variant  as seen in the example below.
+
+<Component path="toggle/06-hints" />
+
+## API
+
+<include>/_api/cat-toggle.md</include>
+
+## Accessibility
+
+Cat-toggle uses an internal `<input type="checkbox" role="switch">` to provide an accessible experience.
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- `label` property is always required for accessible toggle control.
+- `labelHidden` property hides the above label visually, but still keeps it accessible for assistive technologies.
+- `disabled` property makes the toggle component disabled. This prevents users from being able to interact with the toggle, and conveys its inactive state to assistive technologies.
+
+### Keyboard
+
+| Key | Action |
+| --- | --- |
+| `Space` | Switches the toggle on or off. |

@@ -1,0 +1,52 @@
+---
+title: "Skeleton"
+description: "Skeletons are placeholder containers that mimic the layout of content while it loads. They prevent large areas of empty space during asynchronous operations."
+---
+
+## Usage
+
+<Component path="skeleton/01-example" />
+
+Skeletons are simple containers for scaffolding layouts that mimic what users will see when content has finished loading. This prevents large areas of empty space during asynchronous operations.
+
+Skeletons try not to be opinionated, as there are endless possibilities for designing layouts. Therefore, you'll likely use more than one skeleton to create the effect you want.
+
+## Examples
+
+### Variants
+
+Skeletons come in many different variants to make it easier to mock user interfaces. Combine these variants to create the effect you want.
+
+To make it easier to simulate multiple lines of text, use the `head` and `body` variants. Use the `lines` attribute to adjust the number of text lines to be rendered. It defaults to one for `head`, three for `body` and will be ignored for other variants.
+
+Shapes: `square`, `circle` and `rectangle`. Combine them to sketch a layout such as an avatar with a title.
+
+<Component path="skeleton/02-variants-shapes" />
+
+Text: `head` and `body` variants. Use `lines` to set how many lines a body renders.
+
+<Component path="skeleton/05-variants-text" />
+
+### Sizes
+
+The `size` attribute ranges from `xs` to `xl`, with `m` as the default. Rectangles, squares and circles take their height and width from it. For the `head` variant, `xs` to `xl` map to the headline levels `h5` to `h1`; for `body` they match the body text sizes.
+
+<Component path="skeleton/07-sizes" />
+
+### Effects
+
+Set `effect` to choose the animation: `sheen` (default) sweeps a highlight across the skeleton, `pulse` fades it in and out, and `plain` shows a static placeholder. Use `plain` where motion is unwanted. Tune the colors and speed with the `--background`, `--highlight` and `--speed` custom properties.
+
+<Component path="skeleton/08-effects" />
+
+## API
+
+<include>/_api/cat-skeleton.md</include>
+
+## Accessibility
+
+`cat-skeleton` renders plain `div` elements without roles or labels, so assistive technologies ignore it. Announce the loading state on the surrounding region instead:
+
+- Set `aria-busy="true"` on the container while content loads and remove it when the content is in place.
+- Tell screen reader users that something is loading, for example with a visually hidden text (`.cat-visually-hidden`) in a polite live region, and announce when loading finishes.
+- Prefer `effect="plain"` for users who request reduced motion.

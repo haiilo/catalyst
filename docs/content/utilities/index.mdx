@@ -1,0 +1,32 @@
+---
+title: Utilities
+description: Single-purpose classes for layout, spacing, typography, color and visibility, so you rarely need to write new CSS.
+sidebar:
+  hidden: true
+---
+
+Catalyst ships utility classes for the styles you would otherwise write by
+hand. They read from the same [design tokens](/foundations/color) as the
+components, so a utility stays correct when a theme changes.
+
+```html
+<div class="cat-p-m cat-radius-m cat-elevation-1">A padded, elevated box</div>
+```
+
+Utilities are grouped by what they set:
+
+| Group | Use it for |
+| --- | --- |
+| [Layout](/utilities/layout) | Flexbox and grid containers, items, gap and alignment |
+| [Spacing](/utilities/spacing) | Margin and padding from the spacing scale |
+| [Display](/utilities/display) | `display` values, also from a breakpoint upward |
+| [Typography](/utilities/typography) | Text size, weight, alignment, truncation |
+| [Color](/utilities/color) | Theme text, link and background colors |
+| [Border](/utilities/border) | Border shorthand, single sides and radius |
+| [Elevation](/utilities/elevation) | Shadow levels, with hover transitions |
+| [Media](/utilities/media) | SCSS mixins for breakpoints, print and input capabilities |
+| [Visibility](/utilities/visibility) | Visually hidden, hoverable and focusable variants |
+| [Aspect ratio](/utilities/aspect-ratio) | Intrinsic aspect ratios |
+
+Spacing, display, color and border-none classes set their property with
+`!important`, so they win over component styles without extra specificity.

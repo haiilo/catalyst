@@ -1,0 +1,58 @@
+---
+title: "Dropdown"
+description: "Dropdowns are used to present different options to a user in a concise way. They can also be used to display additional information."
+---
+
+## Usage
+
+<Component path="dropdown/01-filled" />
+
+Note: for lists of actions or selectable items, use the newer Menu component instead (simpler and better accessibility).<br /><br />Use dropdowns only for other applications like **dialog popovers**.
+
+Use native nav HTML elements inside a cat-dropdown component to provide a list of options for the user to choose from. The dropdown is made up of two slotted parts, a `trigger` and a `content` section.
+
+## Examples
+
+### Placement
+
+Use the placement property to adjust the placement of the dropdown. Available options are `top`, `left`, `right` and `bottom`. Each placement can optionally be suffixed with `-start` or `-end` for fine grained control.
+
+Placement will also choose the placement that has the most space available automatically if the dropdown does not fit the screen.
+
+<Component path="dropdown/02-placement-top" />
+
+<Component path="dropdown/03-placement-bottom" />
+
+### Headlines, Dividers & Descriptions
+
+Use helper classes like `.cat-nav-head`, `.cat-nav-text` or `.cat-muted` to add additional navigation elements. `.cat-hr` should be used to add dividers.
+
+<Component path="dropdown/04-headlines-dividers-descriptions-filled" />
+
+### Known issues
+
+:::info
+In order to position dropdown content properly we use Floating UI library with *fixed* mode. There is an open bug in the library for the case when dropdown is placed inside an element with *container-type: inline-size/size* (link to the bug) which actually happen to be a browser bug. As a workaround we recommend to add *contain: layout* style to that parent container.
+:::
+
+## API
+
+<include>/_api/cat-dropdown.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- While open, the dropdown content traps focus (see `focusTrap`). When it closes, focus returns to the trigger if the keyboard was used.
+- The trigger can be any focusable element. A `cat-button` opens the dropdown on `Enter` and `Space` like it handles a click.
+
+### Keyboard
+
+Arrow key navigation is set with the `arrowNavigation` property (`vertical` is the default, `none` turns it off).
+
+| Key | Action |
+| --- | --- |
+| `Escape` | Closes the dropdown. |
+| `Tab` / `Shift` + `Tab` | Moves focus forward or backward inside the open dropdown. |
+| `ArrowDown` / `ArrowUp` | Same as `Tab` / `Shift` + `Tab` with the default `arrowNavigation="vertical"`. |
+| `ArrowRight` / `ArrowLeft` | Same as `Tab` / `Shift` + `Tab` with `arrowNavigation="horizontal"`. |

@@ -1,0 +1,98 @@
+---
+title: "Project"
+description: "Set up the Catalyst project locally: clone the repository, select the Node version with nvm, install pnpm and the dependencies, then start development mode."
+---
+
+Basic introduction on how to setup your project locally.
+
+## **Install prerequisites**
+
+This project provides a `.nvmrc` file to easily setup the correct node version for you. To install the *Node Version Manager* follow the installation guide at https://github.com/nvm-sh/nvm.
+
+## Setup the project
+
+1. Start by cloning the project from GitHub: `git clone ``https://github.com/haiilo/catalyst.git`
+2. Change to the root directory of the project and run `nvm use` to setup the correct node version.
+3. Follow the guide at https://pnpm.io/installation to install `pnpm` on your system.
+4. Install the projects' dependencies via `pnpm install` in the root project. The installation script will also setup the husky commit hooks.
+
+## Run development mode
+
+To start developing within the core project, change to the `core` folder and run `pnpm run start`. This will start Stencil's integrated dev server in order to simplify development. By default, when dev server is started the local dev URL is opened in your default browser.
+
+:::note
+**Note:** You have to build the `tokens` project via `pnpm run build:tokens` (from the root folder) to be able to start the Stencil dev server.
+:::
+
+The Angular wrapper library located in `angular` also comes with a demo app. To run it, change into the `angular` directory and run `pnpm run start`. This will start the Angular live development server on *localhost:4200*.
+
+:::note
+**Note:** You have to build the `core` project via `pnpm run build:core` (from the root folder) and angular project via `pnpm run build:angular` (from the root folder) to be able to start the Angular live development server. Or you can just use `pnpm run build` to build all subprojects.
+
+The `core` project also defines a `build:watch` task to make things easier.
+:::
+
+## Local development
+
+Since the catalyst project is monorepo and managing multiple packages via workspaces, we can't simply refer the output folders in file protocol, we need to prepare it first and resolve workspace dependencies.<br /><br />Steps:<br />1. Make changes;<br />2. Run `pnpm build`;<br /><br />Extra steps for testing the changes in angular package:<br />1.  Run `pnpm install` again;<br />2. For <br />   - angular (angular/projects/catalyst) Go to `/angular/dist/catalyst`;<br />   - angular-formly (angular/projects/catalyst-formly) Go to `/angular/dist/catalyst-formly`; <br />3. Run `pnpm pack`;<br /><br />In consumer project:<br />In package json replace those packages you want to test with file protocol path:
+
+or
+
+## Add a Stencil component
+
+Use the Stencil CLI to generate new components for you. Simply run the `generate` pnpm script in the *core* project, which will start the interactive generator.
+
+## Conventional Commits
+
+We are following the *Conventional Commits* specification for adding human and machine readable meaning to commit messages.  It provides an easy set of rules for creating an explicit commit history, which makes it easier to auto-generate CHANGELOGs for a new release.
+
+The commit message should be structured as follows:
+
+The commit contains the following structural elements, to communicate intent:
+
+- **type:** can be on of the following: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`.
+- **scope:** can be one of the following: `angular`, `core`, `react`, `tokens`, `vue`, `other`.
+- **BREAKING CHANGE:** a `!` after the scope marks a breaking API change. A BREAKING CHANGE can be part of commits of any *type*.
+- **description:** a short summary of the code changes.
+
+So here is an example of a valid
+
+## Commit hooks
+
+The structure of every commit message is automatically analyzed using commitint and husky. A commit message that does not conform to the rules mentioned above will fail the commit. The husky commit hook s automatically setup with the execution of `npm install` in the root repository.
+
+## Creating a new version
+
+The entire release process is automated via Google's release please action. Release Please automates `CHANGELOG` generation, the creation of GitHub releases, and version bumps for all projects of the monorepo. As of now, the version numbers of all projects are kept in sync. That means that releasing a new version will increase the version of every project, even if the project has not been changed.
+
+Every commit that is prefixed with conventional commit guidelines triggers the creation (or update) of a release PR in the GitHub project. The PR is labeled with "autorelease: pending". These Release PRs are kept up-to-date as additional work is merged. When you're ready to tag a release, simply merge the release PR. When the Release PR is merged, release-please takes the following steps:
+
+1. Updates the `CHANGELOG` file(s), along with other language specific files (for example `package.json`).
+2. Tags the commit with the version number.
+3. Creates a GitHub Release based on the tag.
+
+Additionally, the new release is directly published to npm.
+
+## Manually creating a new version
+
+All projects in the repository are using semantic-release and define helper scripts in the respective `package.json` files. To create a new release bundle (i.e. release all projects in a new version), simply use the following combination of utility scripts provided in the top level `package.json`:
+
+1. Run `pnpm run release:{patch|minor|major}` to **create a new version** in every project  of the repository.
+2. Run `pnpm run build` to **build** all projects.
+3. Run `pnpm install` to **install dependencies** for every project.
+4. Run `pnpm run publish` to **publish** every project to npmjs.com.
+5. Run `git push --follow-tags origin main` to **push your changes**.
+
+:::note
+**Note:** Make sure you are logged in with your npm account and you have permissions to release under the `haiilo` organisation. Otherwise contact one of the collaborators to request access.
+:::
+
+MIT License
+
+Copyright (c) 2022
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

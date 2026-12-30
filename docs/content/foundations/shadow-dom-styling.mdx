@@ -1,0 +1,74 @@
+---
+title: "Shadow DOM & styling"
+description: "How Catalyst's web components encapsulate their styles in the shadow DOM, and the three ways to render content into them."
+---
+
+An important aspect of web components is **encapsulation** — being able to keep the markup structure, style, and behavior hidden and separate from other code on the page so that different parts do not clash, and the code can be kept nice and clean. The Shadow DOM API is a key part of this, providing a way to attach a hidden separated DOM to an element.
+
+## What is the Shadow DOM?​
+
+The shadow DOM is an API built into the browser that allows for DOM encapsulation and style encapsulation. It is a core aspect of the Web Component standards. The shadow DOM shields a component’s styles, markup, and behavior from its surrounding environment. This means that we do not need to be concerned about scoping our CSS to our component, nor worry about a component’s internal DOM being interfered with by anything outside the component.
+
+When talking about the shadow DOM, we use the term "light DOM" to refer to the “regular” DOM. The light DOM encompasses any part of the DOM that does not use the shadow DOM.
+
+## Shadow DOM in Catalyst​
+
+The shadow DOM hides and separates the DOM of a component in order to prevent clashing styles or unwanted side effects. We use the shadow DOM in our Catalyst components to ensure our components won’t be affected by the applications in which they are used.
+
+With the shadow DOM enabled, elements within the shadow root are scoped, and styles outside of the component do not apply. As a result, CSS selectors inside the component can be simplified, as they will only apply to elements within the component. We do not have to include any specific selectors to scope styles to the component.
+
+## Shadow DOM Browser Support​
+
+The shadow DOM is currently natively supported in the following browsers:
+
+- Chrome
+- Firefox
+- Safari
+- Edge (v79+)
+- Opera
+
+## CSS Custom Properties​
+
+CSS custom properties, also often referred to as **CSS variables**, are used to contain values that can then be used in multiple CSS declarations. For example, we can create a custom property called `--color-primary` and assign it a value of `blue`.
+
+And then we can use that custom property to style different parts of our component
+
+## Customizing Components with Custom Properties
+
+CSS custom properties can allow the consumers of a component to customize a component’s styles from the light DOM. Consider the `cat-icon` component that uses a custom property `--cat-icon-ratio` to defined the ratio of an icon. This can now be changed in the light DOM by selecting the `cat-icon` and changing the value of the `--cat-icon-ratio` custom property.
+
+## CSS Parts
+
+CSS custom properties can be helpful for customizing components from the light DOM, but they are still a little limiting as they only allow a user to modify specific properties. For situations where users require a higher degree of flexibility, Catalyst component are using the CSS ::part() pseudo-element. You can find the defined parts in the API section of each component.
+
+Then you can use the `::part()` pseudo-class on the host element to give any styles you want to the element with the corresponding part.
+
+This allows for greater flexibility in styling as any styles can now be added to this element.
+
+Using a complete unknown system can be a daunting venture. To make this a bit easier, we compiled a short overview of the most fundamental things you need to know before writing your  first line of code using our design system.
+
+## Shadow DOM
+
+The shadow DOM is an API built into the browser that allows for DOM encapsulation and style encapsulation. It is a core aspect of the Web Component standards. The shadow DOM shields a component’s styles, markup, and behavior from its surrounding environment. This means that we do not need to be concerned about scoping our CSS to our component, nor worry about a component’s internal DOM being interfered with by anything outside the component.
+
+We dedicated an entire page to this concept, as it is the most underlaying basic principled of Catalyst. Read through it to get more familiar.
+
+## Styles & Utilities
+
+When using Catalyst, you should rarely run into a situation where you need to write basic local styles for your  UI.
+
+The system provides lots of different utility classes with pre-defined styles, which allow you to quickly add styles as you need.
+
+Check out all of them under "Utilities"
+
+## Slotted content
+
+Components work with properties you can use to configure the components as you need. Some components also use a "content" property to pass a string into the component, such as the Tooltip.
+
+To cover for more dynamic designs, we added the option to use so called "slotted content". This concept allows you to pass any HTML structure you need into the slot you target.
+
+## Custom styles
+
+In the case you need to customize the default stylings of a component, you still can add custom CSS styles to the :host of the component you are using.
+
+There will be some cases where this is need, but they should occur rarely.

@@ -8,6 +8,8 @@ let nextUniqueId = 0;
 /**
  * An input that allows multiple values to be entered as tags.
  *
+ * @slot hint - Optional hint element to be displayed with the input.
+ * @slot label - The slotted label. If both the label property and the label slot are present, only the label slot will be displayed.
  * @part input - The native input element.
  * @part label - The native label element.
  */

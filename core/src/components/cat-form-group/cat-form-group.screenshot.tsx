@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { h, render, waitForStable } from '@stencil/vitest';
+import { page } from '@vitest/browser/context';
+
+// Captions sit above each group and are styled apart from the fields' labels.
+const CAPTION = { fontFamily: 'monospace', fontSize: '12px', color: 'rgb(110, 110, 110)' };
+const COLUMN = { padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '40px', width: '360px' };
+const CASE = { display: 'flex', flexDirection: 'column', gap: '4px' };
+
+// The group draws nothing itself: it passes requiredMarker, horizontal and labelSize to its fields.
+// The global cat-form class spaces the fields as in an app's forms.
+async function renderGroups(content: unknown) {
+  const { root } = await render(
+    <div class="cat-form" style={COLUMN}>
+      {content}
+    </div>
+  );
+  for (const field of Array.from(root.querySelectorAll('cat-input, cat-textarea, cat-select'))) {
+    await waitForStable(field);
+  }
+  // The pointer stays where an earlier test left it, which can be over a field in these tall layouts.
+  // Park it on the first caption, which has no hover style.
+  await page.elementLocator(root.querySelector('span')!).hover();
+  expect(root.querySelector('cat-input:hover, cat-textarea:hover, cat-select:hover')).toBeNull();
+  return root;
+}
+
+function markers(group: Element) {
+  return Array.from(group.querySelectorAll<HTMLCatInputElement>('cat-input')).map(input => input.requiredMarker);
+}
+
+describe('cat-form-group', () => {
+  it('requiredMarker none, required and optional', async () => {
+    const root = await renderGroups(
+      (['none', 'required', 'optional'] as const).map(marker => (
+        <div style={CASE}>
+          <span style={CAPTION}>requiredMarker="{marker}"</span>
+          <cat-form-group requiredMarker={marker}>
+            <cat-input label="Required field" required />
+            <cat-input label="Optional field" />
+          </cat-form-group>
+        </div>
+      ))
+    );
+
+    const groups = Array.from(root.querySelectorAll('cat-form-group'));
+    expect(groups.map(markers)).toEqual([
+      ['none', 'none'],
+      ['required', 'required'],
+      ['optional', 'optional']
+    ]);
+    await expect(root).toMatchScreenshot();
+  });
+
+  // Known bug: without labelSize the group sets --label-size to "undefined", which voids the fields' 33.33%
+  // fallback, so each label is only as wide as its text. The screenshot pins today's look; the fix will show
+  // up here as aligned labels.
+  it('horizontal with default and custom labelSize', async () => {
+    const root = await renderGroups([
+      <div style={CASE}>
+        <span style={CAPTION}>horizontal, default labelSize</span>
+        <cat-form-group horizontal>
+          <cat-input label="Input" />
+          <cat-textarea label="Textarea" rows={2} />
+          <cat-select label="Select" />
+        </cat-form-group>
+      </div>,
+      <div style={CASE}>
+        <span style={CAPTION}>horizontal, labelSize="120px"</span>
+        <cat-form-group horizontal labelSize="120px">
+          <cat-input label="Input" />
+          <cat-textarea label="Textarea" rows={2} />
+          <cat-select label="Select" />
+        </cat-form-group>
+      </div>
+    ]);
+
+    const fieldElements = Array.from(
+      root.querySelectorAll<HTMLCatInputElement | HTMLCatTextareaElement | HTMLCatSelectElement>(
+        'cat-input, cat-textarea, cat-select'
+      )
+    );
+    expect(fieldElements.map(field => field.fallbackHorizontal)).toEqual(Array(6).fill(true));
+    const [, custom] = Array.from(root.querySelectorAll('cat-form-group'));
+    expect(getComputedStyle(custom).getPropertyValue('--label-size')).toBe('120px');
+    await expect(root).toMatchScreenshot();
+  });
+});

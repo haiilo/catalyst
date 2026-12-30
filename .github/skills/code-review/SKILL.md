@@ -19,8 +19,9 @@ Map changed paths to applicable workflows:
 | `core/**`    | Core     | build, lint, test |
 | `angular/**` | Angular  | build, test       |
 | `react/**`   | React    | build             |
+| `docs/**`    | Docs     | build, link check |
 
-Workflow paths are authoritative; check `.github/workflows/` when they change. React and Tokens have no dedicated lint or test workflow. If a public Core contract changes, also require generated binding review and Angular and React consumer builds: their workflows do not run for `core/**` alone.
+Workflow paths are authoritative; check `.github/workflows/` when they change. Docs also runs for `core/**` and `tokens/**`, because the docs site is built from both. React and Tokens have no dedicated lint or test workflow. If a public Core contract changes, also require generated binding review and Angular and React consumer builds: their workflows do not run for `core/**` alone.
 
 Record failed applicable checks. Continue static review, but do not approve while required applicable checks fail.
 

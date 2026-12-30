@@ -247,6 +247,11 @@ cat-spinner {
 .select-option-empty,
 .select-option-loading {
   padding: 0.5rem 1rem;
+
+  // The two lines of a loading option stay together, without the gap between body paragraphs.
+  cat-skeleton {
+    margin-bottom: 0;
+  }
 }
 
 .select-option:hover {

@@ -45,7 +45,7 @@ export class CatPagination {
   /**
    * The rendering style of the buttons.
    */
-  @Prop() variant: 'filled' | 'outlined' | 'text' = 'text';
+  @Prop({ reflect: true }) variant: 'filled' | 'outlined' | 'text' = 'text';
 
   /**
    * Use round button edges.

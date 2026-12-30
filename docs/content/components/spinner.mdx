@@ -1,0 +1,36 @@
+---
+title: "Spinner"
+description: "Spinners show that an action is being processed. The infinite loading spinner is built with HTML and CSS only and does not need any JavaScript."
+---
+
+## Usage
+
+<Component path="spinner/01-example" />
+
+This component displays an infinite loading spinner. The spinner is built entirely with HTML and CSS, and doesn’t rely on JavaScript.
+
+## Examples
+
+### Colors
+
+By default the spinner will inherit the text color from the parent element, but you can use the color property to override this behavior.
+
+<Component path="spinner/02-colors" />
+
+### Sizes
+
+Spinner size is controlled by the `size`  attribute with valid values ranging from `xs`  to `xl` and `m` being the default value. If the attribute is set to `inline` the spinner will inherit the size from the parent element, so you can use the font-size property to set to an arbitrary size.
+
+<Component path="spinner/05-sizes" />
+
+## API
+
+<include>/_api/cat-spinner.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Spinner is a custom element with animated loading indicator inside. They are hidden from assistive technologies by default.
+- To communicate loading state for a user, use aria-live attributes and appropriate content.
+- The `a11yLabel` property can be used to add an aria-label for the spinner that is only shown for screen readers. The `aria-hidden="true"`  will automatically be removed if an `a11y-label`  is provided.

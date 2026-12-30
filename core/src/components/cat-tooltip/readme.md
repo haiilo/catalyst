@@ -26,6 +26,14 @@ different placements, sizes, and styles.
 | `trigger`           | `trigger`             | The trigger event(s) that show and hide the tooltip. - 'hover-focus': show on both mouse hover and keyboard focus (default) - 'hover': show on mouse hover only - 'focus': show on keyboard focus only | `"focus" \| "hover" \| "hover-focus"`                                                                                                                                | `'hover-focus'` |
 
 
+## Slots
+
+| Slot        | Description                                                      |
+| ----------- | ---------------------------------------------------------------- |
+|             | The trigger element the tooltip belongs to.                      |
+| `"content"` | Rich tooltip content. Replaces the text of the content property. |
+
+
 ## Dependencies
 
 ### Used by

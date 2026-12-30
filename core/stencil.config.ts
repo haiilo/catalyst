@@ -85,6 +85,11 @@ export const config: Config = {
       strict: true
     },
     {
+      // structured component docs, consumed by the documentation site (docs/scripts/api.mjs)
+      type: 'docs-json',
+      file: './.stencil/docs.json'
+    },
+    {
       type: 'www',
       serviceWorker: null, // disable service workers
       copy: [

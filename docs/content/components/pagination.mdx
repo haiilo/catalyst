@@ -1,0 +1,44 @@
+---
+title: "Pagination"
+description: "The pagination component makes it easy to display a list of page numbers for your users, so that they may navigate large datasets"
+---
+
+## Usage
+
+<Component path="pagination/01-example" />
+
+Pagination components allow easy navigation between multiple pages of a dataset. They are using Catalyst buttons under the hood and automatically take care of rendering ellipsis between too many pages.
+
+## Examples
+
+### Paddings
+
+In the context of a pagination component, we refer to the number of page buttons next to the current page of at both end of the pagination as *paddings*. The *active padding* is the number of pages next to the current page. The *side padding* is the number of paddings at each side.
+
+Use the `active-padding` property to adjust the *active padding* (defaults to 1) and the `side-padding` property to adjust the *side padding* (defaults to 1).
+
+<Component path="pagination/02-paddings" />
+
+### Size
+
+Pagination size is controlled by the `size`  attribute with valid values ranging from `s`  to `l` and `m` being the default value.
+
+<Component path="pagination/03-sizes" />
+
+### Variations
+
+Two different variations are available for pagination element. You can set the `round` property to render round buttons. Or you can set the `compact` property to render a compact view with only two navigation buttons.
+
+<Component path="pagination/06-variations" />
+
+## API
+
+<include>/_api/cat-pagination.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Paginations use Catalyst buttons under the hood and inherit their accessibility features.
+- Pagination is built with list HTML elements and a  wrapping `<nav>` element to identify it as a navigation section to screen readers and other assistive technologies.
+- The active page button of the pagination component uses `aria-current` to convey its functionality correctly to assistive technologies.

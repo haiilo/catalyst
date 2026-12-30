@@ -1,0 +1,40 @@
+---
+title: "Card"
+description: "Cards are surfaces that display content and actions on a single topic. They should be easy to scan for relevant and actionable information."
+---
+
+## Usage
+
+<Component path="card/01-example" />
+
+As of now, cards do not come with any additional functionality and are purely presentational components.
+
+:::note
+**Hint:** Cards can be used in combination with utility classes to adjust their margin, padding, border radius, elevation, and much more.
+:::
+
+## Examples
+
+### Layout & Padding
+
+You can use pull out helper classes to remove the padding on either side of the card for a specific element only. Use this approach to make an element stretch the entire width of the card.
+
+- `.cat-card-pull`: Negate padding on **all sides**
+- `.cat-card-pull-h`: Negate **left and right** padding
+- `.cat-card-pull-v`: Negate **top and bottom** padding
+- `.cat-card-pull-t`: Negate **top** padding
+- `.cat-card-pull-l`: Negate **left** padding
+- `.cat-card-pull-r`: Negate **right** padding
+- `.cat-card-pull-b`: Negate **bottom** padding
+
+<Component path="card/02-layout-padding" />
+
+## API
+
+<include>/_api/cat-card.md</include>
+
+## Accessibility
+
+This component aims to meet the WCAG 2.1 AA accessibility guidelines. You can find additional information regarding accessibility of this component below.
+
+- Card is a normal div element which doesn’t have any added functionality for assistive technologies.

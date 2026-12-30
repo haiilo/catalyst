@@ -10,6 +10,9 @@ import { findClosest } from '../../utils/find-closest';
  *
  * The trigger is always a cat-button with sensible defaults but fully configurable
  * through trigger-specific props.
+ *
+ * @slot - The menu items, typically cat-menu-item elements.
+ * @slot trigger-label - Custom content for the label of the trigger button. Replaces the text of the triggerLabel property.
  */
 @Component({
   tag: 'cat-menu',
