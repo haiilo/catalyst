@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-segmented-control', () => {
   it('renders hydrated', async () => {
@@ -108,5 +109,12 @@ describe('cat-segmented-control', () => {
       { type: 'focus', detail: 'one' },
       { type: 'blur', detail: 'one' }
     ]);
+  });
+
+  describe('shadow parts', () => {
+    it('exposes group', async () => {
+      const { root } = await render(<cat-segmented-control />);
+      expectStyleablePart(root, 'group', 'div.cat-segmented-control');
+    });
   });
 });

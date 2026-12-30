@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { userEvent } from '@vitest/browser/context';
+import { expectStyleablePart } from '../../utils/testing/shadow-part';
 
 describe('cat-date-inline', () => {
   it('renders', async () => {
@@ -45,5 +46,12 @@ describe('cat-date-inline', () => {
     picker.dayNativeAttributes = {};
     await expect.element(button).not.toHaveAttribute('aria-description');
     expect(root.shadowRoot!.activeElement).toBe(selected);
+  });
+
+  describe('shadow parts', () => {
+    it('exposes label', async () => {
+      const { root } = await render(<cat-date-inline label="Label" />);
+      expectStyleablePart(root, 'label', 'label');
+    });
   });
 });
