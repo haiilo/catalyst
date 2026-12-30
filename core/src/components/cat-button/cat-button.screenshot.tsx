@@ -12,27 +12,21 @@ type Variant = (typeof VARIANTS)[number];
 const STATES = ['default', 'active', 'disabled'] as const;
 
 const SCHEMES = ['light', 'dark'] as const;
-type Scheme = (typeof SCHEMES)[number];
 
-const SCHEME_SURFACE = (scheme: Scheme) => ({
-  colorScheme: scheme,
-  background: 'light-dark(#ffffff, var(--cat-dark-bg-surface))',
-  color: 'light-dark(#1b1f26, var(--cat-dark-font-color-base))'
-});
+// Surfaces read Catalyst colors the way consumers do today: the legacy triplet variable.
+const SCHEME_SURFACE = {
+  background: 'rgb(var(--cat-bg-surface, 255, 255, 255))',
+  color: 'rgb(var(--cat-font-color-base, 27, 31, 38))'
+};
 
-// Canvas color resolved like cat-color('color.ui.background.canvas'), so theme and mode values show.
-const CANVAS =
-  'var(--cat-color-bg, light-dark(rgb(var(--cat-bg, 242, 244, 247)), var(--cat-dark-bg, rgb(var(--cat-bg, 242, 244, 247)))))';
-
-const THEME_CELL = (scheme: Scheme) => ({
-  colorScheme: scheme,
-  background: CANVAS,
-  color: 'light-dark(#1b1f26, var(--cat-dark-font-color-base))',
+const THEME_CELL = {
+  background: 'rgb(var(--cat-bg, 242, 244, 247))',
+  color: 'rgb(var(--cat-font-color-base, 27, 31, 38))',
   display: 'flex',
   alignItems: 'center',
   gap: '8px',
   padding: '8px'
-});
+};
 
 const COLORS_VARIANTS_MATRIX: [Variant, Color][] = VARIANTS.flatMap(v => COLORS.map(c => [v, c] as [Variant, Color]));
 
@@ -161,8 +155,9 @@ describe('cat-button', () => {
     it.each(VARIANTS)('%s colors and states dark', async variant => {
       const { root } = await render(
         <div
+          data-cat-scheme="dark"
           style={{
-            ...SCHEME_SURFACE('dark'),
+            ...SCHEME_SURFACE,
             padding: '10px',
             display: 'inline-grid',
             gridTemplateColumns: `auto repeat(${STATES.length}, auto)`,
@@ -217,7 +212,8 @@ describe('cat-button', () => {
               <div
                 key={`${pattern.name}-${scheme}`}
                 class={pattern.className}
-                style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}
+                data-cat-scheme={scheme}
+                style={{ ...SCHEME_SURFACE, display: 'flex', gap: '8px', padding: '8px' }}
               >
                 <cat-button variant="filled" color={pattern.color}>
                   {scheme}
@@ -240,7 +236,11 @@ describe('cat-button', () => {
       const { root } = await render(
         <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
           {SCHEMES.map(scheme => (
-            <div key={scheme} style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}>
+            <div
+              key={scheme}
+              data-cat-scheme={scheme}
+              style={{ ...SCHEME_SURFACE, display: 'flex', gap: '8px', padding: '8px' }}
+            >
               <cat-button variant="filled" color="primary">
                 {scheme}
               </cat-button>
@@ -280,7 +280,11 @@ describe('cat-button', () => {
       const { root } = await render(
         <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
           {SCHEMES.map(scheme => (
-            <div key={scheme} style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}>
+            <div
+              key={scheme}
+              data-cat-scheme={scheme}
+              style={{ ...SCHEME_SURFACE, display: 'flex', gap: '8px', padding: '8px' }}
+            >
               <cat-button variant="filled" color="primary">
                 Filled
               </cat-button>
@@ -338,7 +342,7 @@ describe('cat-button', () => {
       const { root } = await render(
         <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
           {SCHEMES.map(scheme => (
-            <div key={scheme} style={THEME_CELL(scheme)}>
+            <div key={scheme} data-cat-scheme={scheme} style={THEME_CELL}>
               <span>{scheme}</span>
               <cat-button variant="filled" color="primary">
                 Filled
@@ -371,7 +375,7 @@ describe('cat-button', () => {
               {row.name}
             </span>,
             ...SCHEMES.map(scheme => (
-              <div key={`${row.name}-${scheme}`} class={row.className} style={THEME_CELL(scheme)}>
+              <div key={`${row.name}-${scheme}`} class={row.className} data-cat-scheme={scheme} style={THEME_CELL}>
                 <cat-button variant="filled" color="primary">
                   {scheme}
                 </cat-button>

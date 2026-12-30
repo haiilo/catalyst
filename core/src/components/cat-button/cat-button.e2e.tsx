@@ -42,16 +42,30 @@ function useHighContrast(value = 'more'): void {
 }
 
 function useDarkScheme(): void {
-  document.documentElement.style.colorScheme = 'dark';
+  document.documentElement.dataset.catScheme = 'dark';
 }
 
-async function primaryButton(wrapperClass?: string, variant: 'filled' | 'outlined' = 'filled'): Promise<Element> {
+type Scheme = 'light' | 'dark';
+
+async function primaryButton(
+  wrapperClass?: string,
+  variant: 'filled' | 'outlined' = 'filled',
+  wrapperScheme?: Scheme
+): Promise<Element> {
   const button = (
     <cat-button color="primary" variant={variant}>
       Save
     </cat-button>
   );
-  const { root } = await render(wrapperClass ? <div class={wrapperClass}>{button}</div> : button);
+  const { root } = await render(
+    wrapperClass ? (
+      <div class={wrapperClass} data-cat-scheme={wrapperScheme}>
+        {button}
+      </div>
+    ) : (
+      button
+    )
+  );
   const host = wrapperClass ? root.querySelector('cat-button') : root;
   const inner = host?.shadowRoot?.querySelector('.cat-button-primary');
   if (!inner) {
@@ -65,14 +79,28 @@ async function primaryButtonBg(wrapperClass?: string): Promise<string> {
 }
 
 // The outlined background has a dark value; the brand (filled background) has none.
-async function outlinedButtonBg(wrapperClass?: string): Promise<string> {
-  return getComputedStyle(await primaryButton(wrapperClass, 'outlined')).backgroundColor;
+async function outlinedButtonBg(wrapperClass?: string, wrapperScheme?: Scheme): Promise<string> {
+  return getComputedStyle(await primaryButton(wrapperClass, 'outlined', wrapperScheme)).backgroundColor;
+}
+
+// A consumer element that reads a Catalyst color in its own CSS, as consumers do today.
+async function consumerSurfaceBg(scheme?: Scheme): Promise<string> {
+  const { root } = await render(
+    <div data-cat-scheme={scheme}>
+      <div class="consumer-panel" style={{ background: 'rgb(var(--cat-bg-surface, 255, 255, 255))' }}></div>
+    </div>
+  );
+  const panel = root.querySelector('.consumer-panel');
+  if (!panel) {
+    throw new Error('consumer panel did not render');
+  }
+  return getComputedStyle(panel).backgroundColor;
 }
 
 describe('cat-button', () => {
   afterEach(() => {
     injected.splice(0).forEach(element => element.remove());
-    document.documentElement.style.colorScheme = '';
+    delete document.documentElement.dataset.catScheme;
     delete document.documentElement.dataset.catContrast;
   });
 
@@ -102,17 +130,22 @@ describe('cat-button', () => {
       expect(await primaryButtonBg()).toBe(CUSTOMER_BRAND);
     });
 
-    it('switches to the dark value with color-scheme: dark', async () => {
+    it('switches to the dark value with data-cat-scheme="dark"', async () => {
       loadDarkColors();
       useDarkScheme();
       expect(await outlinedButtonBg()).toBe(SURFACE_DARK);
     });
 
-    it('ignores a legacy override in dark mode for a color with a dark value', async () => {
+    it('switches a subtree to the dark value on a light page', async () => {
+      loadDarkColors();
+      expect(await outlinedButtonBg('area', 'dark')).toBe(SURFACE_DARK);
+    });
+
+    it('lets a legacy override replace the dark value in dark mode', async () => {
       loadDarkColors();
       overrideLegacyOutlinedBg();
       useDarkScheme();
-      expect(await outlinedButtonBg()).toBe(SURFACE_DARK);
+      expect(await outlinedButtonBg()).toBe(TEAM_OVERRIDE);
     });
 
     it('keeps the brand in dark mode while it has no dark value', async () => {
@@ -179,11 +212,11 @@ describe('cat-button', () => {
       expect(await primaryButtonBg('area')).toBe(CUSTOMER_BRAND_DARK);
     });
 
-    it('uses the dark value for a legacy triplet override on a wrapper in dark mode', async () => {
+    it('lets a legacy override on a wrapper replace the dark value in dark mode', async () => {
       loadDarkColors();
       useDarkScheme();
       overrideLegacyOutlinedBg('.btn-color-override');
-      expect(await outlinedButtonBg('btn-color-override')).toBe(SURFACE_DARK);
+      expect(await outlinedButtonBg('btn-color-override')).toBe(TEAM_OVERRIDE);
     });
 
     it('keeps a legacy brand override on a wrapper in dark mode while the brand has no dark value', async () => {
@@ -193,19 +226,17 @@ describe('cat-button', () => {
       expect(await primaryButtonBg('btn-color-override')).toBe(TEAM_OVERRIDE);
     });
 
-    it('keeps a subtree light with color-scheme: light while the page is dark', async () => {
+    it('keeps a subtree light with data-cat-scheme="light" while the page is dark', async () => {
       loadDarkColors();
       useDarkScheme();
-      addStyle('.color-scheme-light { color-scheme: light; }');
-      expect(await outlinedButtonBg('color-scheme-light')).toBe(SURFACE_LIGHT);
+      expect(await outlinedButtonBg('area', 'light')).toBe(SURFACE_LIGHT);
     });
 
-    it('restores the light default in a light subtree that resets a legacy override', async () => {
+    it('drops a legacy override set on :root inside a light subtree', async () => {
       loadDarkColors();
       useDarkScheme();
       overrideLegacyOutlinedBg();
-      addStyle('.color-scheme-light { color-scheme: light; --cat-primary-bg-outlined: initial; }');
-      expect(await outlinedButtonBg('color-scheme-light')).toBe(SURFACE_LIGHT);
+      expect(await outlinedButtonBg('area', 'light')).toBe(SURFACE_LIGHT);
     });
 
     it('applies ::part(button) styles from outside', async () => {
@@ -217,6 +248,30 @@ describe('cat-button', () => {
       expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
       expect(style.borderTopLeftRadius).toBe('999px');
       expect(style.paddingLeft).toBe('20px');
+    });
+  });
+
+  describe('colors read by consumers in their own CSS', () => {
+    it('reads the light value in light mode', async () => {
+      loadDarkColors();
+      expect(await consumerSurfaceBg()).toBe(SURFACE_LIGHT);
+    });
+
+    it('follows dark mode without changes on the consumer side', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      expect(await consumerSurfaceBg()).toBe(SURFACE_DARK);
+    });
+
+    it('follows a dark subtree on a light page', async () => {
+      loadDarkColors();
+      expect(await consumerSurfaceBg('dark')).toBe(SURFACE_DARK);
+    });
+
+    it('follows a light subtree on a dark page', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      expect(await consumerSurfaceBg('light')).toBe(SURFACE_LIGHT);
     });
   });
 

@@ -30,33 +30,11 @@ const legacyColor = token => {
   return `rgb(var(--cat-${token.cssProp}, ${r}, ${g}, ${b}))`;
 };
 
-const modernColorChain = token => {
-  const legacy = legacyColor(token);
-  return `var(--cat-color-${token.cssProp}, light-dark(${legacy}, var(--cat-dark-${token.cssProp}, ${legacy})))`;
-};
-
-const assertDarkModeKeys = dictionary => {
-  const known = new Set(dictionary.allTokens.filter(isModernColor).map(token => token.path.join('.')));
-  const unknown = Object.keys(darkMode).filter(key => !known.has(key));
-  if (unknown.length) {
-    throw new Error(`modes/dark.json references unknown or non-themeable color tokens: ${unknown.join(', ')}`);
-  }
-};
-
-StyleDictionary.registerFormat({
-  name: 'css/darkColors',
-  format: async function({ dictionary, file }) {
-    assertDarkModeKeys(dictionary);
-    const header = await fileHeader({ file });
-    const lines = dictionary.allTokens
-      .filter(token => isModernColor(token) && darkMode[token.path.join('.')])
-      .map(token => {
-        const dark = resolveReferences(darkMode[token.path.join('.')], dictionary.tokens, { usesDtcg: true });
-        return `  --cat-dark-${token.cssProp}: ${dark};`;
-      });
-    return `${header}${statusComment(darkModeFile)}${LAYER_ORDER}\n\n@layer catalyst.mode {\n  :root {\n${lines.map(line => `  ${line}`).join('\n')}\n  }\n}\n`;
-  }
-});
+// Components read one variable per color: the legacy RGB triplet. Modes and
+// themes overwrite that variable, so a consumer that reads it in its own CSS
+// follows the mode without changes. `--cat-color-*` stays as the full-color
+// override for consumers.
+const modernColorChain = token => `var(--cat-color-${token.cssProp}, ${legacyColor(token)})`;
 
 const themeValue = (token, value, dictionary) => {
   const resolved = resolveReferences(value, dictionary.tokens, { usesDtcg: true });
@@ -70,40 +48,98 @@ const themeValue = (token, value, dictionary) => {
   return resolved;
 };
 
-// Light values are written as legacy RGB triplets to `--cat-*`, dark values
-// as full colors to `--cat-dark-*`. Used by themes and by high contrast.
-const overrideLines = (label, source, dictionary) => {
+const tokenLookup = (label, dictionary) => {
   const byPath = new Map(dictionary.allTokens.filter(token => token.cssProp).map(token => [token.path.join('.'), token]));
-  const tokenFor = key => {
+  return key => {
     const token = byPath.get(key);
     if (!token) {
       throw new Error(`${label} references unknown or non-themeable token: ${key}`);
     }
     return token;
   };
-  const light = modeEntries(source.light).map(([key, value]) => {
-    const token = tokenFor(key);
-    return `--cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`;
-  });
-  const dark = modeEntries(source.dark).map(([key, value]) => {
-    const token = tokenFor(key);
-    if (token.$type !== 'color') {
-      throw new Error(`${label} dark values must be colors: ${key}`);
-    }
-    return `--cat-dark-${token.cssProp}: ${resolveReferences(value, dictionary.tokens, { usesDtcg: true })};`;
-  });
-  return [...light, ...dark];
 };
 
-const indent = (lines, depth) => lines.map(line => `${'  '.repeat(depth)}${line}`).join('\n');
+const pad = depth => '  '.repeat(depth);
+const rule = (selectors, lines, media) => {
+  const depth = media ? 2 : 1;
+  const body = `${pad(depth)}${selectors.join(`,\n${pad(depth)}`)} {\n${lines.map(line => `${pad(depth + 1)}${line}`).join('\n')}\n${pad(depth)}}`;
+  return media ? `  @media ${media} {\n${body}\n  }` : body;
+};
+
+// A triplet is not a color, so light-dark() cannot choose it. The scheme is
+// switched with selectors instead: data-cat-scheme='dark' on the root or on
+// any subtree forces dark, and without the attribute on the root Catalyst
+// follows the operating system.
+const darkRules = (base, lines, media) => [
+  rule([`${base}[data-cat-scheme='dark']`, `${base} [data-cat-scheme='dark']`], lines, media),
+  rule([`${base}:not([data-cat-scheme])`], lines, [media, '(prefers-color-scheme: dark)'].filter(Boolean).join(' and '))
+];
+
+// data-cat-scheme='light' on a subtree keeps it light while the page is dark.
+// Every stylesheet has to restate its light values there.
+const lightSubtreeRule = (base, lines, media) => rule([`${base} [data-cat-scheme='light']`], lines, media);
+
+// Light and dark declarations of a theme or of high contrast. Both write the
+// same variable, so the dark set must also restate the dark mode value of
+// every color that only has a light value here: otherwise that light value
+// would show on a dark page.
+const overrideSets = (label, source, dictionary) => {
+  const tokenFor = tokenLookup(label, dictionary);
+  const declaration = (key, value) => {
+    const token = tokenFor(key);
+    return `--cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`;
+  };
+  const lightEntries = modeEntries(source.light);
+  const darkValues = Object.fromEntries(modeEntries(source.dark));
+  const lightColorKeys = lightEntries.map(([key]) => key).filter(key => tokenFor(key).$type === 'color');
+  Object.keys(darkValues).forEach(key => {
+    if (tokenFor(key).$type !== 'color') {
+      throw new Error(`${label} dark values must be colors: ${key}`);
+    }
+  });
+  const darkKeys = [...new Set([...lightColorKeys, ...Object.keys(darkValues)])];
+  return {
+    light: lightEntries.map(([key, value]) => declaration(key, value)),
+    lightColors: lightEntries.filter(([key]) => lightColorKeys.includes(key)).map(([key, value]) => declaration(key, value)),
+    dark: darkKeys
+      .map(key => [key, darkValues[key] ?? darkMode[key]])
+      .filter(([, value]) => value)
+      .map(([key, value]) => declaration(key, value))
+  };
+};
+
+const overrideRules = (base, sets, media) => [
+  rule([base], sets.light, media),
+  ...(sets.dark.length ? darkRules(base, sets.dark, media) : []),
+  ...(sets.lightColors.length ? [lightSubtreeRule(base, sets.lightColors, media)] : [])
+];
+
+StyleDictionary.registerFormat({
+  name: 'css/darkColors',
+  format: async function({ dictionary, file }) {
+    const tokenFor = tokenLookup('modes/dark.json', dictionary);
+    const entries = Object.entries(darkMode).map(([key, value]) => [tokenFor(key), value]);
+    entries.forEach(([token]) => {
+      if (token.$type !== 'color') {
+        throw new Error(`modes/dark.json values must be colors: ${token.path.join('.')}`);
+      }
+    });
+    const dark = ['color-scheme: dark;', ...entries.map(([token, value]) => `--cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`)];
+    const light = ['color-scheme: light;', ...entries.map(([token]) => `--cat-${token.cssProp}: initial;`)];
+    const rules = [...darkRules(':root', dark), lightSubtreeRule(':root', light)];
+    const header = await fileHeader({ file });
+    return `${header}${statusComment(darkModeFile)}${LAYER_ORDER}\n\n@layer catalyst.mode {\n${rules.join('\n\n')}\n}\n`;
+  }
+});
 
 StyleDictionary.registerFormat({
   name: 'css/theme',
   format: async function({ dictionary, file, options }) {
     const { name } = options;
-    const lines = overrideLines(`themes/${name}.json`, themes[name], dictionary);
+    const sets = overrideSets(`themes/${name}.json`, themes[name], dictionary);
+    const rules = overrideRules(`:root[data-cat-theme='${name}']`, sets);
     const header = await fileHeader({ file });
-    return `${header}${LAYER_ORDER}\n\n@layer catalyst.theme {\n  :root[data-cat-theme='${name}'] {\n${indent(lines, 2)}\n  }\n}\n`;
+    return `${header}${LAYER_ORDER}\n\n@layer catalyst.theme {\n${rules.join('\n\n')}\n}\n`;
   }
 });
 
@@ -113,11 +149,13 @@ StyleDictionary.registerFormat({
 StyleDictionary.registerFormat({
   name: 'css/highContrast',
   format: async function({ dictionary, file }) {
-    const lines = overrideLines('modes/high-contrast.json', highContrast, dictionary);
+    const sets = overrideSets('modes/high-contrast.json', highContrast, dictionary);
+    const rules = [
+      ...overrideRules(`:root[data-cat-contrast='more']`, sets),
+      ...overrideRules(':root:not([data-cat-contrast])', sets, '(prefers-contrast: more)')
+    ];
     const header = await fileHeader({ file });
-    const forced = `  :root[data-cat-contrast='more'] {\n${indent(lines, 2)}\n  }`;
-    const system = `  @media (prefers-contrast: more) {\n    :root:not([data-cat-contrast]) {\n${indent(lines, 3)}\n    }\n  }`;
-    return `${header}${statusComment(highContrast)}${LAYER_ORDER}\n\n@layer catalyst.contrast {\n${forced}\n\n${system}\n}\n`;
+    return `${header}${statusComment(highContrast)}${LAYER_ORDER}\n\n@layer catalyst.contrast {\n${rules.join('\n\n')}\n}\n`;
   }
 });
 

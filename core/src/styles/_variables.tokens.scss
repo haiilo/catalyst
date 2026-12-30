@@ -70,9 +70,9 @@
 
 // -----
 // -- Accessor for themeable color tokens as full CSS color values.
-// -- Resolves `--cat-color-*` first, then picks light or dark via light-dark():
-// -- light falls back to the legacy RGB triplet property, dark to `--cat-dark-*`
-// -- (set by the dark color stylesheet) and otherwise to the light value.
+// -- Resolves `--cat-color-*` first, then the legacy RGB triplet property.
+// -- Modes and themes overwrite the triplet property, so there is one variable
+// -- per color and consumers that read it follow the mode as well.
 // -- The chain is resolved where the component renders, so overrides on any
 // -- ancestor element keep working. Alpha uses color-mix().
 // -----
