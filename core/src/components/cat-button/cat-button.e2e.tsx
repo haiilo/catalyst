@@ -151,6 +151,21 @@ describe('cat-button', () => {
       expect(await primaryButtonBg('btn-color-override')).toBe(BRAND_DARK);
     });
 
+    it('keeps a subtree light with color-scheme: light while the page is dark', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      addStyle('.color-scheme-light { color-scheme: light; }');
+      expect(await primaryButtonBg('color-scheme-light')).toBe(BRAND_DEFAULT);
+    });
+
+    it('restores the light default in a light subtree that resets a legacy override', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      overrideLegacyBrand();
+      addStyle('.color-scheme-light { color-scheme: light; --cat-primary-bg: initial; }');
+      expect(await primaryButtonBg('color-scheme-light')).toBe(BRAND_DEFAULT);
+    });
+
     it('applies ::part(button) styles from outside', async () => {
       loadDarkColors();
       addStyle(
