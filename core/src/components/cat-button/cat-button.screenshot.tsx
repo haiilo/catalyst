@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, beforeEach } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { page } from '@vitest/browser/context';
 import darkColorsCss from '@haiilo/catalyst-tokens/dist/css/color-dark.css?raw';
+import highContrastCss from '@haiilo/catalyst-tokens/dist/css/color-high-contrast.css?raw';
 import themeNextCss from '@haiilo/catalyst-tokens/dist/css/theme-next.css?raw';
 
 const COLORS = ['secondary', 'primary', 'danger', 'info', 'success', 'warning'] as const;
@@ -256,6 +257,53 @@ describe('cat-button', () => {
       await expect(root).toMatchScreenshot();
     });
   });
+  describe('high contrast', () => {
+    const CONTRASTS = ['default', 'more'] as const;
+    const injected: HTMLStyleElement[] = [];
+
+    beforeEach(() => {
+      [darkColorsCss, highContrastCss].forEach(css => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.appendChild(style);
+        injected.push(style);
+      });
+    });
+
+    afterEach(() => {
+      injected.splice(0).forEach(style => style.remove());
+      delete document.documentElement.dataset.catContrast;
+    });
+
+    it.each(CONTRASTS)('%s contrast light and dark', async contrast => {
+      document.documentElement.dataset.catContrast = contrast === 'more' ? 'more' : 'no-preference';
+      const { root } = await render(
+        <div style={{ padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '8px' }}>
+          {SCHEMES.map(scheme => (
+            <div key={scheme} style={{ ...SCHEME_SURFACE(scheme), display: 'flex', gap: '8px', padding: '8px' }}>
+              <cat-button variant="filled" color="primary">
+                Filled
+              </cat-button>
+              <cat-button variant="outlined" color="primary">
+                Outlined
+              </cat-button>
+              <cat-button variant="text" color="primary">
+                Text
+              </cat-button>
+              <cat-button variant="outlined" color="secondary">
+                Outlined
+              </cat-button>
+              <cat-button variant="outlined" color="secondary" disabled>
+                Disabled
+              </cat-button>
+            </div>
+          ))}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
+  });
+
   describe('themes', () => {
     const THEMES = ['legacy', 'next'] as const;
     const injected: HTMLStyleElement[] = [];

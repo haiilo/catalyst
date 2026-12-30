@@ -4,12 +4,24 @@ import { fileHeader, resolveReferences } from 'style-dictionary/utils';
 import tinycolor from 'tinycolor2';
 
 const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf-8'));
-const darkMode = readJson('./modes/dark.json');
+const darkModeFile = readJson('./modes/dark.json');
+const highContrast = readJson('./modes/high-contrast.json');
 const themes = { next: readJson('./themes/next.json') };
+
+// Mode and theme files map token paths to values. Keys starting with `$` are
+// metadata; a value is either a string or an object with `$value` and a
+// `$description` that says where the value comes from.
+const modeEntries = source =>
+  Object.entries(source ?? {})
+    .filter(([key]) => !key.startsWith('$'))
+    .map(([key, value]) => [key, typeof value === 'string' ? value : value.$value]);
+const darkMode = Object.fromEntries(modeEntries(darkModeFile));
+const statusComment = source => (source.$description ? `/* ${source.$description} */\n\n` : '');
 
 // Catalyst defaults live in cascade layers, so unlayered consumer overrides
 // always win regardless of selector specificity or stylesheet order.
-const LAYER_ORDER = '@layer catalyst.mode, catalyst.theme;';
+// High contrast comes last, so it wins over mode and theme values.
+const LAYER_ORDER = '@layer catalyst.mode, catalyst.theme, catalyst.contrast;';
 
 const isModernColor = token => token.$type === 'color' && !!token.cssProp;
 
@@ -42,7 +54,7 @@ StyleDictionary.registerFormat({
         const dark = resolveReferences(darkMode[token.path.join('.')], dictionary.tokens, { usesDtcg: true });
         return `  --cat-dark-${token.cssProp}: ${dark};`;
       });
-    return `${header}${LAYER_ORDER}\n\n@layer catalyst.mode {\n  :root {\n${lines.map(line => `  ${line}`).join('\n')}\n  }\n}\n`;
+    return `${header}${statusComment(darkModeFile)}${LAYER_ORDER}\n\n@layer catalyst.mode {\n  :root {\n${lines.map(line => `  ${line}`).join('\n')}\n  }\n}\n`;
   }
 });
 
@@ -58,33 +70,54 @@ const themeValue = (token, value, dictionary) => {
   return resolved;
 };
 
+// Light values are written as legacy RGB triplets to `--cat-*`, dark values
+// as full colors to `--cat-dark-*`. Used by themes and by high contrast.
+const overrideLines = (label, source, dictionary) => {
+  const byPath = new Map(dictionary.allTokens.filter(token => token.cssProp).map(token => [token.path.join('.'), token]));
+  const tokenFor = key => {
+    const token = byPath.get(key);
+    if (!token) {
+      throw new Error(`${label} references unknown or non-themeable token: ${key}`);
+    }
+    return token;
+  };
+  const light = modeEntries(source.light).map(([key, value]) => {
+    const token = tokenFor(key);
+    return `--cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`;
+  });
+  const dark = modeEntries(source.dark).map(([key, value]) => {
+    const token = tokenFor(key);
+    if (token.$type !== 'color') {
+      throw new Error(`${label} dark values must be colors: ${key}`);
+    }
+    return `--cat-dark-${token.cssProp}: ${resolveReferences(value, dictionary.tokens, { usesDtcg: true })};`;
+  });
+  return [...light, ...dark];
+};
+
+const indent = (lines, depth) => lines.map(line => `${'  '.repeat(depth)}${line}`).join('\n');
+
 StyleDictionary.registerFormat({
   name: 'css/theme',
   format: async function({ dictionary, file, options }) {
     const { name } = options;
-    const theme = themes[name];
-    const byPath = new Map(dictionary.allTokens.filter(token => token.cssProp).map(token => [token.path.join('.'), token]));
-    const tokenFor = key => {
-      const token = byPath.get(key);
-      if (!token) {
-        throw new Error(`themes/${name}.json references unknown or non-themeable token: ${key}`);
-      }
-      return token;
-    };
-    const light = Object.entries(theme.light ?? {}).map(([key, value]) => {
-      const token = tokenFor(key);
-      return `    --cat-${token.cssProp}: ${themeValue(token, value, dictionary)};`;
-    });
-    const dark = Object.entries(theme.dark ?? {}).map(([key, value]) => {
-      const token = tokenFor(key);
-      if (token.$type !== 'color') {
-        throw new Error(`themes/${name}.json dark values must be colors: ${key}`);
-      }
-      return `    --cat-dark-${token.cssProp}: ${resolveReferences(value, dictionary.tokens, { usesDtcg: true })};`;
-    });
+    const lines = overrideLines(`themes/${name}.json`, themes[name], dictionary);
     const header = await fileHeader({ file });
-    const body = [...light, ...dark].join('\n');
-    return `${header}${LAYER_ORDER}\n\n@layer catalyst.theme {\n  :root[data-cat-theme='${name}'] {\n${body}\n  }\n}\n`;
+    return `${header}${LAYER_ORDER}\n\n@layer catalyst.theme {\n  :root[data-cat-theme='${name}'] {\n${indent(lines, 2)}\n  }\n}\n`;
+  }
+});
+
+// High contrast is on when the consuming app sets data-cat-contrast='more'.
+// Without the attribute it follows the operating system setting; any other
+// attribute value (e.g. 'no-preference') switches it off.
+StyleDictionary.registerFormat({
+  name: 'css/highContrast',
+  format: async function({ dictionary, file }) {
+    const lines = overrideLines('modes/high-contrast.json', highContrast, dictionary);
+    const header = await fileHeader({ file });
+    const forced = `  :root[data-cat-contrast='more'] {\n${indent(lines, 2)}\n  }`;
+    const system = `  @media (prefers-contrast: more) {\n    :root:not([data-cat-contrast]) {\n${indent(lines, 3)}\n    }\n  }`;
+    return `${header}${statusComment(highContrast)}${LAYER_ORDER}\n\n@layer catalyst.contrast {\n${forced}\n\n${system}\n}\n`;
   }
 });
 
@@ -256,6 +289,17 @@ export default {
       files: [{
         destination: 'color-dark.css',
         format: 'css/darkColors',
+        options: {
+          fileHeader: 'cat/header'
+        }
+      }]
+    },
+    cssHighContrast: {
+      transforms: ['cat/valueObjects', 'attribute/cti', 'name/kebab', 'color/css'],
+      buildPath: 'dist/css/',
+      files: [{
+        destination: 'color-high-contrast.css',
+        format: 'css/highContrast',
         options: {
           fileHeader: 'cat/header'
         }

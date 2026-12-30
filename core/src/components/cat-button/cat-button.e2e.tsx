@@ -1,9 +1,13 @@
 import { afterEach, describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import darkColorsCss from '@haiilo/catalyst-tokens/dist/css/color-dark.css?raw';
+import highContrastCss from '@haiilo/catalyst-tokens/dist/css/color-high-contrast.css?raw';
 
 const BRAND_DEFAULT = 'rgb(0, 129, 148)';
-const BRAND_DARK = 'rgb(45, 179, 195)';
+const BRAND_HIGH_CONTRAST = 'rgb(23, 91, 99)';
+const BRAND_HIGH_CONTRAST_DARK = 'rgb(45, 179, 195)';
+const SURFACE_LIGHT = 'rgb(255, 255, 255)';
+const SURFACE_DARK = 'rgb(45, 49, 55)';
 const CUSTOMER_BRAND = 'rgb(91, 94, 219)';
 const TEAM_OVERRIDE = 'rgb(200, 60, 90)';
 const CUSTOMER_BRAND_DARK = 'rgb(160, 162, 240)';
@@ -21,17 +25,29 @@ function loadDarkColors(): void {
   addStyle(darkColorsCss);
 }
 
+function loadHighContrast(): void {
+  addStyle(highContrastCss);
+}
+
 function overrideLegacyBrand(selector = ':root'): void {
   addStyle(`${selector} { --cat-primary-bg: 91, 94, 219; }`);
+}
+
+function overrideLegacyOutlinedBg(selector = ':root'): void {
+  addStyle(`${selector} { --cat-primary-bg-outlined: 200, 60, 90; }`);
+}
+
+function useHighContrast(value = 'more'): void {
+  document.documentElement.dataset.catContrast = value;
 }
 
 function useDarkScheme(): void {
   document.documentElement.style.colorScheme = 'dark';
 }
 
-async function primaryButton(wrapperClass?: string): Promise<Element> {
+async function primaryButton(wrapperClass?: string, variant: 'filled' | 'outlined' = 'filled'): Promise<Element> {
   const button = (
-    <cat-button color="primary" variant="filled">
+    <cat-button color="primary" variant={variant}>
       Save
     </cat-button>
   );
@@ -48,10 +64,16 @@ async function primaryButtonBg(wrapperClass?: string): Promise<string> {
   return getComputedStyle(await primaryButton(wrapperClass)).backgroundColor;
 }
 
+// The outlined background has a dark value; the brand (filled background) has none.
+async function outlinedButtonBg(wrapperClass?: string): Promise<string> {
+  return getComputedStyle(await primaryButton(wrapperClass, 'outlined')).backgroundColor;
+}
+
 describe('cat-button', () => {
   afterEach(() => {
     injected.splice(0).forEach(element => element.remove());
     document.documentElement.style.colorScheme = '';
+    delete document.documentElement.dataset.catContrast;
   });
 
   it('renders', async () => {
@@ -83,14 +105,27 @@ describe('cat-button', () => {
     it('switches to the dark value with color-scheme: dark', async () => {
       loadDarkColors();
       useDarkScheme();
-      expect(await primaryButtonBg()).toBe(BRAND_DARK);
+      expect(await outlinedButtonBg()).toBe(SURFACE_DARK);
     });
 
-    it('ignores a legacy brand override in dark mode', async () => {
+    it('ignores a legacy override in dark mode for a color with a dark value', async () => {
+      loadDarkColors();
+      overrideLegacyOutlinedBg();
+      useDarkScheme();
+      expect(await outlinedButtonBg()).toBe(SURFACE_DARK);
+    });
+
+    it('keeps the brand in dark mode while it has no dark value', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      expect(await primaryButtonBg()).toBe(BRAND_DEFAULT);
+    });
+
+    it('keeps a legacy brand override in dark mode while the brand has no dark value', async () => {
       loadDarkColors();
       overrideLegacyBrand();
       useDarkScheme();
-      expect(await primaryButtonBg()).toBe(BRAND_DARK);
+      expect(await primaryButtonBg()).toBe(CUSTOMER_BRAND);
     });
 
     it('applies scoped legacy overrides without the dark stylesheet', async () => {
@@ -147,23 +182,30 @@ describe('cat-button', () => {
     it('uses the dark value for a legacy triplet override on a wrapper in dark mode', async () => {
       loadDarkColors();
       useDarkScheme();
+      overrideLegacyOutlinedBg('.btn-color-override');
+      expect(await outlinedButtonBg('btn-color-override')).toBe(SURFACE_DARK);
+    });
+
+    it('keeps a legacy brand override on a wrapper in dark mode while the brand has no dark value', async () => {
+      loadDarkColors();
+      useDarkScheme();
       addStyle('.btn-color-override { --cat-primary-bg: 200, 60, 90; }');
-      expect(await primaryButtonBg('btn-color-override')).toBe(BRAND_DARK);
+      expect(await primaryButtonBg('btn-color-override')).toBe(TEAM_OVERRIDE);
     });
 
     it('keeps a subtree light with color-scheme: light while the page is dark', async () => {
       loadDarkColors();
       useDarkScheme();
       addStyle('.color-scheme-light { color-scheme: light; }');
-      expect(await primaryButtonBg('color-scheme-light')).toBe(BRAND_DEFAULT);
+      expect(await outlinedButtonBg('color-scheme-light')).toBe(SURFACE_LIGHT);
     });
 
     it('restores the light default in a light subtree that resets a legacy override', async () => {
       loadDarkColors();
       useDarkScheme();
-      overrideLegacyBrand();
-      addStyle('.color-scheme-light { color-scheme: light; --cat-primary-bg: initial; }');
-      expect(await primaryButtonBg('color-scheme-light')).toBe(BRAND_DEFAULT);
+      overrideLegacyOutlinedBg();
+      addStyle('.color-scheme-light { color-scheme: light; --cat-primary-bg-outlined: initial; }');
+      expect(await outlinedButtonBg('color-scheme-light')).toBe(SURFACE_LIGHT);
     });
 
     it('applies ::part(button) styles from outside', async () => {
@@ -175,6 +217,55 @@ describe('cat-button', () => {
       expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
       expect(style.borderTopLeftRadius).toBe('999px');
       expect(style.paddingLeft).toBe('20px');
+    });
+  });
+
+  describe('high contrast', () => {
+    it('changes nothing while high contrast is not requested', async () => {
+      loadDarkColors();
+      loadHighContrast();
+      useHighContrast('no-preference');
+      expect(await primaryButtonBg()).toBe(BRAND_DEFAULT);
+    });
+
+    it('applies the high-contrast value with data-cat-contrast="more"', async () => {
+      loadDarkColors();
+      loadHighContrast();
+      useHighContrast();
+      expect(await primaryButtonBg()).toBe(BRAND_HIGH_CONTRAST);
+    });
+
+    it('applies the dark high-contrast value in dark mode', async () => {
+      loadDarkColors();
+      loadHighContrast();
+      useHighContrast();
+      useDarkScheme();
+      expect(await primaryButtonBg()).toBe(BRAND_HIGH_CONTRAST_DARK);
+    });
+
+    it('wins over the theme and mode layers regardless of stylesheet order', async () => {
+      loadHighContrast();
+      loadDarkColors();
+      addStyle('@layer catalyst.theme { :root:root:root { --cat-primary-bg: 1, 2, 3; } }');
+      useHighContrast();
+      expect(await primaryButtonBg()).toBe(BRAND_HIGH_CONTRAST);
+    });
+
+    it('lets a legacy consumer override win over high contrast', async () => {
+      loadDarkColors();
+      loadHighContrast();
+      overrideLegacyBrand();
+      useHighContrast();
+      expect(await primaryButtonBg()).toBe(CUSTOMER_BRAND);
+    });
+
+    it('lets a full color consumer override win over high contrast in dark mode', async () => {
+      loadDarkColors();
+      loadHighContrast();
+      addStyle('.area { --cat-color-primary-bg: light-dark(#5b5edb, #a0a2f0); }');
+      useHighContrast();
+      useDarkScheme();
+      expect(await primaryButtonBg('area')).toBe(CUSTOMER_BRAND_DARK);
     });
   });
 });
