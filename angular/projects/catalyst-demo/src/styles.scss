@@ -2,3 +2,6 @@
 
 $cat-font-path: '../../../../tokens/dist/assets/fonts' !default;
 @import '../../../../core/src/styles/index';
+
+// Dark values for the color scheme demo. Without this stylesheet Catalyst stays light.
+@import '../../../../tokens/dist/css/color-dark';

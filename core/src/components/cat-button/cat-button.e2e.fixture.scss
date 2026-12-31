@@ -1,0 +1,39 @@
+@use '../../styles/utils/color-scheme.mixins' as *;
+
+// A consumer stylesheet that overrides legacy color variables with the
+// scheme-colors mixin: page-wide and on a wrapper element.
+@include scheme-colors(
+  $light: (
+    '--cat-primary-bg-outlined': (
+      200,
+      60,
+      90
+    )
+  ),
+  $dark: (
+    '--cat-primary-bg-outlined': (
+      90,
+      30,
+      45
+    )
+  )
+);
+
+.scheme-wrapper {
+  @include scheme-colors(
+    $light: (
+      '--cat-primary-bg-outlined': (
+        10,
+        120,
+        60
+      )
+    ),
+    $dark: (
+      '--cat-primary-bg-outlined': (
+        5,
+        60,
+        30
+      )
+    )
+  );
+}

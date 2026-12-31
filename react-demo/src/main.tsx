@@ -1,4 +1,6 @@
 import '@haiilo/catalyst/dist/catalyst/catalyst.css';
+// Dark values for the color scheme demo. Without this stylesheet Catalyst stays light.
+import '../../tokens/dist/css/color-dark.css';
 import './styles.css';
 
 import { catI18nRegistry, catIconRegistry } from '@haiilo/catalyst';
