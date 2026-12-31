@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, DOCUMENT, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  DOCUMENT,
+  inject,
+  input,
+  signal
+} from '@angular/core';
 
 type Scheme = 'light' | 'dark';
 
@@ -15,6 +23,9 @@ type Scheme = 'light' | 'dark';
 })
 export class SchemeColorsDemoComponent {
   private readonly root = inject(DOCUMENT).documentElement;
+
+  /** Set when the component is rendered inside an area that is kept light; adapts the descriptions. */
+  readonly inLightArea = input(false);
 
   readonly schemes: { label: string; value: Scheme | null }[] = [
     { label: 'System', value: null },
