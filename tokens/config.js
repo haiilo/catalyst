@@ -26,8 +26,9 @@ const LAYER_ORDER = '@layer catalyst.mode, catalyst.theme, catalyst.contrast;';
 const isModernColor = token => token.$type === 'color' && !!token.cssProp;
 
 const legacyColor = token => {
-  const { r, g, b } = tinycolor(token.$value).toRgb();
-  return `rgb(var(--cat-${token.cssProp}, ${r}, ${g}, ${b}))`;
+  const { r, g, b, a } = tinycolor(token.$value).toRgb();
+  const parts = a === 1 ? `${r}, ${g}, ${b}` : `${r}, ${g}, ${b}, ${a}`;
+  return `rgb(var(--cat-${token.cssProp}, ${parts}))`;
 };
 
 // Components read one variable per color: the legacy RGB triplet. Modes and

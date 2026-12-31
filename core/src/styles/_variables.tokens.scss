@@ -91,6 +91,9 @@
 // -- Accessor for $tokens using a dot-separated key.
 // -- Automatically wraps RGB partials into an rgb() expression and
 // -- optionally adds an RGB alpha value.
+// -- A wrapped themeable color resolves like cat-color(), so it also picks up
+// -- an override written as `--cat-color-*`. With `$wrap: false` the result
+// -- stays the legacy RGB triplet, for assigning to a triplet property.
 // -----
 @function cat-token($key, $alpha: 1, $wrap: true) {
   $value: -cat-get($tokens, $key);
@@ -98,6 +101,9 @@
     @error 'Unknown token "#{-cat-join($key, '.')}".';
   }
   @if string.index($key, 'color.') == 1 {
+    @if $wrap and map.has-key(modern.$cat-colors-modern, '' + $key) {
+      @return cat-color('' + $key, $alpha);
+    }
     @if $wrap {
       @return cat-token-wrap($value, $alpha);
     } @else if meta.type-of($alpha) != 'number' or $alpha < 1 {
