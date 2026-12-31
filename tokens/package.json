@@ -19,7 +19,8 @@
   "scripts": {
     "prebuild": "pnpm run clean",
     "build": "style-dictionary build --config config.js",
-    "postbuild": "cpy --flat assets/fonts/* node_modules/source-sans/WOFF*/VF/* dist/assets/fonts",
+    "postbuild": "cpy --flat assets/fonts/* node_modules/source-sans/WOFF*/VF/* dist/assets/fonts && pnpm run test",
+    "test": "node --test \"test/*.test.js\"",
     "clean": "rm -rf ./dist",
     "reset": "rm -rf ./dist ./node_modules"
   },

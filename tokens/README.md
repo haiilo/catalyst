@@ -45,6 +45,28 @@ Run `npm run build` to build the project. The build artifacts will be stored in
 the `dist` directory. Artifacts will automatically be generated on the basis of
 the output configuration defined in `config.js`.
 
+### Modes and themes (experimental)
+
+Besides the tokens in `src`, the build generates three optional stylesheets that
+overwrite the color variables:
+
+| Source | Output | Switched by |
+| --- | --- | --- |
+| `modes/dark.json` | `dist/css/color-dark.css` | `data-cat-scheme` |
+| `modes/high-contrast.json` | `dist/css/color-high-contrast.css` | `data-cat-contrast` |
+| `themes/next.json` | `dist/css/theme-next.css` | `data-cat-theme` |
+
+Each file maps token paths to values. Themes and high contrast have a `light`
+and a `dark` set. A color changed in `light` needs a dark value, either in the
+file's own `dark` set or in `modes/dark.json`; the build fails otherwise. All
+values are interim until UX delivers the final ones, which the `$description`
+of each file says and the generated CSS repeats.
+
+### Test
+
+Run `pnpm run test` to check the generated stylesheets. The build runs the
+tests as its last step, so they need a finished build in `dist`.
+
 ### Publishing
 
 The library can be published by running `npm publish`. However, the preferred

@@ -1,0 +1,34 @@
+{
+  "$description": "Interim high-contrast values, to be finalized by UX. Picked from the existing ramps only to prove the mechanism: stronger borders and text, a darker brand in light mode and a lighter one in dark mode. Replace all of them with real values. Consumer overrides still win over these values, so a customer brand is not adjusted: open UX question.",
+  "light": {
+    "color.ui.font.muted": "{color.base.neutral.700}",
+    "color.ui.border.light": "{color.base.neutral.400}",
+    "color.ui.border.default": "{color.base.neutral.500}",
+    "color.ui.border.dark": "{color.base.neutral.600}",
+    "color.theme.primary.bg": "{color.base.brand.700}",
+    "color.theme.primary.bgHover": "{color.base.brand.700}",
+    "color.theme.primary.bgActive": "{color.base.brand.700}",
+    "color.theme.primary.text": "{color.base.brand.700}",
+    "color.theme.primary.textHover": "{color.base.brand.700}",
+    "color.theme.primary.textActive": "{color.base.brand.700}"
+  },
+  "dark": {
+    "color.ui.font.base": "{color.base.white}",
+    "color.ui.font.muted": "{color.base.neutral.100}",
+    "color.ui.border.light": "{color.base.neutral.400}",
+    "color.ui.border.default": "{color.base.neutral.300}",
+    "color.ui.border.dark": "{color.base.neutral.200}",
+    "color.theme.primary.bg": "{color.base.brand.200}",
+    "color.theme.primary.bgHover": "{color.base.brand.200}",
+    "color.theme.primary.bgActive": "{color.base.brand.200}",
+    "color.theme.primary.fill": "{color.base.neutral.700}",
+    "color.theme.primary.fillHover": "{color.base.neutral.700}",
+    "color.theme.primary.fillActive": "{color.base.neutral.700}",
+    "color.theme.primary.text": "{color.base.brand.200}",
+    "color.theme.primary.textHover": "{color.base.brand.200}",
+    "color.theme.primary.textActive": "{color.base.brand.200}",
+    "color.theme.secondary.text": "{color.base.white}",
+    "color.theme.secondary.textHover": "{color.base.white}",
+    "color.theme.secondary.textActive": "{color.base.white}"
+  }
+}

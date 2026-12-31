@@ -25,6 +25,40 @@ It is important to know that even if color variables are given in HEX values in 
 
 As you can see, the button (as well as other UI elements) will automatically adjust their color. However, this is only part of the story. When you hover over the button, you can see that it still uses the old background color. Head over to the Colors section of this documentation to learn more about Catalyst's concept to compose every theme (**Primary**, **Secondary**, **Success**, **Warning** and **Danger**) into 9 (3x3) color values. A fully adjusted primary theme looks like this:
 
+## Modes and themes (experimental)
+
+:::note
+**Experimental:** the stylesheets below ship with interim values that are still to be finalized by UX. Their values can change in any release, and each file repeats this note in a comment at its top.
+:::
+
+The tokens package builds three optional stylesheets. Each one overwrites the color variables from this page (and, for the theme, a few other variables), so components and your own styles that read those variables follow without changes. Nothing changes until you load a stylesheet.
+
+| Stylesheet | Purpose | Attribute on `<html>` |
+| --- | --- | --- |
+| `dist/css/color-dark.css` | Dark mode | `data-cat-scheme` |
+| `dist/css/color-high-contrast.css` | High contrast, in light and dark | `data-cat-contrast` |
+| `dist/css/theme-next.css` | The "new experience" theme | `data-cat-theme` |
+
+```css
+@import "@haiilo/catalyst-tokens/dist/css/color-dark.css";
+@import "@haiilo/catalyst-tokens/dist/css/color-high-contrast.css";
+@import "@haiilo/catalyst-tokens/dist/css/theme-next.css";
+```
+
+```html
+<html data-cat-scheme="dark" data-cat-contrast="more" data-cat-theme="next">
+```
+
+| Attribute | Values | Without the attribute |
+| --- | --- | --- |
+| `data-cat-scheme` | `dark`, `light` | Follows the system setting (`prefers-color-scheme`) |
+| `data-cat-contrast` | `more`; any other value switches high contrast off | Follows the system setting (`prefers-contrast`) |
+| `data-cat-theme` | `next` | The default theme |
+
+`data-cat-scheme` also works on any element inside the page: `dark` makes that part dark, and `light` keeps it light on a dark page. `data-cat-contrast` and `data-cat-theme` only work on the root element.
+
+The stylesheets live in the cascade layers `catalyst.mode`, `catalyst.theme` and `catalyst.contrast`, in this order, so high contrast wins over the theme and the theme over the mode. Your own overrides win over all three as long as they are not inside a layer. One limit: inside a `data-cat-scheme="light"` part of a dark page, the variables a mode changes fall back to the Catalyst default, not to an override set on `:root`. Set your override on that element as well.
+
 ## Other variables
 
 All other CSS properties can easily be adjusted, too. They follow the same naming pattern and can be placed on `:root` level. This allows to load a custom font face for your UI, use custom Emojis, have all your links be underlined by default or even remove rounded corners from all UI elements provided via Catalyst.
