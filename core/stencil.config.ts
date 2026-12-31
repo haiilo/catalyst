@@ -10,6 +10,11 @@ function getAssetsTokensPath() {
   return existsSync(assetsTokensPath) ? '.' + assetsTokensPath : '../.' + assetsTokensPath;
 }
 
+function getStylesTokensPath() {
+  const stylesTokensPath = './node_modules/@haiilo/catalyst-tokens/dist/css';
+  return existsSync(stylesTokensPath) ? '.' + stylesTokensPath : '../.' + stylesTokensPath;
+}
+
 function getAssetsIconsPath() {
   const assetsTokensPath = './node_modules/@haiilo/catalyst-icons/dist';
   return existsSync(assetsTokensPath) ? '.' + assetsTokensPath : '../.' + assetsTokensPath;
@@ -100,6 +105,11 @@ export const config: Config = {
         {
           src: getAssetsIconsPath(),
           dest: 'build/assets/icons'
+        },
+        {
+          // optional mode and theme stylesheets, loaded by the demo page
+          src: getStylesTokensPath(),
+          dest: 'build/tokens'
         },
         { src: '**/*.html' },
         { src: '**/*.css' }

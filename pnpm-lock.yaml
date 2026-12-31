@@ -268,6 +268,9 @@ importers:
       rxjs:
         specifier: 7.8.2
         version: 7.8.2
+      sass:
+        specifier: 1.108.2
+        version: 1.108.2
       stencil-inline-svg:
         specifier: 1.1.0
         version: 1.1.0

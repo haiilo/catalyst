@@ -1,0 +1,55 @@
+@use '../../../../../../core/src/styles/utils/color-scheme.mixins' as *;
+
+$light: (
+  '--cat-primary-bg-outlined': (
+    255,
+    228,
+    236
+  )
+);
+$dark: (
+  '--cat-primary-bg-outlined': (
+    110,
+    30,
+    55
+  )
+);
+
+:host {
+  display: block;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+
+  span {
+    min-width: 5rem;
+  }
+}
+
+.cases {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+// Reads Catalyst colors as consumers do today; follows the scheme without changes.
+.case {
+  padding: 1rem;
+  border: 1px solid rgb(var(--cat-border-color, 215, 219, 224));
+  border-radius: 0.5rem;
+  color: rgb(var(--cat-font-color-base, 27, 31, 38));
+  background: rgb(var(--cat-bg-surface, 255, 255, 255));
+}
+
+.with-host-context {
+  @include scheme-colors($light, $dark, $host-context: true);
+}
+
+.without-host-context {
+  @include scheme-colors($light, $dark);
+}

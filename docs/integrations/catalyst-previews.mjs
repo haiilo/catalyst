@@ -8,6 +8,9 @@
  *
  * - loads the Catalyst bundle and sets `data-example` on <html>, which keys the
  *   example's layout rules in styles/example-frame.css;
+ * - loads Catalyst's dark and high contrast values and keeps `data-cat-scheme`
+ *   in step with the site's own `data-theme`, so an example follows the mode
+ *   toggle of the site;
  * - neutralises Tailwind's preflight for the HTML elements it resets. Preflight
  *   sets `padding: 0` and `margin: 0` on `*`, and as an outer style it beats
  *   the `:host` rules of every Catalyst component, so cards, alerts and dividers
@@ -67,10 +70,22 @@ export default function catalystPreviews() {
             const marker = "/blume-examples/";
             const key = decodeURIComponent(location.pathname.slice(location.pathname.indexOf(marker) + marker.length)).replace(/\\/+$/, "");
             document.documentElement.dataset.example = key;
-            const style = document.createElement("link");
-            style.rel = "stylesheet";
-            style.href = "/catalyst/catalyst.css";
-            document.head.append(style);
+            for (const href of ["/catalyst/catalyst.css", "/catalyst/tokens/color-dark.css", "/catalyst/tokens/color-high-contrast.css"]) {
+              const style = document.createElement("link");
+              style.rel = "stylesheet";
+              style.href = href;
+              document.head.append(style);
+            }
+            const syncScheme = () => {
+              const theme = document.documentElement.dataset.theme;
+              if (theme === "dark" || theme === "light") {
+                document.documentElement.dataset.catScheme = theme;
+              } else {
+                delete document.documentElement.dataset.catScheme;
+              }
+            };
+            syncScheme();
+            new MutationObserver(syncScheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
             const script = document.createElement("script");
             script.type = "module";
             script.src = "/catalyst/preview.js";
