@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import { page } from '@vitest/browser/context';
+import { COLOR_MODES, resetColorMode, useColorMode } from '../../tests/color-modes';
 
 const COLORS = ['secondary', 'primary', 'danger', 'info', 'success', 'warning'] as const;
 const VARIANTS = ['outlined', 'filled', 'text', 'link'] as const;
@@ -113,5 +114,44 @@ describe('cat-button', () => {
       </div>
     );
     await expect(root).toMatchScreenshot();
+  });
+
+  describe('color modes', () => {
+    afterEach(() => resetColorMode());
+
+    it.each(COLOR_MODES)('%s', async mode => {
+      await useColorMode(mode);
+      const { root } = await render(
+        <div
+          style={{
+            padding: '10px',
+            display: 'inline-grid',
+            gridTemplateColumns: `auto repeat(${VARIANTS.length}, auto)`,
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <span></span>
+          {VARIANTS.map(variant => (
+            <span key={variant}>{variant}</span>
+          ))}
+          {COLORS.flatMap(color => [
+            <span key={color}>{color}</span>,
+            ...VARIANTS.map(variant => (
+              <cat-button key={`${color}-${variant}`} variant={variant} color={color}>
+                Save
+              </cat-button>
+            ))
+          ])}
+          <span>disabled</span>
+          {VARIANTS.map(variant => (
+            <cat-button key={variant} variant={variant} disabled>
+              Save
+            </cat-button>
+          ))}
+        </div>
+      );
+      await expect(root).toMatchScreenshot();
+    });
   });
 });

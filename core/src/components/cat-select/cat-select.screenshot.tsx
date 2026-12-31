@@ -4,6 +4,7 @@ import { page, userEvent } from '@vitest/browser/context';
 import { Subject } from 'rxjs';
 import { objectArrayConnector } from './connectors';
 import { catI18nRegistry } from '../cat-i18n/cat-i18n-registry';
+import { COLOR_MODES, resetColorMode, useColorMode } from '../../tests/color-modes';
 
 const OPTIONS = [
   { id: 'alpha', label: 'Alpha' },
@@ -467,6 +468,51 @@ describe('cat-select screenshot', () => {
     expect(select.shadowRoot!.activeElement).toBe(select.shadowRoot!.querySelector('input'));
 
     await expect(root).toMatchScreenshot();
+  });
+
+  describe('color modes', () => {
+    afterEach(() => resetColorMode());
+
+    it.each(COLOR_MODES)('%s', async mode => {
+      catI18nRegistry.set({ 'error.required': 'Select a team before continuing.' });
+      await useColorMode(mode);
+      const propsList: SelectProps[] = [
+        { label: 'Placeholder', placeholder: 'Choose a team', hint: 'This is a hint.' },
+        { label: 'Multiple', multiple: true, value: ['alpha', 'gamma'], clearable: true },
+        { label: 'Disabled', value: 'beta', disabled: true },
+        { label: 'Invalid', required: true, errors: ['required'], errorUpdate: true },
+        { label: 'Open', value: 'beta' }
+      ];
+      const { root } = await render(
+        <div
+          style={{
+            padding: '10px',
+            paddingBottom: '200px',
+            display: 'inline-flex',
+            flexDirection: 'column',
+            gap: '16px',
+            width: '280px'
+          }}
+        >
+          {propsList.map(props => (
+            <cat-select {...props} style={{ width: '100%' }}></cat-select>
+          ))}
+        </div>
+      );
+      const selects = [...root.querySelectorAll<HTMLCatSelectElement>('cat-select')];
+      for (const select of selects) {
+        await select.connect(objectArrayConnector(OPTIONS));
+        await waitForStable(select);
+      }
+      // Errors are shown once the select loses focus.
+      await selects[3].doFocus();
+      await selects[3].doBlur();
+      await waitForStable(selects[3]);
+      await openSelect(selects[4]);
+      await userEvent.hover(selects[4].shadowRoot!.querySelector('li.select-option')!);
+
+      await expect(root).toMatchScreenshot();
+    });
   });
 });
 
