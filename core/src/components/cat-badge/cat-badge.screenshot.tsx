@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { h, render, waitForStable } from '@stencil/vitest';
 import { page } from '@vitest/browser/context';
+import { COLOR_MODES, resetColorMode, useColorMode } from '../../tests/color-modes';
 
 const VARIANTS = ['filled', 'outlined'] as const;
 const COLORS = ['primary', 'secondary', 'info', 'success', 'warning', 'danger'] as const;
@@ -145,5 +146,44 @@ describe('cat-badge', () => {
     expect(badges[0].dataset.iconBadge).toBeUndefined();
     expect(badges[1].dataset.iconBadge).toBe('m');
     await expect(root).toMatchScreenshot();
+  });
+
+  describe('color modes', () => {
+    afterEach(() => resetColorMode());
+
+    it.each(COLOR_MODES)('%s', async mode => {
+      await useColorMode(mode);
+      const { root } = await render(
+        <div
+          style={{
+            padding: '10px',
+            display: 'inline-grid',
+            gridTemplateColumns: `auto repeat(${VARIANTS.length + 1}, auto)`,
+            alignItems: 'center',
+            justifyItems: 'start',
+            gap: '8px 16px'
+          }}
+        >
+          <span></span>
+          {VARIANTS.map(variant => (
+            <span key={variant}>{variant}</span>
+          ))}
+          <span>icon</span>
+          {COLORS.flatMap(color => [
+            <span key={color}>{color}</span>,
+            ...VARIANTS.map(variant => (
+              <cat-badge key={`${color}-${variant}`} variant={variant} color={color}>
+                New
+              </cat-badge>
+            )),
+            <cat-badge key={`${color}-icon`} color={color} icon="star-filled">
+              New
+            </cat-badge>
+          ])}
+        </div>
+      );
+
+      await expect(root).toMatchScreenshot();
+    });
   });
 });

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { h, render } from '@stencil/vitest';
+import { COLOR_MODES, resetColorMode, useColorMode } from '../../tests/color-modes';
 
 const PULL_CLASSES = [
   'cat-card-pull-h',
@@ -61,5 +62,26 @@ describe('cat-card', () => {
     );
 
     await expect(root).toMatchScreenshot();
+  });
+
+  describe('color modes', () => {
+    afterEach(() => resetColorMode());
+
+    it.each(COLOR_MODES)('%s', async mode => {
+      await useColorMode(mode);
+      const { root } = await render(
+        <div style={{ padding: '16px', display: 'inline-block', width: '360px' }}>
+          <cat-card>
+            <h3>Card title</h3>
+            <p>
+              The card is a surface on the page background, with text and <a href="#">a link</a>.
+            </p>
+            <p class="cat-text-muted">Muted text on the surface.</p>
+          </cat-card>
+        </div>
+      );
+
+      await expect(root).toMatchScreenshot();
+    });
   });
 });

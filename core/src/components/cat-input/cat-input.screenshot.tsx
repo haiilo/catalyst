@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { h, render, waitForStable } from '@stencil/vitest';
 import { page, userEvent } from '@vitest/browser/context';
 import { catI18nRegistry } from '../cat-i18n/cat-i18n-registry';
+import { COLOR_MODES, resetColorMode, useColorMode } from '../../tests/color-modes';
 
 const COLUMN = { padding: '10px', display: 'inline-flex', flexDirection: 'column', gap: '16px', width: '340px' };
 const SINGLE = { padding: '10px', display: 'inline-block', width: '340px' };
@@ -234,5 +235,33 @@ describe('cat-input', () => {
     expect(nativeInput(root).type).toBe('text');
     expect(catInput.shadowRoot!.activeElement).toBeNull();
     await expect(root).toMatchScreenshot();
+  });
+
+  describe('color modes', () => {
+    afterEach(() => resetColorMode());
+
+    it.each(COLOR_MODES)('%s', async mode => {
+      catI18nRegistry.set({ 'error.required': 'Enter a name before continuing.' });
+      await useColorMode(mode);
+      const { root } = await render(
+        <div style={COLUMN}>
+          <cat-input label="Placeholder" placeholder="Enter your name" hint="This is a hint." />
+          <cat-input label="Value" value="Jane Doe" requiredMarker="optional" maxLength={20} />
+          <cat-input label="Disabled" value="Jane Doe" disabled />
+          <cat-input label="Readonly" value="Jane Doe" readonly />
+          <cat-input label="Affixes and icon" textPrefix="$" textSuffix="USD" icon="user-outlined" value="100" />
+          <cat-input label="Clearable" value="Jane Doe" clearable />
+          <cat-input label="Invalid" required errors={['required']} errorUpdate={true} />
+        </div>
+      );
+
+      // Errors are shown once the input loses focus.
+      const input = nativeInput(root, 6);
+      await userEvent.click(input);
+      input.blur();
+      await waitForStable(root.querySelectorAll('cat-input')[6]);
+      await page.elementLocator(document.body).hover();
+      await expect(root).toMatchScreenshot();
+    });
   });
 });
