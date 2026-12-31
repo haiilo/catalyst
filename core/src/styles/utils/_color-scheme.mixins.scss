@@ -17,19 +17,36 @@
 /// overrides on a wrapper element. Inside a selector it supports one level of
 /// nesting: a light area on a dark page, not a dark area inside that again.
 ///
+/// In an Angular component stylesheet with emulated encapsulation, the default
+/// output works on `:host` only. For a selector inside the component, pass
+/// `$host-context: true`: the scheme is then matched with `:host-context()`,
+/// which Angular resolves against the ancestors of the component.
+///
 /// @param {Map} $light - variable names and their light values
 /// @param {Map} $dark - variable names and their dark values
+/// @param {Boolean} $host-context - match the scheme with `:host-context()`
 /// @example scss
 ///   @include scheme-colors(
 ///     $light: ('--cat-bg': (250, 250, 250)),
 ///     $dark: ('--cat-bg': (40, 40, 40))
 ///   );
-@mixin scheme-colors($light: (), $dark: ()) {
+@mixin scheme-colors($light: (), $dark: (), $host-context: false) {
   $target: &;
   $base: ':root';
   $dark-attribute: ":root[data-cat-scheme='dark'], :root [data-cat-scheme='dark']";
   $dark-system: ':root:not([data-cat-scheme])';
   $light-area: ":root [data-cat-scheme='light']";
+
+  @if $host-context {
+    @if not $target {
+      @error 'scheme-colors: $host-context needs a selector inside a component stylesheet.';
+    }
+
+    // The second selector of each pair covers an area inside the component's own template.
+    $dark-attribute: ":host-context([data-cat-scheme='dark']), [data-cat-scheme='dark']";
+    $dark-system: ':host-context(:root:not([data-cat-scheme]))';
+    $light-area: ":host-context([data-cat-scheme='light']:not(:root)), [data-cat-scheme='light']";
+  }
 
   @if $target {
     $base: $target;
