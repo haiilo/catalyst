@@ -228,7 +228,7 @@ The result still reads the CSS variable, with the token value as fallback, so it
 The result is a CSS expression, not a Sass color: do not pass it to `rgba()` or to Sass color functions. Use the `$alpha` parameter for transparency.
 
 :::note
-**Experimental:** the result first reads a variable with the prefix `--cat-color-`, for example `--cat-color-primary-bg`. It takes a full CSS color such as `#663399` instead of RGB parts. Not all components read it yet, so keep overriding the RGB parts for now.
+**Experimental:** the result first reads a variable with the prefix `--cat-color-`, for example `--cat-color-primary-bg`. It takes a full CSS color such as `#663399` instead of RGB parts. If both are set, the full color wins. Overriding the RGB parts keeps working.
 :::
 
 :::note
