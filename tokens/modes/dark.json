@@ -1,0 +1,101 @@
+{
+  "$description": "Interim dark values, to be finalized by UX. Taken from the dark mode of coyo. They are computed ad hoc, not taken from a systematic colour ramp: replace them once UX delivers dark ramps. Primary (the customer brand) has no dark value on purpose: the brand colour in dark mode is an open UX question. Entries with a $description hold a computed colour; all others reference an existing token.",
+  "color.ui.font.muted": "{color.base.neutral.300}",
+  "color.ui.font.base": "{color.base.neutral.100}",
+  "color.ui.border.light": "{color.base.neutral.600}",
+  "color.ui.border.default": "{color.base.neutral.600}",
+  "color.ui.border.dark": "{color.base.neutral.500}",
+  "color.ui.background.canvas": {
+    "$value": "{color.base.neutral.700}",
+    "$description": "Interim, to be finalized by UX: the page background of coyo in dark mode."
+  },
+  "color.ui.background.surface": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: 8% white mixed into color.base.neutral.700, as in coyo."
+  },
+  "color.ui.background.muted": {
+    "$value": "#24282f",
+    "$description": "Interim, to be finalized by UX: 4% white mixed into color.base.neutral.700, as in coyo."
+  },
+  "color.ui.background.input": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: 8% white mixed into color.base.neutral.700, as in coyo."
+  },
+  "color.ui.background.skeleton": "{color.base.neutral.600}",
+  "color.ui.background.skeletonHighlight": "{color.base.neutral.500}",
+  "color.theme.primary.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.secondary.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.info.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.success.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.warning.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.danger.bgOutlined": {
+    "$value": "#2d3137",
+    "$description": "Interim, to be finalized by UX: follows the dark surface, as in coyo."
+  },
+  "color.theme.secondary.text": "{color.base.neutral.100}",
+  "color.theme.secondary.textHover": "{color.base.neutral.100}",
+  "color.theme.secondary.textActive": "{color.base.neutral.100}",
+  "color.theme.danger.text": {
+    "$value": "#ea8f7a",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.red.400, as in coyo."
+  },
+  "color.theme.danger.textHover": {
+    "$value": "#dd8c79",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.red.500, as in coyo."
+  },
+  "color.theme.danger.textActive": {
+    "$value": "#d28a78",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.red.600, as in coyo."
+  },
+  "color.theme.warning.text": {
+    "$value": "#caa873",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.orange.700, as in coyo."
+  },
+  "color.theme.warning.textHover": {
+    "$value": "#caa873",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.orange.700, as in coyo."
+  },
+  "color.theme.warning.textActive": {
+    "$value": "#caa873",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.orange.700, as in coyo."
+  },
+  "color.theme.success.text": {
+    "$value": "#73bba3",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.green.400, as in coyo."
+  },
+  "color.theme.success.textHover": {
+    "$value": "#73b39e",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.green.500, as in coyo."
+  },
+  "color.theme.success.textActive": {
+    "$value": "#73ac99",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.green.600, as in coyo."
+  },
+  "color.theme.info.text": {
+    "$value": "#73b2f1",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.blue.400, as in coyo."
+  },
+  "color.theme.info.textHover": {
+    "$value": "#73aef0",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.blue.500, as in coyo."
+  },
+  "color.theme.info.textActive": {
+    "$value": "#73a8ed",
+    "$description": "Interim, to be finalized by UX: 45% white mixed into color.base.blue.600, as in coyo."
+  }
+}

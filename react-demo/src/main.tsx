@@ -1,4 +1,8 @@
 import '@haiilo/catalyst/dist/catalyst/catalyst.css';
+// Optional mode and theme values (experimental). Without them Catalyst stays light.
+import '../../tokens/dist/css/color-dark.css';
+import '../../tokens/dist/css/color-high-contrast.css';
+import '../../tokens/dist/css/theme-next.css';
 import './styles.css';
 
 import { catI18nRegistry, catIconRegistry } from '@haiilo/catalyst';

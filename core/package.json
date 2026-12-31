@@ -81,6 +81,7 @@
     "puppeteer": "24.32.0",
     "replace-in-file": "8.4.0",
     "rxjs": "7.8.2",
+    "sass": "1.108.2",
     "stencil-inline-svg": "1.1.0",
     "stylelint": "16.26.1",
     "stylelint-config-prettier-scss": "1.0.0",

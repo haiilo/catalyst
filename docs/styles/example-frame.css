@@ -3,36 +3,6 @@ html[data-theme="dark"] body {
   color: var(--blume-foreground);
 }
 
-html[data-theme="dark"] cat-card,
-html[data-theme="dark"] cat-date-inline {
-  color: #1f2328;
-}
-
-html[data-theme="dark"] cat-date-inline {
-  background: #fff;
-  border-radius: 0.5rem;
-  padding: 0.75rem;
-}
-
-html[data-theme="dark"] cat-select {
-  color: #1f2328;
-}
-
-html[data-theme="dark"] cat-select::part(label) {
-  color: var(--blume-foreground);
-}
-
-html[data-theme="dark"] cat-input::part(input),
-html[data-theme="dark"] cat-tag::part(input),
-html[data-theme="dark"] cat-textarea::part(textarea) {
-  color: #1f2328;
-}
-
-html[data-theme="dark"] cat-button[color="secondary"][variant="text"]::part(content),
-html[data-theme="dark"] cat-button[color="secondary"][variant="link"]::part(content) {
-  color: var(--blume-foreground);
-}
-
 html[data-example^="layout/"] [data-blume-example] span,
 html[data-example^="spacing/"] [data-blume-example] span,
 html[data-example^="elevation/"] [data-blume-example] div {

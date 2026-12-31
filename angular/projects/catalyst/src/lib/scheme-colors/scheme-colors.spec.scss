@@ -1,0 +1,59 @@
+@use '../../../../../../core/src/styles/utils/color-scheme.mixins' as *;
+
+:host {
+  @include scheme-colors(
+    $light: (
+      '--cat-bg': (
+        1,
+        1,
+        1
+      )
+    ),
+    $dark: (
+      '--cat-bg': (
+        2,
+        2,
+        2
+      )
+    )
+  );
+}
+
+.inner {
+  @include scheme-colors(
+    $light: (
+      '--cat-bg-surface': (
+        3,
+        3,
+        3
+      )
+    ),
+    $dark: (
+      '--cat-bg-surface': (
+        4,
+        4,
+        4
+      )
+    ),
+    $host-context: true
+  );
+}
+
+.inner-default {
+  @include scheme-colors(
+    $light: (
+      '--cat-bg-muted': (
+        5,
+        5,
+        5
+      )
+    ),
+    $dark: (
+      '--cat-bg-muted': (
+        6,
+        6,
+        6
+      )
+    )
+  );
+}
