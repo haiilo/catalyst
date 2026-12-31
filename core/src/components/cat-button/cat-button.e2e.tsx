@@ -2,6 +2,7 @@ import { afterEach, describe, it, expect } from 'vitest';
 import { render, h } from '@stencil/vitest';
 import darkColorsCss from '@haiilo/catalyst-tokens/dist/css/color-dark.css?raw';
 import highContrastCss from '@haiilo/catalyst-tokens/dist/css/color-high-contrast.css?raw';
+import schemeColorsCss from './cat-button.e2e.fixture.scss?inline';
 
 const BRAND_DEFAULT = 'rgb(0, 129, 148)';
 const BRAND_HIGH_CONTRAST = 'rgb(23, 91, 99)';
@@ -11,6 +12,9 @@ const SURFACE_DARK = 'rgb(45, 49, 55)';
 const CUSTOMER_BRAND = 'rgb(91, 94, 219)';
 const TEAM_OVERRIDE = 'rgb(200, 60, 90)';
 const CUSTOMER_BRAND_DARK = 'rgb(160, 162, 240)';
+const TEAM_OVERRIDE_DARK = 'rgb(90, 30, 45)';
+const WRAPPER_OVERRIDE = 'rgb(10, 120, 60)';
+const WRAPPER_OVERRIDE_DARK = 'rgb(5, 60, 30)';
 
 const injected: HTMLElement[] = [];
 
@@ -27,6 +31,11 @@ function loadDarkColors(): void {
 
 function loadHighContrast(): void {
   addStyle(highContrastCss);
+}
+
+// Overrides written with the scheme-colors mixin: page-wide and on .scheme-wrapper.
+function loadSchemeColorOverrides(): void {
+  addStyle(schemeColorsCss);
 }
 
 function overrideLegacyBrand(selector = ':root'): void {
@@ -81,6 +90,24 @@ async function primaryButtonBg(wrapperClass?: string): Promise<string> {
 // The outlined background has a dark value; the brand (filled background) has none.
 async function outlinedButtonBg(wrapperClass?: string, wrapperScheme?: Scheme): Promise<string> {
   return getComputedStyle(await primaryButton(wrapperClass, 'outlined', wrapperScheme)).backgroundColor;
+}
+
+// An outlined button in a wrapper that sits inside an area with its own color scheme.
+async function outlinedButtonBgInArea(areaScheme: Scheme, wrapperClass: string): Promise<string> {
+  const { root } = await render(
+    <div data-cat-scheme={areaScheme}>
+      <div class={wrapperClass}>
+        <cat-button color="primary" variant="outlined">
+          Save
+        </cat-button>
+      </div>
+    </div>
+  );
+  const inner = root.querySelector('cat-button')?.shadowRoot?.querySelector('.cat-button-primary');
+  if (!inner) {
+    throw new Error('cat-button did not render its inner button');
+  }
+  return getComputedStyle(inner).backgroundColor;
 }
 
 // A consumer element that reads a Catalyst color in its own CSS, as consumers do today.
@@ -248,6 +275,67 @@ describe('cat-button', () => {
       expect(style.backgroundColor).toBe('rgb(1, 2, 3)');
       expect(style.borderTopLeftRadius).toBe('999px');
       expect(style.paddingLeft).toBe('20px');
+    });
+  });
+
+  describe('overrides written with the scheme-colors mixin', () => {
+    it('applies the light value in light mode', async () => {
+      loadDarkColors();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg()).toBe(TEAM_OVERRIDE);
+    });
+
+    it('applies the dark value in dark mode', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg()).toBe(TEAM_OVERRIDE_DARK);
+    });
+
+    it('applies the dark value in a dark subtree on a light page', async () => {
+      loadDarkColors();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg('area', 'dark')).toBe(TEAM_OVERRIDE_DARK);
+    });
+
+    it('keeps the light value inside a light subtree on a dark page', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg('area', 'light')).toBe(TEAM_OVERRIDE);
+    });
+
+    it('applies regardless of stylesheet order', async () => {
+      loadSchemeColorOverrides();
+      loadDarkColors();
+      useDarkScheme();
+      expect(await outlinedButtonBg()).toBe(TEAM_OVERRIDE_DARK);
+    });
+
+    it('applies a wrapper override in light mode', async () => {
+      loadDarkColors();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg('scheme-wrapper')).toBe(WRAPPER_OVERRIDE);
+    });
+
+    it('applies the dark value of a wrapper override in dark mode', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBg('scheme-wrapper')).toBe(WRAPPER_OVERRIDE_DARK);
+    });
+
+    it('applies the dark value of a wrapper override inside a dark subtree', async () => {
+      loadDarkColors();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBgInArea('dark', 'scheme-wrapper')).toBe(WRAPPER_OVERRIDE_DARK);
+    });
+
+    it('keeps the light value of a wrapper override inside a light subtree on a dark page', async () => {
+      loadDarkColors();
+      useDarkScheme();
+      loadSchemeColorOverrides();
+      expect(await outlinedButtonBgInArea('light', 'scheme-wrapper')).toBe(WRAPPER_OVERRIDE);
     });
   });
 
