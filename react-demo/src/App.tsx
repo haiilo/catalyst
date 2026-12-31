@@ -1,6 +1,7 @@
 import React from 'react';
 import { Section } from './Section';
 import { AvatarDemo, BadgeDemo, ButtonDemo, ButtonGroupDemo, IconDemo } from './sections/Actions';
+import { ColorSchemeDemo } from './sections/ColorScheme';
 import { DateInlineDemo, DatepickerDemo, DatepickerInlineDemo, DateTimeDemo } from './sections/Dates';
 import { AlertDemo, CardDemo, NotificationDemo, SkeletonDemo, SpinnerDemo, TooltipDemo } from './sections/Feedback';
 import {
@@ -38,6 +39,7 @@ const sections: DemoSection[] = [
   { id: 'button-group', title: 'Button Group', Demo: ButtonGroupDemo },
   { id: 'card', title: 'Card', Demo: CardDemo },
   { id: 'checkbox', title: 'Checkbox', Demo: CheckboxDemo },
+  { id: 'color-scheme', title: 'Color Scheme', Demo: ColorSchemeDemo },
   { id: 'date-time', title: 'Date and Time', Demo: DateTimeDemo },
   { id: 'date-inline', title: 'Date Inline', Demo: DateInlineDemo },
   { id: 'datepicker', title: 'Datepicker', Demo: DatepickerDemo },

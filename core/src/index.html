@@ -53,10 +53,14 @@
     <script nomodule src="/build/catalyst.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanillajs-scrollspy@2.2.0/dist/vanillajs-scrollspy.min.js"></script>
     <link rel="stylesheet" href="/build/catalyst.css" />
+    <!-- Optional mode and theme values (experimental). Without them Catalyst stays light. -->
+    <link rel="stylesheet" href="/build/tokens/color-dark.css" />
+    <link rel="stylesheet" href="/build/tokens/color-high-contrast.css" />
+    <link rel="stylesheet" href="/build/tokens/theme-next.css" />
     <style>
       html,
       body {
-        background: #fff;
+        background: rgb(var(--cat-bg-surface, 255, 255, 255));
       }
 
       body {
@@ -95,8 +99,8 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        background: #fff;
-        border-bottom: 1px solid #ebecf0;
+        background: rgb(var(--cat-bg-surface, 255, 255, 255));
+        border-bottom: 1px solid rgb(var(--cat-border-color, 235, 236, 240));
         position: sticky;
         top: 0;
         z-index: 3;
@@ -112,7 +116,7 @@
         top: 8rem;
         width: 300px;
         margin: 4rem 0;
-        border-right: 1px solid #ebecf0;
+        border-right: 1px solid rgb(var(--cat-border-color, 235, 236, 240));
       }
 
       #nav ul {
@@ -131,7 +135,7 @@
       }
 
       .canvas-fake {
-        background: #f2f4f7;
+        background: rgb(var(--cat-bg, 242, 244, 247));
         border-radius: 0.5rem;
         padding: 3.5rem;
       }
@@ -142,7 +146,7 @@
       }
 
       section:not(:last-of-type) {
-        border-bottom: 1px solid rgba(0, 0, 0, 10%);
+        border-bottom: 1px solid rgb(var(--cat-border-color, 235, 236, 240));
       }
 
       section > h2:not(:first-child),
@@ -178,7 +182,7 @@
         max-width: 450px;
         box-sizing: content-box;
         padding-right: 5rem;
-        border-right: 1px solid #ebecf0;
+        border-right: 1px solid rgb(var(--cat-border-color, 235, 236, 240));
       }
 
       .switches {
@@ -1779,6 +1783,9 @@
       <div class="switches">
         <cat-button size="s" class="cat-elevation-1" id="toggleSS3">Switch to Source Sans 3</cat-button>
         <cat-button size="s" class="cat-elevation-1" id="toggleTheme">Use custom theme</cat-button>
+        <cat-button size="s" class="cat-elevation-1" id="cycleScheme"></cat-button>
+        <cat-button size="s" class="cat-elevation-1" id="cycleContrast"></cat-button>
+        <cat-button size="s" class="cat-elevation-1" id="cycleCatTheme"></cat-button>
       </div>
 
       <script>
@@ -1811,6 +1818,47 @@
             theme.innerHTML = 'Use default theme';
           }
         });
+      </script>
+
+      <script>
+        // Each button cycles one attribute on <html>. Without the attribute, scheme and contrast follow the system.
+        function cycleAttribute(buttonId, attribute, label, options) {
+          const root = document.documentElement;
+          const button = document.getElementById(buttonId);
+          const current = function () {
+            const index = options.findIndex(function (option) {
+              return option.value === root.getAttribute(attribute);
+            });
+            return index === -1 ? 0 : index;
+          };
+          const render = function () {
+            button.innerHTML = label + ': ' + options[current()].label;
+          };
+          button.addEventListener('click', function () {
+            const next = options[(current() + 1) % options.length];
+            if (next.value === null) {
+              root.removeAttribute(attribute);
+            } else {
+              root.setAttribute(attribute, next.value);
+            }
+            render();
+          });
+          render();
+        }
+        cycleAttribute('cycleScheme', 'data-cat-scheme', 'Scheme', [
+          { label: 'system', value: null },
+          { label: 'light', value: 'light' },
+          { label: 'dark', value: 'dark' }
+        ]);
+        cycleAttribute('cycleContrast', 'data-cat-contrast', 'Contrast', [
+          { label: 'system', value: null },
+          { label: 'more', value: 'more' },
+          { label: 'off', value: 'no-preference' }
+        ]);
+        cycleAttribute('cycleCatTheme', 'data-cat-theme', 'Theme', [
+          { label: 'default', value: null },
+          { label: 'next', value: 'next' }
+        ]);
       </script>
 
       <script>

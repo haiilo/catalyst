@@ -1,4 +1,15 @@
 <h1>Catalyst Demo</h1>
+<h2>Modes and themes (experimental)</h2>
+<p>
+  The switches set <code>data-cat-scheme</code>, <code>data-cat-contrast</code> and <code>data-cat-theme</code> on the
+  page.
+</p>
+<app-scheme-colors-demo></app-scheme-colors-demo>
+<h3>The same component inside a light area</h3>
+<p>Use the scheme switch above: this area stays light whatever the page scheme is.</p>
+<div data-cat-scheme="light">
+  <app-scheme-colors-demo [inLightArea]="true"></app-scheme-colors-demo>
+</div>
 <h2>Dialog</h2>
 <cat-button (catClick)="openDialog()" *catTooltip="'test'">Open</cat-button>
 <h2>Form Components</h2>

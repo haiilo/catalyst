@@ -1,0 +1,45 @@
+@if (!inLightArea()) {
+  @for (modeSwitch of switches; track modeSwitch.attribute) {
+    <div class="mode-switch">
+      <span>{{ modeSwitch.label }}:</span>
+      @for (option of modeSwitch.options; track option.label) {
+        <cat-button
+          size="s"
+          [variant]="values()[modeSwitch.attribute] === option.value ? 'filled' : 'outlined'"
+          (catClick)="setMode(modeSwitch.attribute, option.value)"
+        >
+          {{ option.label }}
+        </cat-button>
+      }
+    </div>
+  }
+}
+<div class="cases">
+  <div class="case">
+    <p>
+      <strong>No override.</strong>
+      {{ inLightArea() ? 'Always the light value here.' : "Catalyst's own light and dark values." }}
+    </p>
+    <cat-button variant="outlined" color="primary">Button</cat-button>
+  </div>
+  <div class="case with-host-context">
+    <p>
+      <strong>Mixin with $host-context.</strong>
+      {{ inLightArea() ? 'Always pink here.' : 'Pink in light, wine red in dark.' }}
+    </p>
+    <cat-button variant="outlined" color="primary">Button</cat-button>
+  </div>
+  <div class="case" data-cat-scheme="light">
+    <div class="with-host-context">
+      <p><strong>Same, in a light area of this template.</strong> Always pink.</p>
+      <cat-button variant="outlined" color="primary">Button</cat-button>
+    </div>
+  </div>
+  <div class="case without-host-context">
+    <p>
+      <strong>Mixin without $host-context.</strong>
+      {{ inLightArea() ? 'Always pink here, which is correct in a light area.' : 'Known limit: stays pink in dark.' }}
+    </p>
+    <cat-button variant="outlined" color="primary">Button</cat-button>
+  </div>
+</div>

@@ -6,6 +6,7 @@ import { FormlyModule } from '@ngx-formly/core';
 import { CatalystFormlyModule } from '../../../catalyst-formly/src';
 import { AppComponent } from './app.component';
 import { DialogComponent } from './dialog/dialog.component';
+import { SchemeColorsDemoComponent } from './scheme-colors/scheme-colors-demo.component';
 
 @NgModule({
   imports: [
@@ -14,7 +15,8 @@ import { DialogComponent } from './dialog/dialog.component';
     FormlyModule.forRoot(),
     CatalystModule.forRoot(),
     CatalystFormlyModule,
-    FormsModule
+    FormsModule,
+    SchemeColorsDemoComponent
   ],
   declarations: [AppComponent, DialogComponent],
   providers: [
