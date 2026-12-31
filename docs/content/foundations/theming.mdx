@@ -218,12 +218,18 @@ compiles to
 
 ```css
 .highlight {
-  color: rgb(var(--cat-primary-bg, 0, 129, 148));
-  background: rgba(var(--cat-primary-bg, 0, 129, 148), 0.2);
+  color: var(--cat-color-primary-bg, rgb(var(--cat-primary-bg, 0, 129, 148)));
+  background: color-mix(in srgb, var(--cat-color-primary-bg, rgb(var(--cat-primary-bg, 0, 129, 148))) 20%, transparent);
 }
 ```
 
 The result still reads the CSS variable, with the token value as fallback, so it follows a theme set on `:root`. Reading `var(--cat-primary-bg)` by hand misses both the fallback and the `rgb()` wrapper.
+
+The result is a CSS expression, not a Sass color: do not pass it to `rgba()` or to Sass color functions. Use the `$alpha` parameter for transparency.
+
+:::note
+**Experimental:** the result first reads a variable with the prefix `--cat-color-`, for example `--cat-color-primary-bg`. It takes a full CSS color such as `#663399` instead of RGB parts. Not all components read it yet, so keep overriding the RGB parts for now.
+:::
 
 :::note
 **Note:** The `cat-token($key, $alpha: 1, $wrap: true)` function accepts additional parameters.  You can provide  an `$alpha` value to adjust the transparency of any color or pass `$wrap: false` to prevent the automatic wrapping inside a `rgb()` tag (and receive the plain list values).
