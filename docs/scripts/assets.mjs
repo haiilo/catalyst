@@ -42,6 +42,14 @@ fs.cpSync(dist, OUT, {
   },
 });
 
+// Optional mode stylesheets (experimental), so the previews follow the site's
+// light and dark mode. Contrast follows the system setting.
+const tokensCss = path.join(REPO, "tokens/dist/css");
+fs.mkdirSync(path.join(OUT, "tokens"));
+for (const file of ["color-dark.css", "color-high-contrast.css"]) {
+  fs.copyFileSync(path.join(tokensCss, file), path.join(OUT, "tokens", file));
+}
+
 const require = createRequire(path.join(REPO, "core/package.json"));
 const iconsPackage = require.resolve("@haiilo/catalyst-icons/package.json");
 const iconsDir = path.join(path.dirname(iconsPackage), "dist/js");
