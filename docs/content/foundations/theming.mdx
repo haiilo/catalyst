@@ -59,6 +59,34 @@ The tokens package builds three optional stylesheets. Each one overwrites the co
 
 The stylesheets live in the cascade layers `catalyst.mode`, `catalyst.theme` and `catalyst.contrast`, in this order, so high contrast wins over the theme and the theme over the mode. Your own overrides win over all three as long as they are not inside a layer. One limit: inside a `data-cat-scheme="light"` part of a dark page, the variables a mode changes fall back to the Catalyst default, not to an override set on `:root`. Set your override on that element as well.
 
+### Your own values per scheme
+
+An override on `:root` has one value for light and dark. To give it a value per scheme, use the `scheme-colors` mixin from the `mixins` module. It writes your values with the same selectors Catalyst uses, so they follow `data-cat-scheme` and the system setting:
+
+```scss
+@use "@haiilo/catalyst/dist/catalyst/scss/mixins" as *;
+
+@include scheme-colors(
+  $light: ("--cat-bg": (250, 250, 250)),
+  $dark: ("--cat-bg": (40, 40, 40))
+);
+```
+
+Used inside a selector, it overrides the variables on that element only:
+
+```scss
+.sidebar {
+  @include scheme-colors(
+    $light: ("--cat-bg": (250, 250, 250)),
+    $dark: ("--cat-bg": (40, 40, 40))
+  );
+}
+```
+
+Inside a selector it supports one level of nesting: a light part on a dark page, not a dark part inside that again. The element also has to sit inside the part that carries `data-cat-scheme`, not carry the attribute itself.
+
+In an Angular component stylesheet with emulated encapsulation, the default output only works on `:host`. For a selector inside the component, pass `$host-context: true`, which matches the scheme with `:host-context()`.
+
 ## Other variables
 
 All other CSS properties can easily be adjusted, too. They follow the same naming pattern and can be placed on `:root` level. This allows to load a custom font face for your UI, use custom Emojis, have all your links be underlined by default or even remove rounded corners from all UI elements provided via Catalyst.
